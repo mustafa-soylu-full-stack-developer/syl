@@ -1,16 +1,10 @@
 {
   "name": "syl — Bilingual Language Engine",
   "short_name": "syl",
-  "description": "Open-source bilingual language engine. .syl and .bezeme processor.",
+  "description": "Open-source bilingual language engine. .syl and .bezeme file processor. Python. Offline. MIT.",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
-  "icons": [
-    {
-      "src": "https://raw.githubusercontent.com/twitter/twemoji/master/assets/72x72/1f524.png",
-      "sizes": "72x72",
-      "type": "image/png"
-    }
-  ]
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": []
 }
