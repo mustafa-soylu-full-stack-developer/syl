@@ -1,8 +1,3 @@
-const CACHE_NAME = 'v1';
-const ASSETS = ['./', './index.html', './manifest.json'];
-self.addEventListener('install', function(e){
-  e.waitUntil(caches.open(CACHE_NAME).then(function(c){return c.addAll(ASSETS);}));
-});
-self.addEventListener('fetch', function(e){
-  e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request);}));
-});
+const CACHE='syl-v3';const ASSETS=['./', './index.html','./manifest.json'];
+self.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(ASSETS);}));});
+self.addEventListener('fetch',function(e){e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request);}));});
