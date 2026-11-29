@@ -1,16 +1,16 @@
 # syl — Bilingual Language Engine
 
-> Python · Bilingual · .syl · .bezeme · MIT License · Open Source
+> Python · .syl · .bezeme · Zero Dependencies · MIT · Offline
 
-Open-source bilingual language engine for structured multilingual content.
+Open-source bilingual language engine for processing structured multilingual content.
 
 ## Live Site
 
-[mustafa-soylu-full-stack-developer.github.io/syl](https://mustafa-soylu-full-stack-developer.github.io/syl/)
+**[mustafa-soylu-full-stack-developer.github.io/syl](https://mustafa-soylu-full-stack-developer.github.io/syl/)**
 
 ## File Formats
 
-**.syl** — Bilingual content:
+**.syl** — Bilingual content definition:
 ```
 @lang primary=en secondary=tr
 [greeting]
@@ -18,17 +18,18 @@ en: Hello, World!
 tr: Merhaba, Dunya!
 ```
 
-**.bezeme** — Decoration rules:
+**.bezeme** — Decoration and layout rules:
 ```
 @theme dark
 [greeting]
-style: highlight
+style: heading
+color: accent
 ```
 
 ## Features
-- Zero external dependencies (Python stdlib only)
-- UTF-8, all writing systems supported
-- Offline-first
+- Zero external dependencies — Python stdlib only
+- UTF-8 throughout — all writing systems supported  
+- Offline-first — no network calls
 - Thread-safe file I/O
 - MIT License
 
@@ -39,4 +40,4 @@ style: highlight
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
 [![X](https://img.shields.io/badge/X-mustafasoylu-000?style=flat&logo=x)](https://x.com/mustafasoylu)
 
-> Technology should serve people, not exploit them. Built for humanity. Free forever.
+> Technology should serve people, not exploit them. Free forever.
