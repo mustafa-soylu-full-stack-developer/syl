@@ -52,13 +52,19 @@ button{font:inherit}
 .nav-brand{font-size:.95rem;font-weight:800;color:var(--acc,#ffd400)}
 .nav-pill{font-size:.7rem;font-weight:700;border:1px solid var(--acc,#ffd400);color:var(--acc,#ffd400);padding:3px 10px;border-radius:20px}
 
-/* LANG BAR */
-.lbar{background:var(--sur);border-bottom:1px solid var(--brd);padding:.55rem max(1rem,env(safe-area-inset-left));overflow-x:auto;scrollbar-width:none}
-.lbar::-webkit-scrollbar{display:none}
-.lbar-inner{display:flex;gap:.35rem;min-width:max-content}
-.lb{display:inline-flex;align-items:center;gap:.3rem;background:transparent;border:1px solid var(--brd2);color:var(--mut);padding:.3rem .7rem;border-radius:20px;cursor:pointer;font-size:.77rem;font-weight:500;white-space:nowrap;transition:all .15s}
-.lb:hover{border-color:var(--acc,#ffd400);color:var(--txt)}
-.lb.on{background:var(--acc,#ffd400);border-color:var(--acc,#ffd400);color:#000;font-weight:700}
+/* LANG DROPDOWN */
+.ldrop-wrap{position:relative;display:inline-block}
+.ldrop-btn{display:inline-flex;align-items:center;gap:.45rem;background:var(--sur2);border:1px solid var(--brd2);color:var(--txt);padding:.45rem .85rem;border-radius:.5rem;cursor:pointer;font-size:.82rem;font-weight:600;white-space:nowrap;transition:all .15s;min-height:38px}
+.ldrop-btn:hover{border-color:var(--acc,#ffd400)}
+.ldrop-btn .arrow{font-size:.65rem;color:var(--mut);transition:transform .2s;margin-left:.2rem}
+.ldrop-btn.open .arrow{transform:rotate(180deg)}
+.ldrop-menu{position:absolute;top:calc(100% + 6px);left:0;background:var(--sur2);border:1px solid var(--brd2);border-radius:.6rem;box-shadow:0 8px 32px rgba(0,0,0,.7);min-width:170px;z-index:500;display:none;overflow:hidden}
+.ldrop-menu.open{display:block}
+.ldrop-item{display:flex;align-items:center;gap:.55rem;padding:.55rem 1rem;cursor:pointer;font-size:.82rem;font-weight:500;color:var(--mut);transition:background .12s;white-space:nowrap}
+.ldrop-item:hover{background:var(--sur);color:var(--txt)}
+.ldrop-item.active{background:var(--sur);color:var(--acc,#ffd400);font-weight:700}
+.ldrop-item .item-flag{font-size:1.1rem;line-height:1;width:22px;text-align:center}
+.ldrop-item .item-name{flex:1}
 
 /* LANG SECTIONS */
 .ls{display:none}
@@ -103,7 +109,11 @@ details.card[open] summary{background:var(--sur2)}
 .install-card ol{padding-left:1.15rem;display:flex;flex-direction:column;gap:.3rem}
 .install-card li{font-size:.8rem;color:var(--mut);line-height:1.6}
 
-/* DISCLAIMER */
+/* INSTALL CARD BUTTON */
+.install-btn{display:block;width:100%;margin-top:.75rem;padding:.6rem;background:var(--acc,#ffd400);color:#000;font-weight:800;font-size:.82rem;border:none;border-radius:.5rem;cursor:pointer;text-align:center;transition:all .15s}
+.install-btn:hover{opacity:.88;transform:scale(1.01)}
+.install-btn.ios-btn{background:#000;color:#fff;border:1px solid #333}
+.install-btn.pc-btn{background:#0078D4;color:#fff}
 .disclaimer{font-size:.82rem;color:var(--mut);border-left:3px solid #ef4444;padding:.7rem 1rem;background:var(--sur);border-radius:0 var(--radius) var(--radius) 0;line-height:1.65;margin-bottom:1.5rem}
 
 /* FOOTER */
@@ -122,105 +132,25 @@ details.card[open] summary{background:var(--sur2)}
 
 @media(min-width:580px){.cards{display:grid;grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-
-/* v7: dropdown lang selector */
-.ldrop-wrap{position:relative;display:inline-block}
-.ldrop-btn{
-  display:inline-flex;align-items:center;gap:.45rem;
-  background:var(--sur2,#111);border:1px solid var(--brd2,#252525);
-  color:var(--txt,#e8e8e8);padding:.45rem .9rem;
-  border-radius:.5rem;cursor:pointer;font-size:.82rem;font-weight:600;
-  white-space:nowrap;transition:all .15s;min-height:38px;
-}
-.ldrop-btn:hover{border-color:var(--acc,#ffd400)}
-.ldrop-btn .arrow{font-size:.62rem;color:var(--mut,#777);transition:transform .2s;margin-left:.15rem}
-.ldrop-btn.open{border-color:var(--acc,#ffd400)}
-.ldrop-btn.open .arrow{transform:rotate(180deg)}
-.ldrop-menu{
-  position:absolute;top:calc(100% + 6px);right:0;
-  background:var(--sur2,#111);border:1px solid var(--brd2,#252525);
-  border-radius:.65rem;
-  box-shadow:0 12px 40px rgba(0,0,0,.8);
-  min-width:175px;z-index:9999;
-  display:none;overflow:hidden;
-  animation:dropIn .15s ease;
-}
-@keyframes dropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-.ldrop-menu.open{display:block}
-.ldrop-item{
-  display:flex;align-items:center;gap:.6rem;
-  padding:.55rem 1rem;cursor:pointer;
-  font-size:.82rem;font-weight:500;color:var(--mut,#777);
-  transition:background .12s;white-space:nowrap;
-}
-.ldrop-item:hover{background:var(--sur,#0d0d0d);color:var(--txt,#e8e8e8)}
-.ldrop-item.active{color:var(--acc,#ffd400);font-weight:700;background:var(--sur,#0d0d0d)}
-.ldrop-item .item-flag{font-size:1.1rem;line-height:1;width:22px;text-align:center;flex-shrink:0}
-/* hide old horizontal buttons */
-.lbar{display:none}
-/* install buttons */
-.pwa-install-btn{
-  display:block;width:100%;margin-top:.75rem;
-  padding:.65rem 1rem;font-size:.82rem;font-weight:800;
-  border:none;border-radius:.5rem;cursor:pointer;
-  text-align:center;transition:all .15s;
-  background:var(--acc,#ffd400);color:#000;
-}
-.pwa-install-btn:hover{opacity:.88}
-.pwa-install-btn:disabled{background:#333;color:#666;cursor:default}
-.pwa-install-btn.pc-style{background:#0078D4;color:#fff}
-.pwa-install-btn.pc-style:hover{background:#006cbd}
-.ios-hint{
-  margin-top:.75rem;background:#111;border:1px solid #333;
-  border-radius:.5rem;padding:.5rem .75rem;
-  font-size:.77rem;color:#888;text-align:center;line-height:1.5;
-}
-
-
-/* Share bar */
-.share-bar{
-  background:var(--sur,#0d0d0d);
-  border:1px solid var(--brd,#1a1a1a);
-  border-radius:10px;
-  padding:1.1rem 1.25rem;
-  margin:1.5rem 0;
-}
-.share-bar h3{
-  font-size:.8rem;font-weight:700;
-  letter-spacing:.08em;text-transform:uppercase;
-  color:var(--mut,#777);margin-bottom:.75rem;
-}
-.share-btns{display:flex;flex-wrap:wrap;gap:.45rem}
-.sh-btn{
-  display:inline-flex;align-items:center;gap:.35rem;
-  padding:.4rem .85rem;border-radius:20px;border:1px solid;
-  font-size:.78rem;font-weight:600;cursor:pointer;
-  text-decoration:none;transition:all .15s;white-space:nowrap;
-}
-.sh-wa{border-color:#25D366;color:#25D366}.sh-wa:hover{background:#25D36615;text-decoration:none}
-.sh-tw{border-color:#1DA1F2;color:#1DA1F2}.sh-tw:hover{background:#1DA1F215;text-decoration:none}
-.sh-li{border-color:#0077B5;color:#0077B5}.sh-li:hover{background:#0077B515;text-decoration:none}
-.sh-tg{border-color:#2CA5E0;color:#2CA5E0}.sh-tg:hover{background:#2CA5E015;text-decoration:none}
-.sh-cp{border-color:var(--brd2,#252525);color:var(--mut,#777)}.sh-cp:hover{color:var(--txt,#e8e8e8);border-color:#555;background:transparent}
-
 </style>
 </head>
 <body>
 <nav class="nav">
   <span class="nav-brand" id="nav-t">syl — Bilingual Language Engine</span>
-  <div style="display:flex;align-items:center;gap:.6rem"><div class="ldrop-wrap" id="ldrop-syl">
-  <button class="ldrop-btn" id="ldrop-btn-syl" type="button"
-          aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+  <div style="display:flex;align-items:center;gap:.75rem">
+    <div class="ldrop-wrap" id="ldrop-syl">
+  <button class="ldrop-btn" id="ldrop-btn-syl" type="button" aria-haspopup="listbox" aria-expanded="false">
     <span id="ldrop-flag-syl">🇬🇧</span>
     <span id="ldrop-name-syl">English</span>
     <span class="arrow">▾</span>
   </button>
-  <div class="ldrop-menu" id="ldrop-menu-syl" role="listbox" aria-label="Language">
-    <div class="ldrop-item" data-lang="en" role="option" tabindex="0"><span class="item-flag">🇬🇧</span><span class="item-name">English</span></div><div class="ldrop-item" data-lang="tr" role="option" tabindex="0"><span class="item-flag">🇹🇷</span><span class="item-name">Türkçe</span></div><div class="ldrop-item" data-lang="ar" role="option" tabindex="0"><span class="item-flag">🇸🇦</span><span class="item-name">العربية</span></div><div class="ldrop-item" data-lang="es" role="option" tabindex="0"><span class="item-flag">🇪🇸</span><span class="item-name">Español</span></div><div class="ldrop-item" data-lang="pt" role="option" tabindex="0"><span class="item-flag">🇧🇷</span><span class="item-name">Português</span></div><div class="ldrop-item" data-lang="ru" role="option" tabindex="0"><span class="item-flag">🇷🇺</span><span class="item-name">Русский</span></div><div class="ldrop-item" data-lang="zh" role="option" tabindex="0"><span class="item-flag">🇨🇳</span><span class="item-name">中文</span></div><div class="ldrop-item" data-lang="de" role="option" tabindex="0"><span class="item-flag">🇩🇪</span><span class="item-name">Deutsch</span></div><div class="ldrop-item" data-lang="fr" role="option" tabindex="0"><span class="item-flag">🇫🇷</span><span class="item-name">Français</span></div><div class="ldrop-item" data-lang="ja" role="option" tabindex="0"><span class="item-flag">🇯🇵</span><span class="item-name">日本語</span></div>
+  <div class="ldrop-menu" id="ldrop-menu-syl" role="listbox">
+    <div class="ldrop-item" data-lang="en" role="option"><span class="item-flag">🇬🇧</span><span class="item-name">English</span></div><div class="ldrop-item" data-lang="tr" role="option"><span class="item-flag">🇹🇷</span><span class="item-name">Türkçe</span></div><div class="ldrop-item" data-lang="ar" role="option"><span class="item-flag">🇸🇦</span><span class="item-name">العربية</span></div><div class="ldrop-item" data-lang="es" role="option"><span class="item-flag">🇪🇸</span><span class="item-name">Español</span></div><div class="ldrop-item" data-lang="pt" role="option"><span class="item-flag">🇧🇷</span><span class="item-name">Português</span></div><div class="ldrop-item" data-lang="ru" role="option"><span class="item-flag">🇷🇺</span><span class="item-name">Русский</span></div><div class="ldrop-item" data-lang="zh" role="option"><span class="item-flag">🇨🇳</span><span class="item-name">中文</span></div><div class="ldrop-item" data-lang="de" role="option"><span class="item-flag">🇩🇪</span><span class="item-name">Deutsch</span></div><div class="ldrop-item" data-lang="fr" role="option"><span class="item-flag">🇫🇷</span><span class="item-name">Français</span></div><div class="ldrop-item" data-lang="ja" role="option"><span class="item-flag">🇯🇵</span><span class="item-name">日本語</span></div>
   </div>
-</div><span class="nav-pill">✓ Offline · Free · No Ads</span></div>
+</div>
+    <span class="nav-pill">✓ Offline · Free · No Ads</span>
+  </div>
 </nav>
-<div class="lbar"><div class="lbar-inner"><button class="lb" data-lang="en" type="button"><span>🇬🇧</span> English</button><button class="lb" data-lang="tr" type="button"><span>🇹🇷</span> Türkçe</button><button class="lb" data-lang="ar" type="button"><span>🇸🇦</span> العربية</button><button class="lb" data-lang="es" type="button"><span>🇪🇸</span> Español</button><button class="lb" data-lang="pt" type="button"><span>🇧🇷</span> Português</button><button class="lb" data-lang="ru" type="button"><span>🇷🇺</span> Русский</button><button class="lb" data-lang="zh" type="button"><span>🇨🇳</span> 中文</button><button class="lb" data-lang="de" type="button"><span>🇩🇪</span> Deutsch</button><button class="lb" data-lang="fr" type="button"><span>🇫🇷</span> Français</button><button class="lb" data-lang="ja" type="button"><span>🇯🇵</span> 日本語</button></div></div>
 <div class="wrap">
 <div class="ls" id="l-en" data-dir="ltr" data-title="syl — Bilingual Language Engine">
   <div class="hero">
@@ -255,6 +185,54 @@ details.card[open] summary{background:var(--sur2)}
   <div class="card-body"><strong>syl</strong> — language syntax, .syl page processing, local web server<br><strong>sylambar</strong> — zlib-compressed JSON local datastore<br><strong>sylsir</strong> — AES-GCM encryption adapter<br><strong>syldamga</strong> — decorative QR/PNG stamps + dHash camera matching</div>
 </details>
 </div>
+  <div class="install-block">
+  <h2 class="install-h">Install on Your Device</h2>
+  <p class="install-note">✓ Once installed, opens instantly — works without internet.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Open in Chrome</li><li>Tap ⋮ menu → Add to Home Screen</li><li>Tap Add</li></ol>
+      <button class="install-btn" id="pwa-install-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Add to Home Screen
+      </button>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Open in Safari</li><li>Tap Share button ↑</li><li>Tap Add to Home Screen</li></ol>
+      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
+        Safari → Share ↑ → Add to Home Screen
+      </div>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Open in Chrome or Edge</li><li>Click install icon ⊕ in address bar</li><li>Click Install</li></ol>
+      <button class="install-btn pc-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Install App
+      </button>
+    </div>
+  </div>
+</div>
+  
 </div>
 <div class="ls" id="l-tr" data-dir="ltr" data-title="syl — İkidilli Dil Motoru">
   <div class="hero">
@@ -289,6 +267,54 @@ details.card[open] summary{background:var(--sur2)}
   <div class="card-body">syl · sylambar · sylsir · syldamga</div>
 </details>
 </div>
+  <div class="install-block">
+  <h2 class="install-h">Cihazınıza Kurun</h2>
+  <p class="install-note">✓ Kurulduktan sonra internetsiz açılır.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Chrome'da açın</li><li>⋮ menüsü → Ana Ekrana Ekle</li><li>Ekle'ye dokunun</li></ol>
+      <button class="install-btn" id="pwa-install-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Add to Home Screen
+      </button>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Safari'de açın</li><li>Paylaş düğmesine ↑ dokunun</li><li>Ana Ekrana Ekle'ye dokunun</li></ol>
+      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
+        Safari → Share ↑ → Add to Home Screen
+      </div>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Chrome veya Edge'de açın</li><li>Adres çubuğundaki ⊕ ikonuna tıklayın</li><li>Yükle'ye tıklayın</li></ol>
+      <button class="install-btn pc-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Install App
+      </button>
+    </div>
+  </div>
+</div>
+  
 </div>
 <div class="ls" id="l-ar" data-dir="rtl" data-title="syl — محرك اللغة ثنائي">
   <div class="hero">
@@ -329,6 +355,54 @@ color: accent</div>
   <div class="card-body">syl · sylambar · sylsir · syldamga</div>
 </details>
 </div>
+  <div class="install-block">
+  <h2 class="install-h">ثبّت على جهازك</h2>
+  <p class="install-note">✓ يفتح فوراً بدون إنترنت بعد التثبيت.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>افتح في Chrome</li><li>القائمة ⋮ → إضافة إلى الشاشة الرئيسية</li><li>أضف</li></ol>
+      <button class="install-btn" id="pwa-install-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Add to Home Screen
+      </button>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>افتح في Safari</li><li>زر المشاركة ↑</li><li>إضافة إلى الشاشة الرئيسية</li></ol>
+      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
+        Safari → Share ↑ → Add to Home Screen
+      </div>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>افتح في Chrome أو Edge</li><li>أيقونة ⊕ في شريط العنوان</li><li>ثبّت</li></ol>
+      <button class="install-btn pc-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Install App
+      </button>
+    </div>
+  </div>
+</div>
+  
 </div>
 <div class="ls" id="l-es" data-dir="ltr" data-title="syl — Motor Bilingüe">
   <div class="hero">
@@ -369,6 +443,54 @@ color: accent</div>
   <div class="card-body">syl · sylambar · sylsir · syldamga</div>
 </details>
 </div>
+  <div class="install-block">
+  <h2 class="install-h">Instala en tu Dispositivo</h2>
+  <p class="install-note">✓ Una vez instalada, se abre sin internet.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Abre en Chrome</li><li>Menú ⋮ → Añadir a pantalla de inicio</li><li>Añadir</li></ol>
+      <button class="install-btn" id="pwa-install-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Add to Home Screen
+      </button>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Abre en Safari</li><li>Botón Compartir ↑</li><li>Añadir a pantalla de inicio</li></ol>
+      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
+        Safari → Share ↑ → Add to Home Screen
+      </div>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Abre en Chrome o Edge</li><li>Icono ⊕ en la barra</li><li>Instalar</li></ol>
+      <button class="install-btn pc-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Install App
+      </button>
+    </div>
+  </div>
+</div>
+  
 </div>
 <div class="ls" id="l-pt" data-dir="ltr" data-title="syl — Motor Bilíngue">
   <div class="hero">
@@ -409,6 +531,54 @@ color: accent</div>
   <div class="card-body">syl · sylambar · sylsir · syldamga</div>
 </details>
 </div>
+  <div class="install-block">
+  <h2 class="install-h">Instale no Seu Dispositivo</h2>
+  <p class="install-note">✓ Após instalar, abre sem internet.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Abra no Chrome</li><li>Menu ⋮ → Adicionar à tela inicial</li><li>Adicionar</li></ol>
+      <button class="install-btn" id="pwa-install-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Add to Home Screen
+      </button>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Abra no Safari</li><li>Botão Compartilhar ↑</li><li>Adicionar à tela inicial</li></ol>
+      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
+        Safari → Share ↑ → Add to Home Screen
+      </div>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Abra no Chrome ou Edge</li><li>Ícone ⊕ na barra</li><li>Instalar</li></ol>
+      <button class="install-btn pc-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Install App
+      </button>
+    </div>
+  </div>
+</div>
+  
 </div>
 <div class="ls" id="l-ru" data-dir="ltr" data-title="syl — Двуязычный Движок">
   <div class="hero">
@@ -449,6 +619,54 @@ color: accent</div>
   <div class="card-body">syl · sylambar · sylsir · syldamga</div>
 </details>
 </div>
+  <div class="install-block">
+  <h2 class="install-h">Установите на устройство</h2>
+  <p class="install-note">✓ После установки открывается без интернета.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Откройте в Chrome</li><li>Меню ⋮ → На главный экран</li><li>Добавить</li></ol>
+      <button class="install-btn" id="pwa-install-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Add to Home Screen
+      </button>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Откройте в Safari</li><li>Кнопка «Поделиться» ↑</li><li>На экран «Домой»</li></ol>
+      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
+        Safari → Share ↑ → Add to Home Screen
+      </div>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Откройте в Chrome или Edge</li><li>Значок ⊕ в адресной строке</li><li>Установить</li></ol>
+      <button class="install-btn pc-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Install App
+      </button>
+    </div>
+  </div>
+</div>
+  
 </div>
 <div class="ls" id="l-zh" data-dir="ltr" data-title="syl — 双语语言引擎">
   <div class="hero">
@@ -489,6 +707,54 @@ color: accent</div>
   <div class="card-body">syl · sylambar · sylsir · syldamga</div>
 </details>
 </div>
+  <div class="install-block">
+  <h2 class="install-h">安装到您的设备</h2>
+  <p class="install-note">✓ 安装后无网络即可打开。</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>在Chrome中打开</li><li>菜单⋮ → 添加到主屏幕</li><li>添加</li></ol>
+      <button class="install-btn" id="pwa-install-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Add to Home Screen
+      </button>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>在Safari中打开</li><li>点击分享按钮↑</li><li>添加到主屏幕</li></ol>
+      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
+        Safari → Share ↑ → Add to Home Screen
+      </div>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>在Chrome或Edge中打开</li><li>地址栏中的⊕图标</li><li>安装</li></ol>
+      <button class="install-btn pc-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Install App
+      </button>
+    </div>
+  </div>
+</div>
+  
 </div>
 <div class="ls" id="l-de" data-dir="ltr" data-title="syl — Zweisprachige Engine">
   <div class="hero">
@@ -529,6 +795,54 @@ color: accent</div>
   <div class="card-body">syl · sylambar · sylsir · syldamga</div>
 </details>
 </div>
+  <div class="install-block">
+  <h2 class="install-h">Auf Gerät installieren</h2>
+  <p class="install-note">✓ Nach der Installation ohne Internet nutzbar.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>In Chrome öffnen</li><li>Menü ⋮ → Zum Startbildschirm</li><li>Hinzufügen</li></ol>
+      <button class="install-btn" id="pwa-install-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Add to Home Screen
+      </button>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>In Safari öffnen</li><li>Teilen-Schaltfläche ↑</li><li>Zum Startbildschirm</li></ol>
+      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
+        Safari → Share ↑ → Add to Home Screen
+      </div>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>In Chrome oder Edge öffnen</li><li>Symbol ⊕ in der Adressleiste</li><li>Installieren</li></ol>
+      <button class="install-btn pc-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Install App
+      </button>
+    </div>
+  </div>
+</div>
+  
 </div>
 <div class="ls" id="l-fr" data-dir="ltr" data-title="syl — Moteur Bilingue">
   <div class="hero">
@@ -569,6 +883,54 @@ color: accent</div>
   <div class="card-body">syl · sylambar · sylsir · syldamga</div>
 </details>
 </div>
+  <div class="install-block">
+  <h2 class="install-h">Installer sur votre Appareil</h2>
+  <p class="install-note">✓ Après installation, s'ouvre sans internet.</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Ouvrir dans Chrome</li><li>Menu ⋮ → Ajouter à l'écran d'accueil</li><li>Ajouter</li></ol>
+      <button class="install-btn" id="pwa-install-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Add to Home Screen
+      </button>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Ouvrir dans Safari</li><li>Bouton Partager ↑</li><li>Ajouter à l'écran d'accueil</li></ol>
+      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
+        Safari → Share ↑ → Add to Home Screen
+      </div>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>Ouvrir dans Chrome ou Edge</li><li>Icône ⊕ dans la barre</li><li>Installer</li></ol>
+      <button class="install-btn pc-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Install App
+      </button>
+    </div>
+  </div>
+</div>
+  
 </div>
 <div class="ls" id="l-ja" data-dir="ltr" data-title="syl — バイリンガル言語エンジン">
   <div class="hero">
@@ -609,87 +971,57 @@ color: accent</div>
   <div class="card-body">syl · sylambar · sylsir · syldamga</div>
 </details>
 </div>
-</div>
-
-</div>
-<div class="share-bar" id="share-bar">
-  <h3 id="share-title">Share this app</h3>
-  <div class="share-btns">
-    <a class="sh-btn sh-wa" id="sh-wa" href="#" target="_blank" rel="noopener">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.985 0C5.379 0 0 5.379 0 11.985c0 2.1.549 4.07 1.509 5.782L0 24l6.388-1.675A11.94 11.94 0 0 0 11.985 24C18.591 24 24 18.621 24 12.015 24 5.389 18.591 0 11.985 0zm0 21.818a9.822 9.822 0 0 1-5.012-1.372l-.36-.214-3.733.979 1-3.633-.235-.374a9.837 9.837 0 0 1-1.509-5.219c0-5.434 4.422-9.856 9.849-9.856 5.434 0 9.856 4.422 9.856 9.856 0 5.427-4.422 9.833-9.856 9.833z"/></svg>
-      WhatsApp
-    </a>
-    <a class="sh-btn sh-tw" id="sh-tw" href="#" target="_blank" rel="noopener">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-      X / Twitter
-    </a>
-    <a class="sh-btn sh-li" id="sh-li" href="#" target="_blank" rel="noopener">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-      LinkedIn
-    </a>
-    <a class="sh-btn sh-tg" id="sh-tg" href="#" target="_blank" rel="noopener">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
-      Telegram
-    </a>
-    <button class="sh-btn sh-cp" id="sh-cp" type="button" onclick="shareBarCopy(this)">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-      Copy Link
-    </button>
+  <div class="install-block">
+  <h2 class="install-h">デバイスにインストール</h2>
+  <p class="install-note">✓ インストール後はオフラインで即座に開きます。</p>
+  <div class="install-grid">
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
+  <circle cx="13" cy="27" r="2.5" fill="white"/>
+  <circle cx="27" cy="27" r="2.5" fill="white"/>
+  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="14" cy="12" r="1.5" fill="white"/>
+  <circle cx="26" cy="12" r="1.5" fill="white"/>
+</svg></div>
+      <strong>Android</strong>
+      <ol><li>Chromeで開く</li><li>メニュー⋮ → ホーム画面に追加</li><li>追加</li></ol>
+      <button class="install-btn" id="pwa-install-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Add to Home Screen
+      </button>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#000"/>
+  <circle cx="20" cy="15" r="5" fill="white"/>
+  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>iPhone / iPad</strong>
+      <ol><li>Safariで開く</li><li>共有ボタン↑をタップ</li><li>ホーム画面に追加</li></ol>
+      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
+        Safari → Share ↑ → Add to Home Screen
+      </div>
+    </div>
+    <div class="install-card">
+      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0078D4"/>
+  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
+  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</svg></div>
+      <strong>Windows / Mac</strong>
+      <ol><li>ChromeかEdgeで開く</li><li>アドレスバーの⊕アイコン</li><li>インストール</li></ol>
+      <button class="install-btn pc-btn" type="button"
+              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
+        ⬇ Install App
+      </button>
+    </div>
   </div>
 </div>
-<script>
-(function(){
-  var SHARE_TEXTS = {"en": "syl — open-source bilingual language engine. .syl + .bezeme processor. Python. Zero deps. MIT.", "tr": "syl — açık kaynaklı ikidilli dil motoru. .syl + .bezeme işlemci. Python. MIT.", "ar": "syl — محرك لغة ثنائي مفتوح المصدر. Python. MIT.", "es": "syl — motor de lenguaje bilingüe de código abierto. Python. MIT.", "pt": "syl — motor bilíngue de código aberto. Python. MIT.", "ru": "syl — двуязычный языковой движок с открытым исходным кодом. Python. MIT.", "zh": "syl — 开源双语语言引擎。Python。MIT。", "de": "syl — Open-Source zweisprachige Sprach-Engine. Python. MIT.", "fr": "syl — moteur de langage bilingue open source. Python. MIT.", "ja": "syl — オープンソースのバイリンガル言語エンジン。Python。MIT。"};
-  var REPO_URL = "https://mustafa-soylu-full-stack-developer.github.io/syl/";
+  
+</div>
 
-  function getShareText(){
-    var lang = document.documentElement.lang || 'en';
-    return SHARE_TEXTS[lang] || SHARE_TEXTS['en'];
-  }
-
-  function updateShareLinks(){
-    var text = getShareText();
-    var enc  = encodeURIComponent(text + ' ' + REPO_URL);
-    var url  = encodeURIComponent(REPO_URL);
-    var el;
-    el = document.getElementById('sh-wa');
-    if(el) el.href = 'https://wa.me/?text=' + enc;
-    el = document.getElementById('sh-tw');
-    if(el) el.href = 'https://twitter.com/intent/tweet?text=' + enc;
-    el = document.getElementById('sh-li');
-    if(el) el.href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + url;
-    el = document.getElementById('sh-tg');
-    if(el) el.href = 'https://t.me/share/url?url=' + url + '&text=' + encodeURIComponent(text);
-    // Share title
-    var shareTitle = document.getElementById('share-title');
-    var TITLES = {
-      'en':'Share this app','tr':'Uygulamayı paylaş','ar':'شارك هذا التطبيق',
-      'es':'Compartir esta app','pt':'Compartilhar este app','ru':'Поделиться приложением',
-      'zh':'分享此应用','de':'App teilen','fr':'Partager cette app','ja':'このアプリをシェア'
-    };
-    if(shareTitle) shareTitle.textContent = TITLES[document.documentElement.lang] || TITLES['en'];
-    var cpBtn = document.getElementById('sh-cp');
-    var CP_LABELS = {
-      'en':'Copy Link','tr':'Linki Kopyala','ar':'نسخ الرابط',
-      'es':'Copiar enlace','pt':'Copiar link','ru':'Копировать ссылку',
-      'zh':'复制链接','de':'Link kopieren','fr':'Copier le lien','ja':'リンクをコピー'
-    };
-    if(cpBtn) cpBtn.querySelector('svg').nextSibling.textContent = ' ' + (CP_LABELS[document.documentElement.lang] || CP_LABELS['en']);
-  }
-
-  window.shareBarCopy = function(btn){
-    navigator.clipboard ? navigator.clipboard.writeText(REPO_URL).then(function(){
-      btn.textContent = '✓ Copied!';
-      setTimeout(function(){btn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> Copy Link';},2000);
-    }) : (function(){ var ta=document.createElement('textarea');ta.value=REPO_URL;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);btn.textContent='✓ Copied!';setTimeout(function(){btn.textContent='Copy Link';},2000); })();
-  };
-
-  // Run on lang change — observe documentElement.lang
-  var obs = new MutationObserver(updateShareLinks);
-  obs.observe(document.documentElement, {attributes:true, attributeFilter:['lang']});
-  updateShareLinks();
-})();
-</script>
+</div>
 <footer class="foot">
   <div class="foot-wrap">
     <p class="foot-dev">Developed by <strong>Mustafa SOYLU</strong> — built for humanity, free forever</p>
@@ -726,133 +1058,6 @@ color: accent</div>
   show(LANGS.indexOf(sv)>-1?sv:LANGS.indexOf(br)>-1?br:'en');
   if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});
 })();
-</script>
-<script>
-// v7: dropdown
-
-(function(){
-  "use strict";
-  var LANGS   = ["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"];
-  var FLAGS   = {"en": {"flag": "🇬🇧", "name": "English"}, "tr": {"flag": "🇹🇷", "name": "Türkçe"}, "ar": {"flag": "🇸🇦", "name": "العربية"}, "es": {"flag": "🇪🇸", "name": "Español"}, "pt": {"flag": "🇧🇷", "name": "Português"}, "ru": {"flag": "🇷🇺", "name": "Русский"}, "zh": {"flag": "🇨🇳", "name": "中文"}, "de": {"flag": "🇩🇪", "name": "Deutsch"}, "fr": {"flag": "🇫🇷", "name": "Français"}, "ja": {"flag": "🇯🇵", "name": "日本語"}};
-  var KEY     = "syl-lng";
-  var REPO    = "syl";
-
-  var secs    = document.querySelectorAll('.ls');
-  var dropBtn = document.getElementById('ldrop-btn-' + REPO);
-  var dropMenu= document.getElementById('ldrop-menu-' + REPO);
-  var dropFlag= document.getElementById('ldrop-flag-' + REPO);
-  var dropName= document.getElementById('ldrop-name-' + REPO);
-
-  // ── Dropdown toggle ─────────────────────────────────────────────────────
-  function openDrop(){
-    if(!dropBtn) return;
-    var isOpen = dropMenu.classList.contains('open');
-    dropMenu.classList.toggle('open', !isOpen);
-    dropBtn.classList.toggle('open', !isOpen);
-    dropBtn.setAttribute('aria-expanded', !isOpen);
-  }
-  function closeDrop(){
-    if(!dropMenu) return;
-    dropMenu.classList.remove('open');
-    if(dropBtn){ dropBtn.classList.remove('open'); dropBtn.setAttribute('aria-expanded','false'); }
-  }
-  if(dropBtn) dropBtn.addEventListener('click', function(e){ e.stopPropagation(); openDrop(); });
-  document.addEventListener('click', closeDrop);
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeDrop(); });
-
-  // ── Language show ───────────────────────────────────────────────────────
-  function show(code){
-    if(LANGS.indexOf(code) === -1) code = 'en';
-    secs.forEach(function(s){ s.classList.remove('show'); });
-    var sec = document.getElementById('l-' + code);
-    if(sec){
-      sec.classList.add('show');
-      document.documentElement.lang = code;
-      document.documentElement.dir  = sec.dataset.dir || 'ltr';
-    }
-    var nt = document.getElementById('nav-t');
-    if(nt && sec) nt.textContent = sec.dataset.title || '';
-    var fl = FLAGS[code];
-    if(fl){
-      if(dropFlag) dropFlag.textContent = fl.flag;
-      if(dropName) dropName.textContent = fl.name;
-    }
-    document.querySelectorAll('.ldrop-item').forEach(function(item){
-      item.classList.toggle('active', item.dataset.lang === code);
-    });
-    closeDrop();
-    try{ localStorage.setItem(KEY, code); } catch(e){}
-  }
-
-  document.querySelectorAll('.ldrop-item').forEach(function(item){
-    item.addEventListener('click',    function(){ show(item.dataset.lang); });
-    item.addEventListener('keydown',  function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(item.dataset.lang); } });
-  });
-
-  // ── Init ────────────────────────────────────────────────────────────────
-  var saved = null;
-  try{ saved = localStorage.getItem(KEY); } catch(e){}
-  var br = (navigator.language || 'en').split('-')[0];
-  show(LANGS.indexOf(saved) > -1 ? saved : LANGS.indexOf(br) > -1 ? br : 'en');
-
-  // ── PWA Install ─────────────────────────────────────────────────────────
-  var deferredPrompt = null;
-
-  window.addEventListener('beforeinstallprompt', function(e){
-    e.preventDefault();
-    deferredPrompt = e;
-    document.querySelectorAll('.pwa-install-btn').forEach(function(b){
-      b.textContent = '⬇ Add to Home Screen';
-      b.disabled = false;
-    });
-  });
-
-  window.triggerPWAInstall = function(btn){
-    if(deferredPrompt){
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(function(result){
-        deferredPrompt = null;
-        if(result.outcome === 'accepted'){
-          document.querySelectorAll('.pwa-install-btn').forEach(function(b){
-            b.textContent = '✓ Added to Home Screen';
-            b.disabled = true;
-            b.style.background = '#22c55e';
-            b.style.color = '#000';
-          });
-        }
-      });
-    } else {
-      // Browser doesn't support prompt or already installed
-      btn.textContent = 'Open in Chrome/Edge, then tap ⊕ in address bar';
-      btn.style.background = '#1a1a1a';
-      btn.style.color = '#888';
-      btn.style.fontSize = '.72rem';
-      setTimeout(function(){
-        btn.textContent = '⬇ Add to Home Screen';
-        btn.style.background = '';
-        btn.style.color = '';
-        btn.style.fontSize = '';
-      }, 4000);
-    }
-  };
-
-  window.addEventListener('appinstalled', function(){
-    document.querySelectorAll('.pwa-install-btn').forEach(function(b){
-      b.textContent = '✓ Installed Successfully';
-      b.disabled = true;
-      b.style.background = '#22c55e';
-      b.style.color = '#000';
-    });
-  });
-
-  // ── Service Worker ───────────────────────────────────────────────────────
-  if('serviceWorker' in navigator){
-    window.addEventListener('load', function(){
-      navigator.serviceWorker.register('./sw.js').catch(function(){});
-    });
-  }
-})();
-
 </script>
 </body>
 </html>
