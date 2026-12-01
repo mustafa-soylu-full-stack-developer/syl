@@ -57,3 +57,19 @@ color: accent
 [![X](https://img.shields.io/badge/X-mustafasoylu-000?style=flat&logo=x)](https://x.com/mustafasoylu)
 
 > Technology should serve people, not exploit them. Free forever.
+
+## Contribute
+
+This project is open to contributions — improvements, translations, corrections, and new ideas are welcome.
+
+**How it works:**
+
+1. Open a contribution proposal via GitHub Issues:
+   [Submit a proposal](https://github.com/mustafa-soylu-full-stack-developer/syl/issues/new?labels=contribution&title=%5BCONTRIBUTION%5D+&template=contribution.md&assignees=mustafa-soylu-full-stack-developer)
+2. Describe your idea clearly — what, why, and how
+3. We review and respond
+4. If approved, you can open a pull request
+
+All proposals are reviewed by **Mustafa SOYLU** before any changes go live.
+
+> This project is built for humanity. Quality and accuracy matter more than speed.
