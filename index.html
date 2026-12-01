@@ -5,16 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#000000">
 <meta name="description" content="syl — open-source bilingual language engine. .syl and .bezeme processor. Python. Zero dependencies. MIT.">
-<meta name="keywords" content="syl,bilingual language engine,.syl,.bezeme,python,open source,NLP,localization,multilingual,offline,MIT">
+<meta name="keywords" content="syl,bilingual,language engine,.syl,.bezeme,python,open source,NLP,localization,MIT">
 <meta name="author" content="Mustafa SOYLU">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="syl — Bilingual Language Engine">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230f0a1a'/%3E%3Ctext x='256' y='340' font-family='Arial Black' font-size='240' font-weight='900' text-anchor='middle' fill='%23a78bfa'%3Esyl%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230f0a1a'/%3E%3Ctext x='256' y='340' font-family='Arial' font-size='240' font-weight='900' text-anchor='middle' fill='%23a78bfa'%3Esyl%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mustafa-soylu-full-stack-developer.github.io/syl/">
 <meta property="og:title" content="syl — Bilingual Language Engine">
 <meta property="og:description" content="syl — open-source bilingual language engine. .syl and .bezeme processor. Python. Zero dependencies. MIT.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:site" content="@mustafasoylu">
+<meta name="twitter:title" content="syl — Bilingual Language Engine">
+<meta name="twitter:description" content="syl — open-source bilingual language engine. .syl and .bezeme processor. Python. Zero dependencies. MIT.">
 <link rel="canonical" href="https://mustafa-soylu-full-stack-developer.github.io/syl/">
   <link rel="alternate" hreflang="en" href="https://mustafa-soylu-full-stack-developer.github.io/syl/">
   <link rel="alternate" hreflang="tr" href="https://mustafa-soylu-full-stack-developer.github.io/syl/">
@@ -29,9 +33,8 @@
   <link rel="alternate" hreflang="x-default" href="https://mustafa-soylu-full-stack-developer.github.io/syl/">
 <link rel="manifest" href="./manifest.json">
 <title>syl — Bilingual Language Engine</title>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "syl — Bilingual Language Engine", "url": "https://mustafa-soylu-full-stack-developer.github.io/syl/", "inLanguage": ["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"], "author": {"@type": "Person", "name": "Mustafa SOYLU", "url": "https://github.com/mustafa-soylu-full-stack-developer"}, "description": "syl — open-source bilingual language engine. .syl and .bezeme processor. Python. Zero dependencies. MIT.", "license": "https://opensource.org/licenses/MIT"}</script>
-<style>:root{--acc:#a78bfa}
-:root{
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "syl — Bilingual Language Engine", "url": "https://mustafa-soylu-full-stack-developer.github.io/syl/", "inLanguage": ["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"], "author": {"@type": "Person", "name": "Mustafa SOYLU", "url": "https://github.com/mustafa-soylu-full-stack-developer"}, "description": "syl — open-source bilingual language engine. .syl and .bezeme processor. Python. Zero dependencies. MIT.", "license": "https://opensource.org/licenses/MIT"}</script>
+<style>:root{--acc:#a78bfa}:root{
   --bg:#000;--sur:#0d0d0d;--sur2:#111;
   --brd:#1a1a1a;--brd2:#252525;
   --txt:#e8e8e8;--mut:#777;--mut2:#444;
@@ -46,79 +49,61 @@ a{color:var(--acc,#ffd400);text-decoration:none}
 a:hover{text-decoration:underline}
 button{font:inherit}
 :focus-visible{outline:3px solid var(--acc,#ffd400);outline-offset:3px}
-
-/* NAV */
-.nav{position:sticky;top:0;z-index:100;background:rgba(0,0,0,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--brd);padding:.7rem max(1rem,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.nav{position:sticky;top:0;z-index:200;background:rgba(0,0,0,.93);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--brd);padding:.65rem max(1rem,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
 .nav-brand{font-size:.95rem;font-weight:800;color:var(--acc,#ffd400)}
-.nav-pill{font-size:.7rem;font-weight:700;border:1px solid var(--acc,#ffd400);color:var(--acc,#ffd400);padding:3px 10px;border-radius:20px}
-
-/* LANG DROPDOWN */
-.ldrop-wrap{position:relative;display:inline-block}
-.ldrop-btn{display:inline-flex;align-items:center;gap:.45rem;background:var(--sur2);border:1px solid var(--brd2);color:var(--txt);padding:.45rem .85rem;border-radius:.5rem;cursor:pointer;font-size:.82rem;font-weight:600;white-space:nowrap;transition:all .15s;min-height:38px}
+.nav-right{display:flex;align-items:center;gap:.6rem}
+.nav-pill{font-size:.7rem;font-weight:700;border:1px solid var(--acc,#ffd400);color:var(--acc,#ffd400);padding:3px 10px;border-radius:20px;white-space:nowrap}
+.ldrop{position:relative;display:inline-block}
+.ldrop-btn{display:inline-flex;align-items:center;gap:.4rem;background:var(--sur2);border:1px solid var(--brd2);color:var(--txt);padding:.38rem .8rem;border-radius:.45rem;cursor:pointer;font-size:.8rem;font-weight:600;white-space:nowrap;transition:all .15s;min-height:36px}
 .ldrop-btn:hover{border-color:var(--acc,#ffd400)}
-.ldrop-btn .arrow{font-size:.65rem;color:var(--mut);transition:transform .2s;margin-left:.2rem}
-.ldrop-btn.open .arrow{transform:rotate(180deg)}
-.ldrop-menu{position:absolute;top:calc(100% + 6px);left:0;background:var(--sur2);border:1px solid var(--brd2);border-radius:.6rem;box-shadow:0 8px 32px rgba(0,0,0,.7);min-width:170px;z-index:500;display:none;overflow:hidden}
+.ldrop-btn .arr{font-size:.6rem;color:var(--mut);transition:transform .2s}
+.ldrop-btn.open{border-color:var(--acc,#ffd400)}.ldrop-btn.open .arr{transform:rotate(180deg)}
+.ldrop-menu{position:absolute;top:calc(100% + 5px);right:0;background:var(--sur2);border:1px solid var(--brd2);border-radius:.6rem;box-shadow:0 12px 40px rgba(0,0,0,.85);min-width:168px;z-index:9999;display:none;overflow:hidden;animation:dropIn .15s ease}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .ldrop-menu.open{display:block}
-.ldrop-item{display:flex;align-items:center;gap:.55rem;padding:.55rem 1rem;cursor:pointer;font-size:.82rem;font-weight:500;color:var(--mut);transition:background .12s;white-space:nowrap}
+.ldrop-item{display:flex;align-items:center;gap:.55rem;padding:.52rem .95rem;cursor:pointer;font-size:.8rem;font-weight:500;color:var(--mut);transition:background .12s;white-space:nowrap}
 .ldrop-item:hover{background:var(--sur);color:var(--txt)}
-.ldrop-item.active{background:var(--sur);color:var(--acc,#ffd400);font-weight:700}
-.ldrop-item .item-flag{font-size:1.1rem;line-height:1;width:22px;text-align:center}
-.ldrop-item .item-name{flex:1}
-
-/* LANG SECTIONS */
-.ls{display:none}
-.ls.show{display:block}
-
-/* WRAP */
+.ldrop-item.active{color:var(--acc,#ffd400);font-weight:700;background:var(--sur)}
+.ldrop-item .if{font-size:1.05rem;width:20px;text-align:center;flex-shrink:0}
+.ls{display:none}.ls.show{display:block}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 1rem 5rem}
-
-/* HERO */
 .hero{padding:2.5rem 0 2rem;border-bottom:1px solid var(--brd);margin-bottom:2rem}
-.hero-title{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;line-height:1.15;color:var(--acc,#ffd400);margin-bottom:.5rem;letter-spacing:-.02em}
+.hero-title{font-size:clamp(1.75rem,5vw,2.75rem);font-weight:800;line-height:1.15;color:var(--acc,#ffd400);margin-bottom:.5rem;letter-spacing:-.02em}
 .hero-sub{font-size:1rem;font-weight:600;color:var(--txt);margin-bottom:.85rem}
 .badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.85rem}
 .badge{font-size:.75rem;font-weight:600;background:var(--sur2);border:1px solid var(--brd2);padding:.28rem .7rem;border-radius:20px;color:var(--mut)}
 .hero-about{font-size:.92rem;color:var(--mut);max-width:62ch;line-height:1.8}
-
-/* SECTIONS */
-.sec-title{font-size:1.15rem;font-weight:800;color:var(--txt);margin:2rem 0 .75rem}
-
-/* ACCORDION CARDS */
+.sec-h{font-size:1.1rem;font-weight:800;color:var(--txt);margin:2rem 0 .75rem}
 .cards{display:flex;flex-direction:column;gap:.5rem;margin-bottom:2rem}
 details.card{background:var(--sur);border:1px solid var(--brd);border-radius:var(--radius);overflow:hidden}
-details.card summary{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.1rem;cursor:pointer;font-size:.93rem;font-weight:700;color:var(--txt);list-style:none;gap:.5rem;transition:background .15s;user-select:none}
+details.card summary{display:flex;align-items:center;justify-content:space-between;padding:.82rem 1.1rem;cursor:pointer;font-size:.92rem;font-weight:700;color:var(--txt);list-style:none;gap:.5rem;transition:background .15s}
+details.card summary:hover{background:var(--sur2)}
 details.card summary::-webkit-details-marker{display:none}
 details.card summary::marker{display:none}
-details.card summary:hover{background:var(--sur2)}
-details.card summary .arrow{color:var(--mut);font-size:.8rem;transition:transform .2s;flex-shrink:0}
-details.card[open] summary .arrow{transform:rotate(180deg)}
+.c-arr{color:var(--mut);font-size:.78rem;transition:transform .2s;flex-shrink:0}
 details.card[open] summary{background:var(--sur2)}
-.card-body{padding:.75rem 1.1rem 1rem;font-size:.88rem;color:var(--mut);line-height:1.75;border-top:1px solid var(--brd)}
+details.card[open] .c-arr{transform:rotate(180deg)}
+.card-body{padding:.75rem 1.1rem 1rem;font-size:.87rem;color:var(--mut);line-height:1.75;border-top:1px solid var(--brd)}
 .card-body strong{color:var(--txt)}
-.card-body br{display:block;margin:.3rem 0}
-
-/* INSTALL BLOCK */
-.install-block{background:var(--sur);border:1px solid var(--brd);border-radius:var(--radius);padding:1.5rem;margin-bottom:2rem}
-.install-h{font-size:1.1rem;font-weight:800;color:var(--txt);margin-bottom:.4rem}
-.install-note{font-size:.85rem;font-weight:600;color:#22c55e;margin-bottom:1.25rem}
-.install-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
-.install-card{background:var(--sur2);border:1px solid var(--brd2);border-radius:var(--radius);padding:1rem}
-.picon{margin-bottom:.6rem}
-.install-card strong{display:block;font-size:.9rem;color:var(--txt);margin-bottom:.5rem}
-.install-card ol{padding-left:1.15rem;display:flex;flex-direction:column;gap:.3rem}
-.install-card li{font-size:.8rem;color:var(--mut);line-height:1.6}
-
-/* INSTALL CARD BUTTON */
-.install-btn{display:block;width:100%;margin-top:.75rem;padding:.6rem;background:var(--acc,#ffd400);color:#000;font-weight:800;font-size:.82rem;border:none;border-radius:.5rem;cursor:pointer;text-align:center;transition:all .15s}
-.install-btn:hover{opacity:.88;transform:scale(1.01)}
-.install-btn.ios-btn{background:#000;color:#fff;border:1px solid #333}
-.install-btn.pc-btn{background:#0078D4;color:#fff}
-.disclaimer{font-size:.82rem;color:var(--mut);border-left:3px solid #ef4444;padding:.7rem 1rem;background:var(--sur);border-radius:0 var(--radius) var(--radius) 0;line-height:1.65;margin-bottom:1.5rem}
-
-/* FOOTER */
+@media(min-width:580px){.cards{display:grid;grid-template-columns:repeat(2,1fr)}}
+.ib{background:var(--sur);border:1px solid var(--brd);border-radius:var(--radius);padding:1.4rem;margin-bottom:2rem}
+.ib-h{font-size:1.05rem;font-weight:800;color:var(--txt);margin-bottom:.35rem}
+.ib-note{font-size:.83rem;font-weight:600;color:#22c55e;margin-bottom:1.2rem}
+.ib-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.85rem}
+.ib-card{background:var(--sur2);border:1px solid var(--brd2);border-radius:var(--radius);padding:.95rem}
+.ib-icon{width:44px;height:44px;margin-bottom:.6rem}
+.ib-icon svg{width:100%;height:100%}
+.ib-card strong{display:block;font-size:.88rem;color:var(--txt);margin-bottom:.5rem}
+.ib-card ol{padding-left:1.1rem;display:flex;flex-direction:column;gap:.28rem}
+.ib-card li{font-size:.79rem;color:var(--mut);line-height:1.6}
+.pwa-btn{display:block;width:100%;margin-top:.7rem;padding:.6rem .9rem;font-size:.82rem;font-weight:800;border:none;border-radius:.5rem;cursor:pointer;text-align:center;transition:all .15s;letter-spacing:.02em}
+.pwa-btn-and{background:#3DDC84;color:#000}.pwa-btn-and:hover{background:#2fc870}
+.pwa-btn-pc{background:#0078D4;color:#fff}.pwa-btn-pc:hover{background:#006cbd}
+.pwa-btn:disabled{background:#222!important;color:#555!important;cursor:default!important}
+.ios-hint{margin-top:.7rem;background:#0a0a0a;border:1px solid var(--brd);border-radius:.45rem;padding:.45rem .7rem;font-size:.76rem;color:#888;text-align:center;line-height:1.55}
+.disc{font-size:.81rem;color:var(--mut);border-left:3px solid #ef4444;padding:.7rem 1rem;background:var(--sur);border-radius:0 var(--radius) var(--radius) 0;line-height:1.65;margin-bottom:1.5rem}
 .foot{border-top:1px solid var(--brd);margin-top:1rem}
-.foot-wrap{max-width:var(--max);margin:0 auto;padding:1.5rem 1rem 2rem}
+.foot-wrap{max-width:var(--max);margin:0 auto;padding:1.4rem 1rem 2rem}
 .foot-dev{font-size:.82rem;margin-bottom:.4rem}.foot-dev strong{color:var(--txt)}
 .foot-links{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
 .fl{display:inline-flex;align-items:center;gap:.3rem;padding:.28rem .65rem;border-radius:999px;border:1px solid;font-size:.73rem;font-weight:600;text-decoration:none;transition:all .15s}
@@ -129,935 +114,498 @@ details.card[open] summary{background:var(--sur2)}
 .fl-sug{border-color:#3b82f6;color:#3b82f6}.fl-sug:hover{background:#3b82f610;text-decoration:none}
 .foot-note{margin-top:.6rem;font-size:.73rem;color:var(--mut2)}
 .foot-note a{color:var(--mut)}
-
-@media(min-width:580px){.cards{display:grid;grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ═══ SHARE SECTION ═══════════════════════════════════════════ */
+.share-section{
+  background:var(--sur,#0d0d0d);
+  border:1px solid var(--brd,#1a1a1a);
+  border-radius:var(--radius,10px);
+  padding:1.25rem;
+  margin-bottom:2rem;
+}
+.share-label{
+  font-size:.72rem;font-weight:700;
+  letter-spacing:.09em;text-transform:uppercase;
+  color:var(--mut,#777);margin-bottom:.75rem;
+  text-align:center;
+}
+.share-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(72px,1fr));
+  gap:.45rem;
+  justify-items:center;
+}
+.sh{
+  display:flex;flex-direction:column;align-items:center;
+  gap:.28rem;text-decoration:none;
+  background:var(--sur2,#111);
+  border:1px solid var(--brd2,#252525);
+  border-radius:.55rem;
+  padding:.55rem .3rem .45rem;
+  cursor:pointer;
+  font-size:.6rem;font-weight:600;
+  color:var(--mut,#777);
+  text-align:center;line-height:1.3;
+  min-width:0;
+  transition:all .15s;
+}
+.sh:hover{background:#1a1a1a;text-decoration:none}
+.sh svg{width:18px;height:18px;flex-shrink:0}
+
+/* Platform colors */
+.sh-wa:hover{border-color:#25D366;color:#25D366}
+.sh-tg:hover{border-color:#2CA5E0;color:#2CA5E0}
+.sh-tw:hover{border-color:#1DA1F2;color:#1DA1F2}
+.sh-li:hover{border-color:#0077B5;color:#0077B5}
+.sh-fb:hover{border-color:#1877F2;color:#1877F2}
+.sh-rd:hover{border-color:#FF4500;color:#FF4500}
+.sh-em:hover{border-color:#ea4335;color:#ea4335}
+.sh-sms:hover{border-color:#2DB400;color:#2DB400}
+.sh-ms:hover{border-color:#00AFF0;color:#00AFF0}
+.sh-dc:hover{border-color:#5865F2;color:#5865F2}
+.sh-sl:hover{border-color:#4A154B;color:#a855f7}
+.sh-vi:hover{border-color:#E32954;color:#E32954}
+.sh-line:hover{border-color:#06C755;color:#06C755}
+.sh-vk:hover{border-color:#4C75A3;color:#4C75A3}
+.sh-tt:hover{border-color:#010101;color:#fff}
+.sh-pin:hover{border-color:#E60023;color:#E60023}
+.sh-gh:hover{border-color:#aaa;color:#fff}
+.sh-na:hover{border-color:var(--acc,#ffd400);color:var(--acc,#ffd400)}
+.sh-cp:hover{border-color:#aaa;color:#fff}
+.sh.copied{border-color:#22c55e!important;color:#22c55e!important}
 </style>
 </head>
 <body>
 <nav class="nav">
   <span class="nav-brand" id="nav-t">syl — Bilingual Language Engine</span>
-  <div style="display:flex;align-items:center;gap:.75rem">
-    <div class="ldrop-wrap" id="ldrop-syl">
-  <button class="ldrop-btn" id="ldrop-btn-syl" type="button" aria-haspopup="listbox" aria-expanded="false">
-    <span id="ldrop-flag-syl">🇬🇧</span>
+  <div class="nav-right">
+    <div class="ldrop" id="ldrop-syl">
+  <button class="ldrop-btn" id="ldrop-btn-syl" type="button"
+          aria-haspopup="listbox" aria-expanded="false">
+    <span id="ldrop-flag-syl">&#127468;&#127463;</span>
     <span id="ldrop-name-syl">English</span>
-    <span class="arrow">▾</span>
+    <span class="arr">&#9662;</span>
   </button>
-  <div class="ldrop-menu" id="ldrop-menu-syl" role="listbox">
-    <div class="ldrop-item" data-lang="en" role="option"><span class="item-flag">🇬🇧</span><span class="item-name">English</span></div><div class="ldrop-item" data-lang="tr" role="option"><span class="item-flag">🇹🇷</span><span class="item-name">Türkçe</span></div><div class="ldrop-item" data-lang="ar" role="option"><span class="item-flag">🇸🇦</span><span class="item-name">العربية</span></div><div class="ldrop-item" data-lang="es" role="option"><span class="item-flag">🇪🇸</span><span class="item-name">Español</span></div><div class="ldrop-item" data-lang="pt" role="option"><span class="item-flag">🇧🇷</span><span class="item-name">Português</span></div><div class="ldrop-item" data-lang="ru" role="option"><span class="item-flag">🇷🇺</span><span class="item-name">Русский</span></div><div class="ldrop-item" data-lang="zh" role="option"><span class="item-flag">🇨🇳</span><span class="item-name">中文</span></div><div class="ldrop-item" data-lang="de" role="option"><span class="item-flag">🇩🇪</span><span class="item-name">Deutsch</span></div><div class="ldrop-item" data-lang="fr" role="option"><span class="item-flag">🇫🇷</span><span class="item-name">Français</span></div><div class="ldrop-item" data-lang="ja" role="option"><span class="item-flag">🇯🇵</span><span class="item-name">日本語</span></div>
-  </div>
+  <div class="ldrop-menu" id="ldrop-menu-syl" role="listbox"><div class="ldrop-item" data-lang="en" role="option"><span class="if">🇬🇧</span><span>English</span></div><div class="ldrop-item" data-lang="tr" role="option"><span class="if">🇹🇷</span><span>Türkçe</span></div><div class="ldrop-item" data-lang="ar" role="option"><span class="if">🇸🇦</span><span>العربية</span></div><div class="ldrop-item" data-lang="es" role="option"><span class="if">🇪🇸</span><span>Español</span></div><div class="ldrop-item" data-lang="pt" role="option"><span class="if">🇧🇷</span><span>Português</span></div><div class="ldrop-item" data-lang="ru" role="option"><span class="if">🇷🇺</span><span>Русский</span></div><div class="ldrop-item" data-lang="zh" role="option"><span class="if">🇨🇳</span><span>中文</span></div><div class="ldrop-item" data-lang="de" role="option"><span class="if">🇩🇪</span><span>Deutsch</span></div><div class="ldrop-item" data-lang="fr" role="option"><span class="if">🇫🇷</span><span>Français</span></div><div class="ldrop-item" data-lang="ja" role="option"><span class="if">🇯🇵</span><span>日本語</span></div></div>
 </div>
-    <span class="nav-pill">✓ Offline · Free · No Ads</span>
+    <span class="nav-pill">&#10003; Offline &#183; Free &#183; No Ads</span>
   </div>
 </nav>
 <div class="wrap">
 <div class="ls" id="l-en" data-dir="ltr" data-title="syl — Bilingual Language Engine">
-  <div class="hero">
-    <h1 class="hero-title">syl — Bilingual Language Engine</h1>
-    <p class="hero-sub">Process · Transform · Render bilingual content</p>
-    <div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div>
-    <p class="hero-about">An experimental bilingual language engine and local web runtime written in Python. Processes .syl content files (bilingual key-value pairs) and .bezeme decoration files (CSS-like styling). Zero external dependencies. Works offline.</p>
-  </div>
-  <p class="sec-title">Features</p>
-  <div class="cards"><details class="card">
-  <summary>.syl File Format<span class="arrow">▾</span></summary>
-  <div class="card-body">Defines bilingual content with primary/secondary language pairs:<br><br><code>@lang primary=en secondary=tr</code><br><code>@version 1.0</code><br><br><code>[greeting]</code><br><code>en: Hello, World!</code><br><code>tr: Merhaba, Dünya!</code><br><br>Plain text, UTF-8, human-readable, version-control friendly.</div>
-</details>
-<details class="card">
-  <summary>.bezeme Decoration File<span class="arrow">▾</span></summary>
-  <div class="card-body">Applies visual and structural rules to named content blocks:<br><br><code>@theme dark</code><br><code>@font-size 16px</code><br><br><code>[greeting]</code><br><code>style: heading</code><br><code>color: accent</code><br><code>weight: bold</code><br><br>Automatically converted to CSS by the syl engine.</div>
-</details>
-<details class="card">
-  <summary>Processing Pipeline<span class="arrow">▾</span></summary>
-  <div class="card-body">1. <strong>Parse</strong> — tokenize .syl into language blocks, extract header metadata<br>2. <strong>Resolve</strong> — load matching .bezeme, apply decoration rules per block<br>3. <strong>Transform</strong> — apply layout and style directives, produce intermediate representation<br>4. <strong>Render</strong> — output formatted content in target language (HTML, plain text, or custom)</div>
-</details>
-<details class="card">
-  <summary>Zero External Dependencies<span class="arrow">▾</span></summary>
-  <div class="card-body">Uses only Python standard library: os, sys, json, re, pathlib, io.<br><br>No pip install required. No network calls. Works fully offline. No cloud processing. Thread-safe file I/O with proper UTF-8 encoding handling.</div>
-</details>
-<details class="card">
-  <summary>UTF-8 & All Writing Systems<span class="arrow">▾</span></summary>
-  <div class="card-body">Full Unicode support across all scripts: left-to-right (Latin, Cyrillic, Greek), right-to-left (Arabic, Hebrew), CJK (Chinese, Japanese, Korean), and all other Unicode scripts.<br><br>BOM-safe read/write operations.</div>
-</details>
-<details class="card">
-  <summary>syl Ecosystem<span class="arrow">▾</span></summary>
-  <div class="card-body"><strong>syl</strong> — language syntax, .syl page processing, local web server<br><strong>sylambar</strong> — zlib-compressed JSON local datastore<br><strong>sylsir</strong> — AES-GCM encryption adapter<br><strong>syldamga</strong> — decorative QR/PNG stamps + dHash camera matching</div>
-</details>
-</div>
-  <div class="install-block">
-  <h2 class="install-h">Install on Your Device</h2>
-  <p class="install-note">✓ Once installed, opens instantly — works without internet.</p>
-  <div class="install-grid">
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
-  <circle cx="13" cy="27" r="2.5" fill="white"/>
-  <circle cx="27" cy="27" r="2.5" fill="white"/>
-  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="14" cy="12" r="1.5" fill="white"/>
-  <circle cx="26" cy="12" r="1.5" fill="white"/>
-</svg></div>
-      <strong>Android</strong>
-      <ol><li>Open in Chrome</li><li>Tap ⋮ menu → Add to Home Screen</li><li>Tap Add</li></ol>
-      <button class="install-btn" id="pwa-install-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Add to Home Screen
-      </button>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#000"/>
-  <circle cx="20" cy="15" r="5" fill="white"/>
-  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>iPhone / iPad</strong>
-      <ol><li>Open in Safari</li><li>Tap Share button ↑</li><li>Tap Add to Home Screen</li></ol>
-      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
-        Safari → Share ↑ → Add to Home Screen
-      </div>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#0078D4"/>
-  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
-  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>Windows / Mac</strong>
-      <ol><li>Open in Chrome or Edge</li><li>Click install icon ⊕ in address bar</li><li>Click Install</li></ol>
-      <button class="install-btn pc-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Install App
-      </button>
-    </div>
-  </div>
-</div>
-  
+<div class="hero"><h1 class="hero-title">syl — Bilingual Language Engine</h1><p class="hero-sub">Process · Transform · Render bilingual content</p><div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div><p class="hero-about">An experimental bilingual language engine and local web runtime written in Python. Processes .syl content files (bilingual key-value pairs) and .bezeme decoration files (CSS-like styling). Zero external dependencies. Works offline.</p></div>
+<p class="sec-h">Features</p>
+<div class="cards"><details class="card"><summary><span>.syl File Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Defines bilingual content with primary/secondary language pairs:<br><br><code>@lang primary=en secondary=tr</code><br><code>@version 1.0</code><br><br><code>[greeting]</code><br><code>en: Hello, World!</code><br><code>tr: Merhaba, Dünya!</code><br><br>Plain text, UTF-8, human-readable, version-control friendly.</div></details><details class="card"><summary><span>.bezeme Decoration File</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Applies visual and structural rules to named content blocks:<br><br><code>@theme dark</code><br><code>@font-size 16px</code><br><br><code>[greeting]</code><br><code>style: heading</code><br><code>color: accent</code><br><code>weight: bold</code><br><br>Automatically converted to CSS by the syl engine.</div></details><details class="card"><summary><span>Processing Pipeline</span><span class="c-arr">&#9662;</span></summary><div class="card-body">1. <strong>Parse</strong> — tokenize .syl into language blocks, extract header metadata<br>2. <strong>Resolve</strong> — load matching .bezeme, apply decoration rules per block<br>3. <strong>Transform</strong> — apply layout and style directives, produce intermediate representation<br>4. <strong>Render</strong> — output formatted content in target language (HTML, plain text, or custom)</div></details><details class="card"><summary><span>Zero External Dependencies</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Uses only Python standard library: os, sys, json, re, pathlib, io.<br><br>No pip install required. No network calls. Works fully offline. No cloud processing. Thread-safe file I/O with proper UTF-8 encoding handling.</div></details><details class="card"><summary><span>UTF-8 & All Writing Systems</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Full Unicode support across all scripts: left-to-right (Latin, Cyrillic, Greek), right-to-left (Arabic, Hebrew), CJK (Chinese, Japanese, Korean), and all other Unicode scripts.<br><br>BOM-safe read/write operations.</div></details><details class="card"><summary><span>syl Ecosystem</span><span class="c-arr">&#9662;</span></summary><div class="card-body"><strong>syl</strong> — language syntax, .syl page processing, local web server<br><strong>sylambar</strong> — zlib-compressed JSON local datastore<br><strong>sylsir</strong> — AES-GCM encryption adapter<br><strong>syldamga</strong> — decorative QR/PNG stamps + dHash camera matching</div></details></div>
 </div>
 <div class="ls" id="l-tr" data-dir="ltr" data-title="syl — İkidilli Dil Motoru">
-  <div class="hero">
-    <h1 class="hero-title">syl — İkidilli Dil Motoru</h1>
-    <p class="hero-sub">İşle · Dönüştür · İkidilli içerik</p>
-    <div class="badges"><span class="badge">Açık Kaynak</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Çevrimdışı</span></div>
-    <p class="hero-about">Python ile yazılmış deneysel ikidilli dil motoru. .syl içerik dosyalarını ve .bezeme dekorasyon dosyalarını işler. Sıfır harici bağımlılık. Çevrimdışı çalışır.</p>
-  </div>
-  <p class="sec-title">Özellikler</p>
-  <div class="cards"><details class="card">
-  <summary>.syl Dosya Formatı<span class="arrow">▾</span></summary>
-  <div class="card-body">Birincil/ikincil dil çiftleriyle ikidilli içerik tanımlar:<br><br><code>@lang primary=en secondary=tr</code><br><br><code>[selamlama]</code><br><code>en: Hello!</code><br><code>tr: Merhaba!</code></div>
-</details>
-<details class="card">
-  <summary>.bezeme Dekorasyon Dosyası<span class="arrow">▾</span></summary>
-  <div class="card-body">Adlandırılmış içerik bloklarına görsel kurallar uygular. syl motoru tarafından otomatik CSS'e dönüştürülür.</div>
-</details>
-<details class="card">
-  <summary>İşleme Hattı<span class="arrow">▾</span></summary>
-  <div class="card-body">1. Ayırıştır → 2. Çöz → 3. Dönüştür → 4. Oluştur</div>
-</details>
-<details class="card">
-  <summary>Sıfır Harici Bağımlılık<span class="arrow">▾</span></summary>
-  <div class="card-body">Yalnızca Python stdlib kullanır. pip install gerekmez. Çevrimdışı çalışır.</div>
-</details>
-<details class="card">
-  <summary>UTF-8 ve Tüm Yazı Sistemleri<span class="arrow">▾</span></summary>
-  <div class="card-body">Soldan sağa, sağdan sola, CJK dahil tam Unicode desteği.</div>
-</details>
-<details class="card">
-  <summary>syl Ekosistemi<span class="arrow">▾</span></summary>
-  <div class="card-body">syl · sylambar · sylsir · syldamga</div>
-</details>
-</div>
-  <div class="install-block">
-  <h2 class="install-h">Cihazınıza Kurun</h2>
-  <p class="install-note">✓ Kurulduktan sonra internetsiz açılır.</p>
-  <div class="install-grid">
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
-  <circle cx="13" cy="27" r="2.5" fill="white"/>
-  <circle cx="27" cy="27" r="2.5" fill="white"/>
-  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="14" cy="12" r="1.5" fill="white"/>
-  <circle cx="26" cy="12" r="1.5" fill="white"/>
-</svg></div>
-      <strong>Android</strong>
-      <ol><li>Chrome'da açın</li><li>⋮ menüsü → Ana Ekrana Ekle</li><li>Ekle'ye dokunun</li></ol>
-      <button class="install-btn" id="pwa-install-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Add to Home Screen
-      </button>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#000"/>
-  <circle cx="20" cy="15" r="5" fill="white"/>
-  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>iPhone / iPad</strong>
-      <ol><li>Safari'de açın</li><li>Paylaş düğmesine ↑ dokunun</li><li>Ana Ekrana Ekle'ye dokunun</li></ol>
-      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
-        Safari → Share ↑ → Add to Home Screen
-      </div>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#0078D4"/>
-  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
-  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>Windows / Mac</strong>
-      <ol><li>Chrome veya Edge'de açın</li><li>Adres çubuğundaki ⊕ ikonuna tıklayın</li><li>Yükle'ye tıklayın</li></ol>
-      <button class="install-btn pc-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Install App
-      </button>
-    </div>
-  </div>
-</div>
-  
+<div class="hero"><h1 class="hero-title">syl — İkidilli Dil Motoru</h1><p class="hero-sub">İşle · Dönüştür · İkidilli içerik</p><div class="badges"><span class="badge">Açık Kaynak</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Çevrimdışı</span></div><p class="hero-about">Python ile yazılmış deneysel ikidilli dil motoru. .syl içerik dosyalarını ve .bezeme dekorasyon dosyalarını işler. Sıfır harici bağımlılık. Çevrimdışı çalışır.</p></div>
+<p class="sec-h">Özellikler</p>
+<div class="cards"><details class="card"><summary><span>.syl Dosya Formatı</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Birincil/ikincil dil çiftleriyle ikidilli içerik tanımlar:<br><br><code>@lang primary=en secondary=tr</code><br><br><code>[selamlama]</code><br><code>en: Hello!</code><br><code>tr: Merhaba!</code></div></details><details class="card"><summary><span>.bezeme Dekorasyon Dosyası</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Adlandırılmış içerik bloklarına görsel kurallar uygular. syl motoru tarafından otomatik CSS'e dönüştürülür.</div></details><details class="card"><summary><span>İşleme Hattı</span><span class="c-arr">&#9662;</span></summary><div class="card-body">1. Ayırıştır → 2. Çöz → 3. Dönüştür → 4. Oluştur</div></details><details class="card"><summary><span>Sıfır Harici Bağımlılık</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Yalnızca Python stdlib kullanır. pip install gerekmez. Çevrimdışı çalışır.</div></details><details class="card"><summary><span>UTF-8 ve Tüm Yazı Sistemleri</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Soldan sağa, sağdan sola, CJK dahil tam Unicode desteği.</div></details><details class="card"><summary><span>syl Ekosistemi</span><span class="c-arr">&#9662;</span></summary><div class="card-body">syl · sylambar · sylsir · syldamga</div></details></div>
 </div>
 <div class="ls" id="l-ar" data-dir="rtl" data-title="syl — محرك اللغة ثنائي">
-  <div class="hero">
-    <h1 class="hero-title">syl — محرك اللغة ثنائي</h1>
-    <p class="hero-sub">Process · Transform · Render bilingual content</p>
-    <div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div>
-    <p class="hero-about">محرك لغة ثنائي تجريبي مكتوب بـ Python. يعالج ملفات .syl و .bezeme. بدون تبعيات خارجية.</p>
-  </div>
-  <p class="sec-title">Features</p>
-  <div class="cards"><details class="card">
-  <summary>.syl Format<span class="arrow">▾</span></summary>
-  <div class="card-body">@lang primary=en secondary=tr
+<div class="hero"><h1 class="hero-title">syl — محرك اللغة ثنائي</h1><p class="hero-sub">Process · Transform · Render bilingual content</p><div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div><p class="hero-about">محرك لغة ثنائي تجريبي مكتوب بـ Python. يعالج ملفات .syl و .bezeme. بدون تبعيات خارجية.</p></div>
+<p class="sec-h">Features</p>
+<div class="cards"><details class="card"><summary><span>.syl Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">@lang primary=en secondary=tr
 [greeting]
 en: Hello
-tr: Merhaba</div>
-</details>
-<details class="card">
-  <summary>.bezeme Format<span class="arrow">▾</span></summary>
-  <div class="card-body">@theme dark
+tr: Merhaba</div></details><details class="card"><summary><span>.bezeme Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">@theme dark
 [greeting]
 style: heading
-color: accent</div>
-</details>
-<details class="card">
-  <summary>Pipeline<span class="arrow">▾</span></summary>
-  <div class="card-body">Parse → Resolve → Transform → Render</div>
-</details>
-<details class="card">
-  <summary>Zero Dependencies<span class="arrow">▾</span></summary>
-  <div class="card-body">Python stdlib only. No pip install.</div>
-</details>
-<details class="card">
-  <summary>UTF-8<span class="arrow">▾</span></summary>
-  <div class="card-body">All writing systems supported.</div>
-</details>
-<details class="card">
-  <summary>Ecosystem<span class="arrow">▾</span></summary>
-  <div class="card-body">syl · sylambar · sylsir · syldamga</div>
-</details>
-</div>
-  <div class="install-block">
-  <h2 class="install-h">ثبّت على جهازك</h2>
-  <p class="install-note">✓ يفتح فوراً بدون إنترنت بعد التثبيت.</p>
-  <div class="install-grid">
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
-  <circle cx="13" cy="27" r="2.5" fill="white"/>
-  <circle cx="27" cy="27" r="2.5" fill="white"/>
-  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="14" cy="12" r="1.5" fill="white"/>
-  <circle cx="26" cy="12" r="1.5" fill="white"/>
-</svg></div>
-      <strong>Android</strong>
-      <ol><li>افتح في Chrome</li><li>القائمة ⋮ → إضافة إلى الشاشة الرئيسية</li><li>أضف</li></ol>
-      <button class="install-btn" id="pwa-install-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Add to Home Screen
-      </button>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#000"/>
-  <circle cx="20" cy="15" r="5" fill="white"/>
-  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>iPhone / iPad</strong>
-      <ol><li>افتح في Safari</li><li>زر المشاركة ↑</li><li>إضافة إلى الشاشة الرئيسية</li></ol>
-      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
-        Safari → Share ↑ → Add to Home Screen
-      </div>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#0078D4"/>
-  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
-  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>Windows / Mac</strong>
-      <ol><li>افتح في Chrome أو Edge</li><li>أيقونة ⊕ في شريط العنوان</li><li>ثبّت</li></ol>
-      <button class="install-btn pc-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Install App
-      </button>
-    </div>
-  </div>
-</div>
-  
+color: accent</div></details><details class="card"><summary><span>Pipeline</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Parse → Resolve → Transform → Render</div></details><details class="card"><summary><span>Zero Dependencies</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Python stdlib only. No pip install.</div></details><details class="card"><summary><span>UTF-8</span><span class="c-arr">&#9662;</span></summary><div class="card-body">All writing systems supported.</div></details><details class="card"><summary><span>Ecosystem</span><span class="c-arr">&#9662;</span></summary><div class="card-body">syl · sylambar · sylsir · syldamga</div></details></div>
 </div>
 <div class="ls" id="l-es" data-dir="ltr" data-title="syl — Motor Bilingüe">
-  <div class="hero">
-    <h1 class="hero-title">syl — Motor Bilingüe</h1>
-    <p class="hero-sub">Process · Transform · Render bilingual content</p>
-    <div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div>
-    <p class="hero-about">Motor de lenguaje bilingüe experimental en Python. Procesa archivos .syl y .bezeme. Sin dependencias externas.</p>
-  </div>
-  <p class="sec-title">Features</p>
-  <div class="cards"><details class="card">
-  <summary>.syl Format<span class="arrow">▾</span></summary>
-  <div class="card-body">@lang primary=en secondary=tr
+<div class="hero"><h1 class="hero-title">syl — Motor Bilingüe</h1><p class="hero-sub">Process · Transform · Render bilingual content</p><div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div><p class="hero-about">Motor de lenguaje bilingüe experimental en Python. Procesa archivos .syl y .bezeme. Sin dependencias externas.</p></div>
+<p class="sec-h">Features</p>
+<div class="cards"><details class="card"><summary><span>.syl Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">@lang primary=en secondary=tr
 [greeting]
 en: Hello
-tr: Merhaba</div>
-</details>
-<details class="card">
-  <summary>.bezeme Format<span class="arrow">▾</span></summary>
-  <div class="card-body">@theme dark
+tr: Merhaba</div></details><details class="card"><summary><span>.bezeme Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">@theme dark
 [greeting]
 style: heading
-color: accent</div>
-</details>
-<details class="card">
-  <summary>Pipeline<span class="arrow">▾</span></summary>
-  <div class="card-body">Parse → Resolve → Transform → Render</div>
-</details>
-<details class="card">
-  <summary>Zero Dependencies<span class="arrow">▾</span></summary>
-  <div class="card-body">Python stdlib only. No pip install.</div>
-</details>
-<details class="card">
-  <summary>UTF-8<span class="arrow">▾</span></summary>
-  <div class="card-body">All writing systems supported.</div>
-</details>
-<details class="card">
-  <summary>Ecosystem<span class="arrow">▾</span></summary>
-  <div class="card-body">syl · sylambar · sylsir · syldamga</div>
-</details>
-</div>
-  <div class="install-block">
-  <h2 class="install-h">Instala en tu Dispositivo</h2>
-  <p class="install-note">✓ Una vez instalada, se abre sin internet.</p>
-  <div class="install-grid">
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
-  <circle cx="13" cy="27" r="2.5" fill="white"/>
-  <circle cx="27" cy="27" r="2.5" fill="white"/>
-  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="14" cy="12" r="1.5" fill="white"/>
-  <circle cx="26" cy="12" r="1.5" fill="white"/>
-</svg></div>
-      <strong>Android</strong>
-      <ol><li>Abre en Chrome</li><li>Menú ⋮ → Añadir a pantalla de inicio</li><li>Añadir</li></ol>
-      <button class="install-btn" id="pwa-install-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Add to Home Screen
-      </button>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#000"/>
-  <circle cx="20" cy="15" r="5" fill="white"/>
-  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>iPhone / iPad</strong>
-      <ol><li>Abre en Safari</li><li>Botón Compartir ↑</li><li>Añadir a pantalla de inicio</li></ol>
-      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
-        Safari → Share ↑ → Add to Home Screen
-      </div>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#0078D4"/>
-  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
-  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>Windows / Mac</strong>
-      <ol><li>Abre en Chrome o Edge</li><li>Icono ⊕ en la barra</li><li>Instalar</li></ol>
-      <button class="install-btn pc-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Install App
-      </button>
-    </div>
-  </div>
-</div>
-  
+color: accent</div></details><details class="card"><summary><span>Pipeline</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Parse → Resolve → Transform → Render</div></details><details class="card"><summary><span>Zero Dependencies</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Python stdlib only. No pip install.</div></details><details class="card"><summary><span>UTF-8</span><span class="c-arr">&#9662;</span></summary><div class="card-body">All writing systems supported.</div></details><details class="card"><summary><span>Ecosystem</span><span class="c-arr">&#9662;</span></summary><div class="card-body">syl · sylambar · sylsir · syldamga</div></details></div>
 </div>
 <div class="ls" id="l-pt" data-dir="ltr" data-title="syl — Motor Bilíngue">
-  <div class="hero">
-    <h1 class="hero-title">syl — Motor Bilíngue</h1>
-    <p class="hero-sub">Process · Transform · Render bilingual content</p>
-    <div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div>
-    <p class="hero-about">Motor de linguagem bilíngue experimental em Python. Processa arquivos .syl e .bezeme. Sem dependências.</p>
-  </div>
-  <p class="sec-title">Features</p>
-  <div class="cards"><details class="card">
-  <summary>.syl Format<span class="arrow">▾</span></summary>
-  <div class="card-body">@lang primary=en secondary=tr
+<div class="hero"><h1 class="hero-title">syl — Motor Bilíngue</h1><p class="hero-sub">Process · Transform · Render bilingual content</p><div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div><p class="hero-about">Motor de linguagem bilíngue experimental em Python. Processa arquivos .syl e .bezeme. Sem dependências.</p></div>
+<p class="sec-h">Features</p>
+<div class="cards"><details class="card"><summary><span>.syl Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">@lang primary=en secondary=tr
 [greeting]
 en: Hello
-tr: Merhaba</div>
-</details>
-<details class="card">
-  <summary>.bezeme Format<span class="arrow">▾</span></summary>
-  <div class="card-body">@theme dark
+tr: Merhaba</div></details><details class="card"><summary><span>.bezeme Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">@theme dark
 [greeting]
 style: heading
-color: accent</div>
-</details>
-<details class="card">
-  <summary>Pipeline<span class="arrow">▾</span></summary>
-  <div class="card-body">Parse → Resolve → Transform → Render</div>
-</details>
-<details class="card">
-  <summary>Zero Dependencies<span class="arrow">▾</span></summary>
-  <div class="card-body">Python stdlib only. No pip install.</div>
-</details>
-<details class="card">
-  <summary>UTF-8<span class="arrow">▾</span></summary>
-  <div class="card-body">All writing systems supported.</div>
-</details>
-<details class="card">
-  <summary>Ecosystem<span class="arrow">▾</span></summary>
-  <div class="card-body">syl · sylambar · sylsir · syldamga</div>
-</details>
-</div>
-  <div class="install-block">
-  <h2 class="install-h">Instale no Seu Dispositivo</h2>
-  <p class="install-note">✓ Após instalar, abre sem internet.</p>
-  <div class="install-grid">
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
-  <circle cx="13" cy="27" r="2.5" fill="white"/>
-  <circle cx="27" cy="27" r="2.5" fill="white"/>
-  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="14" cy="12" r="1.5" fill="white"/>
-  <circle cx="26" cy="12" r="1.5" fill="white"/>
-</svg></div>
-      <strong>Android</strong>
-      <ol><li>Abra no Chrome</li><li>Menu ⋮ → Adicionar à tela inicial</li><li>Adicionar</li></ol>
-      <button class="install-btn" id="pwa-install-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Add to Home Screen
-      </button>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#000"/>
-  <circle cx="20" cy="15" r="5" fill="white"/>
-  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>iPhone / iPad</strong>
-      <ol><li>Abra no Safari</li><li>Botão Compartilhar ↑</li><li>Adicionar à tela inicial</li></ol>
-      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
-        Safari → Share ↑ → Add to Home Screen
-      </div>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#0078D4"/>
-  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
-  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>Windows / Mac</strong>
-      <ol><li>Abra no Chrome ou Edge</li><li>Ícone ⊕ na barra</li><li>Instalar</li></ol>
-      <button class="install-btn pc-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Install App
-      </button>
-    </div>
-  </div>
-</div>
-  
+color: accent</div></details><details class="card"><summary><span>Pipeline</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Parse → Resolve → Transform → Render</div></details><details class="card"><summary><span>Zero Dependencies</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Python stdlib only. No pip install.</div></details><details class="card"><summary><span>UTF-8</span><span class="c-arr">&#9662;</span></summary><div class="card-body">All writing systems supported.</div></details><details class="card"><summary><span>Ecosystem</span><span class="c-arr">&#9662;</span></summary><div class="card-body">syl · sylambar · sylsir · syldamga</div></details></div>
 </div>
 <div class="ls" id="l-ru" data-dir="ltr" data-title="syl — Двуязычный Движок">
-  <div class="hero">
-    <h1 class="hero-title">syl — Двуязычный Движок</h1>
-    <p class="hero-sub">Process · Transform · Render bilingual content</p>
-    <div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div>
-    <p class="hero-about">Экспериментальный двуязычный языковой движок на Python. Обрабатывает файлы .syl и .bezeme.</p>
-  </div>
-  <p class="sec-title">Features</p>
-  <div class="cards"><details class="card">
-  <summary>.syl Format<span class="arrow">▾</span></summary>
-  <div class="card-body">@lang primary=en secondary=tr
+<div class="hero"><h1 class="hero-title">syl — Двуязычный Движок</h1><p class="hero-sub">Process · Transform · Render bilingual content</p><div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div><p class="hero-about">Экспериментальный двуязычный языковой движок на Python. Обрабатывает файлы .syl и .bezeme.</p></div>
+<p class="sec-h">Features</p>
+<div class="cards"><details class="card"><summary><span>.syl Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">@lang primary=en secondary=tr
 [greeting]
 en: Hello
-tr: Merhaba</div>
-</details>
-<details class="card">
-  <summary>.bezeme Format<span class="arrow">▾</span></summary>
-  <div class="card-body">@theme dark
+tr: Merhaba</div></details><details class="card"><summary><span>.bezeme Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">@theme dark
 [greeting]
 style: heading
-color: accent</div>
-</details>
-<details class="card">
-  <summary>Pipeline<span class="arrow">▾</span></summary>
-  <div class="card-body">Parse → Resolve → Transform → Render</div>
-</details>
-<details class="card">
-  <summary>Zero Dependencies<span class="arrow">▾</span></summary>
-  <div class="card-body">Python stdlib only. No pip install.</div>
-</details>
-<details class="card">
-  <summary>UTF-8<span class="arrow">▾</span></summary>
-  <div class="card-body">All writing systems supported.</div>
-</details>
-<details class="card">
-  <summary>Ecosystem<span class="arrow">▾</span></summary>
-  <div class="card-body">syl · sylambar · sylsir · syldamga</div>
-</details>
-</div>
-  <div class="install-block">
-  <h2 class="install-h">Установите на устройство</h2>
-  <p class="install-note">✓ После установки открывается без интернета.</p>
-  <div class="install-grid">
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
-  <circle cx="13" cy="27" r="2.5" fill="white"/>
-  <circle cx="27" cy="27" r="2.5" fill="white"/>
-  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="14" cy="12" r="1.5" fill="white"/>
-  <circle cx="26" cy="12" r="1.5" fill="white"/>
-</svg></div>
-      <strong>Android</strong>
-      <ol><li>Откройте в Chrome</li><li>Меню ⋮ → На главный экран</li><li>Добавить</li></ol>
-      <button class="install-btn" id="pwa-install-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Add to Home Screen
-      </button>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#000"/>
-  <circle cx="20" cy="15" r="5" fill="white"/>
-  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>iPhone / iPad</strong>
-      <ol><li>Откройте в Safari</li><li>Кнопка «Поделиться» ↑</li><li>На экран «Домой»</li></ol>
-      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
-        Safari → Share ↑ → Add to Home Screen
-      </div>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#0078D4"/>
-  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
-  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>Windows / Mac</strong>
-      <ol><li>Откройте в Chrome или Edge</li><li>Значок ⊕ в адресной строке</li><li>Установить</li></ol>
-      <button class="install-btn pc-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Install App
-      </button>
-    </div>
-  </div>
-</div>
-  
+color: accent</div></details><details class="card"><summary><span>Pipeline</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Parse → Resolve → Transform → Render</div></details><details class="card"><summary><span>Zero Dependencies</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Python stdlib only. No pip install.</div></details><details class="card"><summary><span>UTF-8</span><span class="c-arr">&#9662;</span></summary><div class="card-body">All writing systems supported.</div></details><details class="card"><summary><span>Ecosystem</span><span class="c-arr">&#9662;</span></summary><div class="card-body">syl · sylambar · sylsir · syldamga</div></details></div>
 </div>
 <div class="ls" id="l-zh" data-dir="ltr" data-title="syl — 双语语言引擎">
-  <div class="hero">
-    <h1 class="hero-title">syl — 双语语言引擎</h1>
-    <p class="hero-sub">Process · Transform · Render bilingual content</p>
-    <div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div>
-    <p class="hero-about">Python编写的实验性双语语言引擎。处理.syl和.bezeme文件。零外部依赖。</p>
-  </div>
-  <p class="sec-title">Features</p>
-  <div class="cards"><details class="card">
-  <summary>.syl Format<span class="arrow">▾</span></summary>
-  <div class="card-body">@lang primary=en secondary=tr
+<div class="hero"><h1 class="hero-title">syl — 双语语言引擎</h1><p class="hero-sub">Process · Transform · Render bilingual content</p><div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div><p class="hero-about">Python编写的实验性双语语言引擎。处理.syl和.bezeme文件。零外部依赖。</p></div>
+<p class="sec-h">Features</p>
+<div class="cards"><details class="card"><summary><span>.syl Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">@lang primary=en secondary=tr
 [greeting]
 en: Hello
-tr: Merhaba</div>
-</details>
-<details class="card">
-  <summary>.bezeme Format<span class="arrow">▾</span></summary>
-  <div class="card-body">@theme dark
+tr: Merhaba</div></details><details class="card"><summary><span>.bezeme Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">@theme dark
 [greeting]
 style: heading
-color: accent</div>
-</details>
-<details class="card">
-  <summary>Pipeline<span class="arrow">▾</span></summary>
-  <div class="card-body">Parse → Resolve → Transform → Render</div>
-</details>
-<details class="card">
-  <summary>Zero Dependencies<span class="arrow">▾</span></summary>
-  <div class="card-body">Python stdlib only. No pip install.</div>
-</details>
-<details class="card">
-  <summary>UTF-8<span class="arrow">▾</span></summary>
-  <div class="card-body">All writing systems supported.</div>
-</details>
-<details class="card">
-  <summary>Ecosystem<span class="arrow">▾</span></summary>
-  <div class="card-body">syl · sylambar · sylsir · syldamga</div>
-</details>
-</div>
-  <div class="install-block">
-  <h2 class="install-h">安装到您的设备</h2>
-  <p class="install-note">✓ 安装后无网络即可打开。</p>
-  <div class="install-grid">
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
-  <circle cx="13" cy="27" r="2.5" fill="white"/>
-  <circle cx="27" cy="27" r="2.5" fill="white"/>
-  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="14" cy="12" r="1.5" fill="white"/>
-  <circle cx="26" cy="12" r="1.5" fill="white"/>
-</svg></div>
-      <strong>Android</strong>
-      <ol><li>在Chrome中打开</li><li>菜单⋮ → 添加到主屏幕</li><li>添加</li></ol>
-      <button class="install-btn" id="pwa-install-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Add to Home Screen
-      </button>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#000"/>
-  <circle cx="20" cy="15" r="5" fill="white"/>
-  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>iPhone / iPad</strong>
-      <ol><li>在Safari中打开</li><li>点击分享按钮↑</li><li>添加到主屏幕</li></ol>
-      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
-        Safari → Share ↑ → Add to Home Screen
-      </div>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#0078D4"/>
-  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
-  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>Windows / Mac</strong>
-      <ol><li>在Chrome或Edge中打开</li><li>地址栏中的⊕图标</li><li>安装</li></ol>
-      <button class="install-btn pc-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Install App
-      </button>
-    </div>
-  </div>
-</div>
-  
+color: accent</div></details><details class="card"><summary><span>Pipeline</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Parse → Resolve → Transform → Render</div></details><details class="card"><summary><span>Zero Dependencies</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Python stdlib only. No pip install.</div></details><details class="card"><summary><span>UTF-8</span><span class="c-arr">&#9662;</span></summary><div class="card-body">All writing systems supported.</div></details><details class="card"><summary><span>Ecosystem</span><span class="c-arr">&#9662;</span></summary><div class="card-body">syl · sylambar · sylsir · syldamga</div></details></div>
 </div>
 <div class="ls" id="l-de" data-dir="ltr" data-title="syl — Zweisprachige Engine">
-  <div class="hero">
-    <h1 class="hero-title">syl — Zweisprachige Engine</h1>
-    <p class="hero-sub">Process · Transform · Render bilingual content</p>
-    <div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div>
-    <p class="hero-about">Experimentelle zweisprachige Sprach-Engine in Python. Verarbeitet .syl- und .bezeme-Dateien.</p>
-  </div>
-  <p class="sec-title">Features</p>
-  <div class="cards"><details class="card">
-  <summary>.syl Format<span class="arrow">▾</span></summary>
-  <div class="card-body">@lang primary=en secondary=tr
+<div class="hero"><h1 class="hero-title">syl — Zweisprachige Engine</h1><p class="hero-sub">Process · Transform · Render bilingual content</p><div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div><p class="hero-about">Experimentelle zweisprachige Sprach-Engine in Python. Verarbeitet .syl- und .bezeme-Dateien.</p></div>
+<p class="sec-h">Features</p>
+<div class="cards"><details class="card"><summary><span>.syl Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">@lang primary=en secondary=tr
 [greeting]
 en: Hello
-tr: Merhaba</div>
-</details>
-<details class="card">
-  <summary>.bezeme Format<span class="arrow">▾</span></summary>
-  <div class="card-body">@theme dark
+tr: Merhaba</div></details><details class="card"><summary><span>.bezeme Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">@theme dark
 [greeting]
 style: heading
-color: accent</div>
-</details>
-<details class="card">
-  <summary>Pipeline<span class="arrow">▾</span></summary>
-  <div class="card-body">Parse → Resolve → Transform → Render</div>
-</details>
-<details class="card">
-  <summary>Zero Dependencies<span class="arrow">▾</span></summary>
-  <div class="card-body">Python stdlib only. No pip install.</div>
-</details>
-<details class="card">
-  <summary>UTF-8<span class="arrow">▾</span></summary>
-  <div class="card-body">All writing systems supported.</div>
-</details>
-<details class="card">
-  <summary>Ecosystem<span class="arrow">▾</span></summary>
-  <div class="card-body">syl · sylambar · sylsir · syldamga</div>
-</details>
-</div>
-  <div class="install-block">
-  <h2 class="install-h">Auf Gerät installieren</h2>
-  <p class="install-note">✓ Nach der Installation ohne Internet nutzbar.</p>
-  <div class="install-grid">
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
-  <circle cx="13" cy="27" r="2.5" fill="white"/>
-  <circle cx="27" cy="27" r="2.5" fill="white"/>
-  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="14" cy="12" r="1.5" fill="white"/>
-  <circle cx="26" cy="12" r="1.5" fill="white"/>
-</svg></div>
-      <strong>Android</strong>
-      <ol><li>In Chrome öffnen</li><li>Menü ⋮ → Zum Startbildschirm</li><li>Hinzufügen</li></ol>
-      <button class="install-btn" id="pwa-install-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Add to Home Screen
-      </button>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#000"/>
-  <circle cx="20" cy="15" r="5" fill="white"/>
-  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>iPhone / iPad</strong>
-      <ol><li>In Safari öffnen</li><li>Teilen-Schaltfläche ↑</li><li>Zum Startbildschirm</li></ol>
-      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
-        Safari → Share ↑ → Add to Home Screen
-      </div>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#0078D4"/>
-  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
-  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>Windows / Mac</strong>
-      <ol><li>In Chrome oder Edge öffnen</li><li>Symbol ⊕ in der Adressleiste</li><li>Installieren</li></ol>
-      <button class="install-btn pc-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Install App
-      </button>
-    </div>
-  </div>
-</div>
-  
+color: accent</div></details><details class="card"><summary><span>Pipeline</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Parse → Resolve → Transform → Render</div></details><details class="card"><summary><span>Zero Dependencies</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Python stdlib only. No pip install.</div></details><details class="card"><summary><span>UTF-8</span><span class="c-arr">&#9662;</span></summary><div class="card-body">All writing systems supported.</div></details><details class="card"><summary><span>Ecosystem</span><span class="c-arr">&#9662;</span></summary><div class="card-body">syl · sylambar · sylsir · syldamga</div></details></div>
 </div>
 <div class="ls" id="l-fr" data-dir="ltr" data-title="syl — Moteur Bilingue">
-  <div class="hero">
-    <h1 class="hero-title">syl — Moteur Bilingue</h1>
-    <p class="hero-sub">Process · Transform · Render bilingual content</p>
-    <div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div>
-    <p class="hero-about">Moteur de langage bilingue expérimental en Python. Traite les fichiers .syl et .bezeme.</p>
-  </div>
-  <p class="sec-title">Features</p>
-  <div class="cards"><details class="card">
-  <summary>.syl Format<span class="arrow">▾</span></summary>
-  <div class="card-body">@lang primary=en secondary=tr
+<div class="hero"><h1 class="hero-title">syl — Moteur Bilingue</h1><p class="hero-sub">Process · Transform · Render bilingual content</p><div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div><p class="hero-about">Moteur de langage bilingue expérimental en Python. Traite les fichiers .syl et .bezeme.</p></div>
+<p class="sec-h">Features</p>
+<div class="cards"><details class="card"><summary><span>.syl Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">@lang primary=en secondary=tr
 [greeting]
 en: Hello
-tr: Merhaba</div>
-</details>
-<details class="card">
-  <summary>.bezeme Format<span class="arrow">▾</span></summary>
-  <div class="card-body">@theme dark
+tr: Merhaba</div></details><details class="card"><summary><span>.bezeme Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">@theme dark
 [greeting]
 style: heading
-color: accent</div>
-</details>
-<details class="card">
-  <summary>Pipeline<span class="arrow">▾</span></summary>
-  <div class="card-body">Parse → Resolve → Transform → Render</div>
-</details>
-<details class="card">
-  <summary>Zero Dependencies<span class="arrow">▾</span></summary>
-  <div class="card-body">Python stdlib only. No pip install.</div>
-</details>
-<details class="card">
-  <summary>UTF-8<span class="arrow">▾</span></summary>
-  <div class="card-body">All writing systems supported.</div>
-</details>
-<details class="card">
-  <summary>Ecosystem<span class="arrow">▾</span></summary>
-  <div class="card-body">syl · sylambar · sylsir · syldamga</div>
-</details>
-</div>
-  <div class="install-block">
-  <h2 class="install-h">Installer sur votre Appareil</h2>
-  <p class="install-note">✓ Après installation, s'ouvre sans internet.</p>
-  <div class="install-grid">
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
-  <circle cx="13" cy="27" r="2.5" fill="white"/>
-  <circle cx="27" cy="27" r="2.5" fill="white"/>
-  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="14" cy="12" r="1.5" fill="white"/>
-  <circle cx="26" cy="12" r="1.5" fill="white"/>
-</svg></div>
-      <strong>Android</strong>
-      <ol><li>Ouvrir dans Chrome</li><li>Menu ⋮ → Ajouter à l'écran d'accueil</li><li>Ajouter</li></ol>
-      <button class="install-btn" id="pwa-install-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Add to Home Screen
-      </button>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#000"/>
-  <circle cx="20" cy="15" r="5" fill="white"/>
-  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>iPhone / iPad</strong>
-      <ol><li>Ouvrir dans Safari</li><li>Bouton Partager ↑</li><li>Ajouter à l'écran d'accueil</li></ol>
-      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
-        Safari → Share ↑ → Add to Home Screen
-      </div>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#0078D4"/>
-  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
-  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>Windows / Mac</strong>
-      <ol><li>Ouvrir dans Chrome ou Edge</li><li>Icône ⊕ dans la barre</li><li>Installer</li></ol>
-      <button class="install-btn pc-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Install App
-      </button>
-    </div>
-  </div>
-</div>
-  
+color: accent</div></details><details class="card"><summary><span>Pipeline</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Parse → Resolve → Transform → Render</div></details><details class="card"><summary><span>Zero Dependencies</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Python stdlib only. No pip install.</div></details><details class="card"><summary><span>UTF-8</span><span class="c-arr">&#9662;</span></summary><div class="card-body">All writing systems supported.</div></details><details class="card"><summary><span>Ecosystem</span><span class="c-arr">&#9662;</span></summary><div class="card-body">syl · sylambar · sylsir · syldamga</div></details></div>
 </div>
 <div class="ls" id="l-ja" data-dir="ltr" data-title="syl — バイリンガル言語エンジン">
-  <div class="hero">
-    <h1 class="hero-title">syl — バイリンガル言語エンジン</h1>
-    <p class="hero-sub">Process · Transform · Render bilingual content</p>
-    <div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div>
-    <p class="hero-about">Pythonで書かれた実験的なバイリンガル言語エンジン。.sylと.bezemeファイルを処理する。</p>
-  </div>
-  <p class="sec-title">Features</p>
-  <div class="cards"><details class="card">
-  <summary>.syl Format<span class="arrow">▾</span></summary>
-  <div class="card-body">@lang primary=en secondary=tr
+<div class="hero"><h1 class="hero-title">syl — バイリンガル言語エンジン</h1><p class="hero-sub">Process · Transform · Render bilingual content</p><div class="badges"><span class="badge">Open Source</span><span class="badge">MIT</span><span class="badge">Python</span><span class="badge">Offline</span></div><p class="hero-about">Pythonで書かれた実験的なバイリンガル言語エンジン。.sylと.bezemeファイルを処理する。</p></div>
+<p class="sec-h">Features</p>
+<div class="cards"><details class="card"><summary><span>.syl Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">@lang primary=en secondary=tr
 [greeting]
 en: Hello
-tr: Merhaba</div>
-</details>
-<details class="card">
-  <summary>.bezeme Format<span class="arrow">▾</span></summary>
-  <div class="card-body">@theme dark
+tr: Merhaba</div></details><details class="card"><summary><span>.bezeme Format</span><span class="c-arr">&#9662;</span></summary><div class="card-body">@theme dark
 [greeting]
 style: heading
-color: accent</div>
-</details>
-<details class="card">
-  <summary>Pipeline<span class="arrow">▾</span></summary>
-  <div class="card-body">Parse → Resolve → Transform → Render</div>
-</details>
-<details class="card">
-  <summary>Zero Dependencies<span class="arrow">▾</span></summary>
-  <div class="card-body">Python stdlib only. No pip install.</div>
-</details>
-<details class="card">
-  <summary>UTF-8<span class="arrow">▾</span></summary>
-  <div class="card-body">All writing systems supported.</div>
-</details>
-<details class="card">
-  <summary>Ecosystem<span class="arrow">▾</span></summary>
-  <div class="card-body">syl · sylambar · sylsir · syldamga</div>
-</details>
-</div>
-  <div class="install-block">
-  <h2 class="install-h">デバイスにインストール</h2>
-  <p class="install-note">✓ インストール後はオフラインで即座に開きます。</p>
-  <div class="install-grid">
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#3DDC84"/>
-  <circle cx="13" cy="27" r="2.5" fill="white"/>
-  <circle cx="27" cy="27" r="2.5" fill="white"/>
-  <path d="M9 23h22M12 14l3.5 6h9L28 14" stroke="white" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="14" cy="12" r="1.5" fill="white"/>
-  <circle cx="26" cy="12" r="1.5" fill="white"/>
-</svg></div>
-      <strong>Android</strong>
-      <ol><li>Chromeで開く</li><li>メニュー⋮ → ホーム画面に追加</li><li>追加</li></ol>
-      <button class="install-btn" id="pwa-install-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Add to Home Screen
-      </button>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#000"/>
-  <circle cx="20" cy="15" r="5" fill="white"/>
-  <path d="M8 32c0-5.52 5.37-10 12-10s12 4.48 12 10" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>iPhone / iPad</strong>
-      <ol><li>Safariで開く</li><li>共有ボタン↑をタップ</li><li>ホーム画面に追加</li></ol>
-      <div style="margin-top:.75rem;background:#111;border:1px solid #333;border-radius:.5rem;padding:.5rem .75rem;font-size:.78rem;color:#999;text-align:center">
-        Safari → Share ↑ → Add to Home Screen
-      </div>
-    </div>
-    <div class="install-card">
-      <div class="picon"><svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#0078D4"/>
-  <rect x="8" y="10" width="24" height="16" rx="2" stroke="white" stroke-width="2"/>
-  <path d="M14 30h12M20 26v4" stroke="white" stroke-width="2" stroke-linecap="round"/>
-</svg></div>
-      <strong>Windows / Mac</strong>
-      <ol><li>ChromeかEdgeで開く</li><li>アドレスバーの⊕アイコン</li><li>インストール</li></ol>
-      <button class="install-btn pc-btn" type="button"
-              onclick="triggerPWAInstall(this)" style="margin-top:.75rem">
-        ⬇ Install App
-      </button>
-    </div>
-  </div>
-</div>
-  
+color: accent</div></details><details class="card"><summary><span>Pipeline</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Parse → Resolve → Transform → Render</div></details><details class="card"><summary><span>Zero Dependencies</span><span class="c-arr">&#9662;</span></summary><div class="card-body">Python stdlib only. No pip install.</div></details><details class="card"><summary><span>UTF-8</span><span class="c-arr">&#9662;</span></summary><div class="card-body">All writing systems supported.</div></details><details class="card"><summary><span>Ecosystem</span><span class="c-arr">&#9662;</span></summary><div class="card-body">syl · sylambar · sylsir · syldamga</div></details></div>
 </div>
 
+<div class="share-section" id="share-section">
+  <p class="share-label" id="share-label">Share</p>
+  <div class="share-grid" id="share-grid">
+    <!-- share buttons injected by JS -->
+  </div>
+</div>
 </div>
 <footer class="foot">
   <div class="foot-wrap">
-    <p class="foot-dev">Developed by <strong>Mustafa SOYLU</strong> — built for humanity, free forever</p>
+    <p class="foot-dev">Developed by <strong>Mustafa SOYLU</strong> &#8212; built for humanity, free forever</p>
     <div class="foot-links">
-      <a href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener" class="fl fl-gh"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg> GitHub</a>
-      <a href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener" class="fl fl-li"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
-      <a href="https://x.com/mustafasoylu" target="_blank" rel="noopener" class="fl fl-x"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X</a>
-      <a href="https://github.com/mustafa-soylu-full-stack-developer/syl" target="_blank" rel="noopener" class="fl fl-star"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> Star</a>
-      <a href="https://github.com/mustafa-soylu-full-stack-developer/syl/issues/new?labels=suggestion&title=%5BSUGGESTION%5D+&assignees=mustafa-soylu-full-stack-developer" target="_blank" rel="noopener" class="fl fl-sug"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Suggest</a>
+      <a class="fl fl-gh" href="https://github.com/mustafa-soylu-full-stack-developer" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg> GitHub</a>
+      <a class="fl fl-li" href="https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> LinkedIn</a>
+      <a class="fl fl-x" href="https://x.com/mustafasoylu" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> X</a>
+      <a class="fl fl-star" href="https://github.com/mustafa-soylu-full-stack-developer/syl" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg> Star</a>
+      <a class="fl fl-sug" href="https://github.com/mustafa-soylu-full-stack-developer/syl/issues/new?labels=suggestion&title=%5BSUGGESTION%5D+&assignees=mustafa-soylu-full-stack-developer" target="_blank" rel="noopener"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> Suggest</a>
     </div>
-    <p class="foot-note">No ads · No tracking · No data collection · MIT License · <a href="https://mustafa-soylu-full-stack-developer.github.io/syl/">Live site</a></p>
+    <p class="foot-note">No ads &#183; No tracking &#183; No data collection &#183; MIT License &#183; <a href="https://mustafa-soylu-full-stack-developer.github.io/syl/">Live site</a></p>
   </div>
 </footer>
 <script>
 (function(){
-  var btns=document.querySelectorAll('.lb');
-  var secs=document.querySelectorAll('.ls');
-  var LANGS=[["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"]];
-  var KEY='syl-lng';
-  function show(code){
-    secs.forEach(function(s){s.classList.remove('show')});
-    btns.forEach(function(b){b.classList.remove('on')});
-    var s=document.getElementById('l-'+code);
-    var b=document.querySelector('.lb[data-lang="'+code+'"]');
-    if(s){s.classList.add('show');document.documentElement.lang=code;document.documentElement.dir=s.dataset.dir||'ltr';}
-    if(b)b.classList.add('on');
-    var nt=document.getElementById('nav-t');
-    if(nt)nt.textContent=s?s.dataset.title:'';
-    try{localStorage.setItem(KEY,code);}catch(e){}
+  "use strict";
+  var LANGS   = ["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"];
+  var FLAGS   = {"en": {"flag": "🇬🇧", "name": "English"}, "tr": {"flag": "🇹🇷", "name": "Türkçe"}, "ar": {"flag": "🇸🇦", "name": "العربية"}, "es": {"flag": "🇪🇸", "name": "Español"}, "pt": {"flag": "🇧🇷", "name": "Português"}, "ru": {"flag": "🇷🇺", "name": "Русский"}, "zh": {"flag": "🇨🇳", "name": "中文"}, "de": {"flag": "🇩🇪", "name": "Deutsch"}, "fr": {"flag": "🇫🇷", "name": "Français"}, "ja": {"flag": "🇯🇵", "name": "日本語"}};
+  var DOMAIN  = "https://mustafa-soylu-full-stack-developer.github.io/syl/";
+  var REPO    = "syl";
+  var KEY     = REPO + "-lang";
+
+  var dropBtn  = document.getElementById("ldrop-btn-" + REPO);
+  var dropMenu = document.getElementById("ldrop-menu-" + REPO);
+  var dropFlag = document.getElementById("ldrop-flag-" + REPO);
+  var dropName = document.getElementById("ldrop-name-" + REPO);
+  var secs     = document.querySelectorAll(".ls");
+
+  function closeDrop(){
+    if(!dropMenu) return;
+    dropMenu.classList.remove("open");
+    if(dropBtn){ dropBtn.classList.remove("open"); dropBtn.setAttribute("aria-expanded","false"); }
   }
-  btns.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.lang);});});
-  var sv=null;try{sv=localStorage.getItem(KEY);}catch(e){}
-  var br=(navigator.language||'en').split('-')[0];
-  show(LANGS.indexOf(sv)>-1?sv:LANGS.indexOf(br)>-1?br:'en');
-  if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});
+  if(dropBtn){
+    dropBtn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var open = dropMenu.classList.toggle("open");
+      dropBtn.classList.toggle("open", open);
+      dropBtn.setAttribute("aria-expanded", open);
+    });
+  }
+  document.addEventListener("click", closeDrop);
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape") closeDrop(); });
+
+  function show(code){
+    if(LANGS.indexOf(code)===-1) code="en";
+    secs.forEach(function(s){ s.classList.remove("show"); });
+    var sec = document.getElementById("l-" + code);
+    if(sec){
+      sec.classList.add("show");
+      document.documentElement.lang = code;
+      document.documentElement.dir  = sec.dataset.dir || "ltr";
+    }
+    var nt = document.getElementById("nav-t");
+    if(nt && sec) nt.textContent = sec.dataset.title || "";
+    var fl = FLAGS[code];
+    if(fl){
+      if(dropFlag) dropFlag.textContent = fl.flag;
+      if(dropName) dropName.textContent = fl.name;
+    }
+    document.querySelectorAll(".ldrop-item").forEach(function(item){
+      item.classList.toggle("active", item.dataset.lang === code);
+    });
+    if(window.updateShareLinks) window.updateShareLinks(code);
+    closeDrop();
+    try{ localStorage.setItem(KEY, code); } catch(e){}
+  }
+
+  document.querySelectorAll(".ldrop-item").forEach(function(item){
+    item.addEventListener("click",   function(){ show(item.dataset.lang); });
+    item.addEventListener("keydown", function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); show(item.dataset.lang); } });
+  });
+
+  var saved = null;
+  try{ saved = localStorage.getItem(KEY); } catch(e){}
+  var br = (navigator.language || "en").split("-")[0];
+  show(LANGS.indexOf(saved)>-1 ? saved : LANGS.indexOf(br)>-1 ? br : "en");
+
+  // ── PWA Install ──────────────────────────────────────────────
+  var _prompt = null;
+
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    _prompt = e;
+    document.querySelectorAll(".pwa-btn").forEach(function(b){
+      b.disabled = false;
+      b.style.opacity = "1";
+      b.style.cursor  = "pointer";
+    });
+    console.log("[PWA] Ready to install");
+  });
+
+  window.addEventListener("appinstalled", function(){
+    _prompt = null;
+    document.querySelectorAll(".pwa-btn").forEach(function(b){
+      b.textContent = "\u2713 Installed";
+      b.disabled = true;
+      b.style.background = "#22c55e";
+      b.style.color = "#000";
+    });
+  });
+
+  window.doPWAInstall = function(btn){
+    if(_prompt){
+      _prompt.prompt();
+      _prompt.userChoice.then(function(r){
+        _prompt = null;
+        if(r.outcome === "accepted"){
+          document.querySelectorAll(".pwa-btn").forEach(function(b){
+            b.textContent = "\u2713 Added to Home Screen";
+            b.disabled = true;
+            b.style.background = "#22c55e";
+            b.style.color = "#000";
+          });
+        }
+      });
+    } else {
+      var orig = btn.textContent;
+      btn.textContent = "Open in Chrome / Edge \u2192 \u229e in address bar";
+      btn.style.fontSize = ".7rem";
+      btn.style.background = "#1a1a1a";
+      btn.style.color = "#888";
+      setTimeout(function(){
+        btn.textContent = orig;
+        btn.style.fontSize = "";
+        btn.style.background = "";
+        btn.style.color = "";
+      }, 4000);
+    }
+  };
+
+  // ── Service Worker ───────────────────────────────────────────
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", function(){
+      navigator.serviceWorker.register("./sw.js").catch(function(){});
+    });
+  }
 })();
+
+// ── SHARE BAR ─────────────────────────────────────────────────────
+(function(SHARE_T, DOMAIN, REPO, GH_USER_VAL){
+  var ICONS = {
+    wa:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.374 0 0 5.373 0 12c0 2.117.549 4.099 1.508 5.818L0 24l6.335-1.654A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>',
+    tg:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-2.026 9.546c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.889.675z"/></svg>',
+    tw:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+    li:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
+    fb:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>',
+    rd:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701z"/></svg>',
+    em:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>',
+    ms:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 4.975 0 11.111c0 3.498 1.744 6.614 4.469 8.652V24l4.088-2.242c1.092.3 2.246.464 3.443.464 6.626 0 12-4.974 12-11.111C24 4.975 18.626 0 12 0zm1.191 14.963l-3.055-3.26-5.963 3.26L10.732 8l3.131 3.26L19.752 8l-6.561 6.963z"/></svg>',
+    dc:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>',
+    sl:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zm1.271 0a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zm0 1.271a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zm10.123 2.521a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.521V8.834zm-1.268 0a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zm-2.523 10.122a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zm0-1.268a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>',
+    sms: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    vi:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.4 0C6.39.09 2.57 1.72.95 5.25.09 7.1-.06 9.19.02 11.44c.13 3.26.95 6.08 3.63 8.14 1.11.84 2.37 1.34 3.76 1.49.68.07 1.37.1 2.1.13v2.49c0 .35.19.67.49.84.3.17.67.14.95-.06l2.52-1.72c.63-.43 1.26-.87 1.89-1.31 3.42-.27 6.52-1.58 7.74-5.44.44-1.4.6-2.9.6-4.37.07-7.09-4.5-11.49-11.3-11.63z"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>',
+    tt:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>',
+    gh:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>',
+    na:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
+    cp:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+    line:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.627-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771z"/></svg>',
+    vk:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.684 0H8.316C1.592 0 0 1.592 0 8.316v7.368C0 22.408 1.592 24 8.316 24h7.368C22.408 24 24 22.408 24 15.684V8.316C24 1.592 22.408 0 15.684 0zm3.692 17.123h-1.744c-.66 0-.862-.523-2.049-1.709-1.033-1.032-1.49-.975-1.49.316v1.391c0 .502-.16.804-1.49.804-2.082 0-4.398-1.254-6.027-3.584C4.518 11.588 4 9.218 4 8.816c0-.312.094-.608.57-.608h1.746c.44 0 .6.207.77.65 1.021 2.924 2.726 5.482 3.428 5.482.267 0 .39-.123.39-.797V11.09c-.094-1.421-.832-1.543-.832-2.049 0-.25.205-.502.533-.502h2.746c.371 0 .502.195.502.629v3.382c0 .369.164.504.267.504.267 0 .492-.135 1.004-.647 1.544-1.734 2.65-4.4 2.65-4.4.145-.312.413-.604.864-.604h1.746c.525 0 .644.273.525.645-.219.814-2.418 4.137-2.418 4.137-.19.308-.262.44 0 .779.192.248.822.76 1.24 1.221.766.871 1.354 1.602 1.509 2.106.164.512-.106.775-.645.775"/></svg>',
+  };
+
+  var PLATFORMS = [
+    {k:'wa',  l:'WhatsApp'},
+    {k:'tg',  l:'Telegram'},
+    {k:'tw',  l:'X/Twitter'},
+    {k:'li',  l:'LinkedIn'},
+    {k:'fb',  l:'Facebook'},
+    {k:'rd',  l:'Reddit'},
+    {k:'em',  l:'Email'},
+    {k:'sms', l:'SMS'},
+    {k:'ms',  l:'Messenger'},
+    {k:'dc',  l:'Discord'},
+    {k:'sl',  l:'Slack'},
+    {k:'vi',  l:'Viber'},
+    {k:'line',l:'LINE'},
+    {k:'vk',  l:'VKontakte'},
+    {k:'tt',  l:'TikTok'},
+    {k:'pin', l:'Pinterest'},
+    {k:'gh',  l:'GitHub'},
+    {k:'na',  l:'Share'},
+    {k:'cp',  l:'Copy Link'},
+  ];
+
+  var SHARE_LABELS = {
+    en:'Share',tr:'Paylaş',ar:'شارك',es:'Compartir',
+    pt:'Compartilhar',ru:'Поделиться',zh:'分享',
+    de:'Teilen',fr:'Partager',ja:'シェア'
+  };
+  var COPY_LABELS = {
+    en:'Copy Link',tr:'Linki Kopyala',ar:'نسخ الرابط',
+    es:'Copiar enlace',pt:'Copiar link',ru:'Копировать',
+    zh:'复制链接',de:'Link kopieren',fr:'Copier le lien',ja:'リンクコピー'
+  };
+  var COPIED = {
+    en:'Copied!',tr:'Kopyalandı!',ar:'تم النسخ',
+    es:'¡Copiado!',pt:'Copiado!',ru:'Скопировано!',
+    zh:'已复制！',de:'Kopiert!',fr:'Copié !',ja:'コピーしました！'
+  };
+
+  // Build grid
+  var grid = document.getElementById('share-grid');
+  if(!grid) return;
+
+  PLATFORMS.forEach(function(p){
+    var el = document.createElement('a');
+    el.className = 'sh sh-' + p.k;
+    el.dataset.sh = p.k;
+    el.href = '#';
+    el.setAttribute('role','button');
+    el.setAttribute('aria-label', p.l);
+    el.innerHTML = (ICONS[p.k] || '') + '<span>' + p.l + '</span>';
+    grid.appendChild(el);
+  });
+
+  // Update links based on language
+  window.updateShareLinks = function(lang){
+    var text = SHARE_T[lang] || SHARE_T['en'];
+    var enc  = encodeURIComponent(text + '\n' + DOMAIN);
+    var url  = encodeURIComponent(DOMAIN);
+
+    var ACTIONS = {
+      wa:   'https://wa.me/?text=' + enc,
+      tg:   'https://t.me/share/url?url=' + url + '&text=' + encodeURIComponent(text),
+      tw:   'https://twitter.com/intent/tweet?text=' + enc,
+      li:   'https://www.linkedin.com/sharing/share-offsite/?url=' + url,
+      fb:   'https://www.facebook.com/sharer/sharer.php?u=' + url,
+      rd:   'https://reddit.com/submit?url=' + url + '&title=' + encodeURIComponent(text),
+      em:   'mailto:?subject=' + encodeURIComponent(text) + '&body=' + enc,
+      sms:  'sms:?body=' + enc,
+      ms:   'https://www.messenger.com/t/?link=' + url,
+      dc:   'https://discord.com/channels/@me',
+      sl:   'https://slack.com/',
+      vi:   'viber://forward?text=' + enc,
+      line: 'https://social-plugins.line.me/lineit/share?url=' + url,
+      vk:   'https://vk.com/share.php?url=' + url,
+      tt:   'https://www.tiktok.com/',
+      pin:  'https://pinterest.com/pin/create/button/?url=' + url + '&description=' + encodeURIComponent(text),
+      gh:   'https://github.com/' + GH_USER_VAL + '/' + REPO,
+      na:   null,
+      cp:   null,
+    };
+
+    document.querySelectorAll('.sh[data-sh]').forEach(function(el){
+      var k = el.dataset.sh;
+      if(k === 'na'){
+        if(navigator.share){
+          el.style.display = '';
+          el.onclick = function(e){
+            e.preventDefault();
+            navigator.share({title:text, url:DOMAIN}).catch(function(){});
+          };
+        } else {
+          el.style.display = 'none';
+        }
+      } else if(k === 'cp'){
+        el.onclick = function(e){
+          e.preventDefault();
+          var lang2 = document.documentElement.lang || 'en';
+          var span = el.querySelector('span');
+          var orig = p.l || 'Copy Link';
+          navigator.clipboard
+            ? navigator.clipboard.writeText(DOMAIN).then(function(){
+                if(span) span.textContent = COPIED[lang2] || 'Copied!';
+                el.classList.add('copied');
+                setTimeout(function(){
+                  if(span) span.textContent = COPY_LABELS[lang2] || 'Copy Link';
+                  el.classList.remove('copied');
+                }, 2500);
+              })
+            : (function(){
+                var ta=document.createElement('textarea');
+                ta.value=DOMAIN;
+                document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);
+                if(span) span.textContent = COPIED[lang2] || 'Copied!';
+                setTimeout(function(){ if(span) span.textContent = COPY_LABELS[lang2]||'Copy Link'; },2500);
+              })();
+        };
+      } else if(ACTIONS[k]){
+        el.href = ACTIONS[k];
+        el.target = '_blank';
+        el.rel = 'noopener';
+        el.onclick = null;
+      }
+    });
+
+    // Update labels
+    var lbl = document.getElementById('share-label');
+    if(lbl) lbl.textContent = SHARE_LABELS[lang] || SHARE_LABELS['en'];
+
+    // Update copy button label
+    document.querySelectorAll('.sh-cp span').forEach(function(s){
+      s.textContent = COPY_LABELS[lang] || COPY_LABELS['en'];
+    });
+
+    // Update native share label
+    document.querySelectorAll('.sh-na span').forEach(function(s){
+      s.textContent = SHARE_LABELS[lang] || SHARE_LABELS['en'];
+    });
+  };
+
+  // Initial call
+  window.updateShareLinks(document.documentElement.lang || 'en');
+
+}({"en": "syl — open-source bilingual language engine. .syl + .bezeme. Python. MIT.", "tr": "syl — açık kaynak ikidilli dil motoru. Python. MIT.", "ar": "syl — محرك لغة ثنائي مفتوح المصدر. Python. MIT.", "es": "syl — motor bilingüe open source. Python. MIT.", "pt": "syl — motor bilíngue open source. Python. MIT.", "ru": "syl — двуязычный языковой движок. Python. MIT.", "zh": "syl — 开源双语语言引擎。Python。MIT。", "de": "syl — Open-Source zweisprachige Engine. Python. MIT.", "fr": "syl — moteur bilingue open source. Python. MIT.", "ja": "syl — オープンソースのバイリンガル言語エンジン。Python。MIT。"}, "https://mustafa-soylu-full-stack-developer.github.io/syl/", "syl", "mustafa-soylu-full-stack-developer"));
+
 </script>
 </body>
 </html>
