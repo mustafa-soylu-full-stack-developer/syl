@@ -122,12 +122,76 @@ details.card[open] summary{background:var(--sur2)}
 
 @media(min-width:580px){.cards{display:grid;grid-template-columns:repeat(2,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* v7: dropdown lang selector */
+.ldrop-wrap{position:relative;display:inline-block}
+.ldrop-btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:var(--sur2,#111);border:1px solid var(--brd2,#252525);
+  color:var(--txt,#e8e8e8);padding:.45rem .9rem;
+  border-radius:.5rem;cursor:pointer;font-size:.82rem;font-weight:600;
+  white-space:nowrap;transition:all .15s;min-height:38px;
+}
+.ldrop-btn:hover{border-color:var(--acc,#ffd400)}
+.ldrop-btn .arrow{font-size:.62rem;color:var(--mut,#777);transition:transform .2s;margin-left:.15rem}
+.ldrop-btn.open{border-color:var(--acc,#ffd400)}
+.ldrop-btn.open .arrow{transform:rotate(180deg)}
+.ldrop-menu{
+  position:absolute;top:calc(100% + 6px);right:0;
+  background:var(--sur2,#111);border:1px solid var(--brd2,#252525);
+  border-radius:.65rem;
+  box-shadow:0 12px 40px rgba(0,0,0,.8);
+  min-width:175px;z-index:9999;
+  display:none;overflow:hidden;
+  animation:dropIn .15s ease;
+}
+@keyframes dropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.ldrop-menu.open{display:block}
+.ldrop-item{
+  display:flex;align-items:center;gap:.6rem;
+  padding:.55rem 1rem;cursor:pointer;
+  font-size:.82rem;font-weight:500;color:var(--mut,#777);
+  transition:background .12s;white-space:nowrap;
+}
+.ldrop-item:hover{background:var(--sur,#0d0d0d);color:var(--txt,#e8e8e8)}
+.ldrop-item.active{color:var(--acc,#ffd400);font-weight:700;background:var(--sur,#0d0d0d)}
+.ldrop-item .item-flag{font-size:1.1rem;line-height:1;width:22px;text-align:center;flex-shrink:0}
+/* hide old horizontal buttons */
+.lbar{display:none}
+/* install buttons */
+.pwa-install-btn{
+  display:block;width:100%;margin-top:.75rem;
+  padding:.65rem 1rem;font-size:.82rem;font-weight:800;
+  border:none;border-radius:.5rem;cursor:pointer;
+  text-align:center;transition:all .15s;
+  background:var(--acc,#ffd400);color:#000;
+}
+.pwa-install-btn:hover{opacity:.88}
+.pwa-install-btn:disabled{background:#333;color:#666;cursor:default}
+.pwa-install-btn.pc-style{background:#0078D4;color:#fff}
+.pwa-install-btn.pc-style:hover{background:#006cbd}
+.ios-hint{
+  margin-top:.75rem;background:#111;border:1px solid #333;
+  border-radius:.5rem;padding:.5rem .75rem;
+  font-size:.77rem;color:#888;text-align:center;line-height:1.5;
+}
+
 </style>
 </head>
 <body>
 <nav class="nav">
   <span class="nav-brand" id="nav-t">syl — Bilingual Language Engine</span>
-  <span class="nav-pill">✓ Offline · Free · No Ads</span>
+  <div style="display:flex;align-items:center;gap:.6rem"><div class="ldrop-wrap" id="ldrop-syl">
+  <button class="ldrop-btn" id="ldrop-btn-syl" type="button"
+          aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
+    <span id="ldrop-flag-syl">🇬🇧</span>
+    <span id="ldrop-name-syl">English</span>
+    <span class="arrow">▾</span>
+  </button>
+  <div class="ldrop-menu" id="ldrop-menu-syl" role="listbox" aria-label="Language">
+    <div class="ldrop-item" data-lang="en" role="option" tabindex="0"><span class="item-flag">🇬🇧</span><span class="item-name">English</span></div><div class="ldrop-item" data-lang="tr" role="option" tabindex="0"><span class="item-flag">🇹🇷</span><span class="item-name">Türkçe</span></div><div class="ldrop-item" data-lang="ar" role="option" tabindex="0"><span class="item-flag">🇸🇦</span><span class="item-name">العربية</span></div><div class="ldrop-item" data-lang="es" role="option" tabindex="0"><span class="item-flag">🇪🇸</span><span class="item-name">Español</span></div><div class="ldrop-item" data-lang="pt" role="option" tabindex="0"><span class="item-flag">🇧🇷</span><span class="item-name">Português</span></div><div class="ldrop-item" data-lang="ru" role="option" tabindex="0"><span class="item-flag">🇷🇺</span><span class="item-name">Русский</span></div><div class="ldrop-item" data-lang="zh" role="option" tabindex="0"><span class="item-flag">🇨🇳</span><span class="item-name">中文</span></div><div class="ldrop-item" data-lang="de" role="option" tabindex="0"><span class="item-flag">🇩🇪</span><span class="item-name">Deutsch</span></div><div class="ldrop-item" data-lang="fr" role="option" tabindex="0"><span class="item-flag">🇫🇷</span><span class="item-name">Français</span></div><div class="ldrop-item" data-lang="ja" role="option" tabindex="0"><span class="item-flag">🇯🇵</span><span class="item-name">日本語</span></div>
+  </div>
+</div><span class="nav-pill">✓ Offline · Free · No Ads</span></div>
 </nav>
 <div class="lbar"><div class="lbar-inner"><button class="lb" data-lang="en" type="button"><span>🇬🇧</span> English</button><button class="lb" data-lang="tr" type="button"><span>🇹🇷</span> Türkçe</button><button class="lb" data-lang="ar" type="button"><span>🇸🇦</span> العربية</button><button class="lb" data-lang="es" type="button"><span>🇪🇸</span> Español</button><button class="lb" data-lang="pt" type="button"><span>🇧🇷</span> Português</button><button class="lb" data-lang="ru" type="button"><span>🇷🇺</span> Русский</button><button class="lb" data-lang="zh" type="button"><span>🇨🇳</span> 中文</button><button class="lb" data-lang="de" type="button"><span>🇩🇪</span> Deutsch</button><button class="lb" data-lang="fr" type="button"><span>🇫🇷</span> Français</button><button class="lb" data-lang="ja" type="button"><span>🇯🇵</span> 日本語</button></div></div>
 <div class="wrap">
@@ -927,6 +991,133 @@ color: accent</div>
   show(LANGS.indexOf(sv)>-1?sv:LANGS.indexOf(br)>-1?br:'en');
   if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});
 })();
+</script>
+<script>
+// v7: dropdown
+
+(function(){
+  "use strict";
+  var LANGS   = ["en", "tr", "ar", "es", "pt", "ru", "zh", "de", "fr", "ja"];
+  var FLAGS   = {"en": {"flag": "🇬🇧", "name": "English"}, "tr": {"flag": "🇹🇷", "name": "Türkçe"}, "ar": {"flag": "🇸🇦", "name": "العربية"}, "es": {"flag": "🇪🇸", "name": "Español"}, "pt": {"flag": "🇧🇷", "name": "Português"}, "ru": {"flag": "🇷🇺", "name": "Русский"}, "zh": {"flag": "🇨🇳", "name": "中文"}, "de": {"flag": "🇩🇪", "name": "Deutsch"}, "fr": {"flag": "🇫🇷", "name": "Français"}, "ja": {"flag": "🇯🇵", "name": "日本語"}};
+  var KEY     = "syl-lng";
+  var REPO    = "syl";
+
+  var secs    = document.querySelectorAll('.ls');
+  var dropBtn = document.getElementById('ldrop-btn-' + REPO);
+  var dropMenu= document.getElementById('ldrop-menu-' + REPO);
+  var dropFlag= document.getElementById('ldrop-flag-' + REPO);
+  var dropName= document.getElementById('ldrop-name-' + REPO);
+
+  // ── Dropdown toggle ─────────────────────────────────────────────────────
+  function openDrop(){
+    if(!dropBtn) return;
+    var isOpen = dropMenu.classList.contains('open');
+    dropMenu.classList.toggle('open', !isOpen);
+    dropBtn.classList.toggle('open', !isOpen);
+    dropBtn.setAttribute('aria-expanded', !isOpen);
+  }
+  function closeDrop(){
+    if(!dropMenu) return;
+    dropMenu.classList.remove('open');
+    if(dropBtn){ dropBtn.classList.remove('open'); dropBtn.setAttribute('aria-expanded','false'); }
+  }
+  if(dropBtn) dropBtn.addEventListener('click', function(e){ e.stopPropagation(); openDrop(); });
+  document.addEventListener('click', closeDrop);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeDrop(); });
+
+  // ── Language show ───────────────────────────────────────────────────────
+  function show(code){
+    if(LANGS.indexOf(code) === -1) code = 'en';
+    secs.forEach(function(s){ s.classList.remove('show'); });
+    var sec = document.getElementById('l-' + code);
+    if(sec){
+      sec.classList.add('show');
+      document.documentElement.lang = code;
+      document.documentElement.dir  = sec.dataset.dir || 'ltr';
+    }
+    var nt = document.getElementById('nav-t');
+    if(nt && sec) nt.textContent = sec.dataset.title || '';
+    var fl = FLAGS[code];
+    if(fl){
+      if(dropFlag) dropFlag.textContent = fl.flag;
+      if(dropName) dropName.textContent = fl.name;
+    }
+    document.querySelectorAll('.ldrop-item').forEach(function(item){
+      item.classList.toggle('active', item.dataset.lang === code);
+    });
+    closeDrop();
+    try{ localStorage.setItem(KEY, code); } catch(e){}
+  }
+
+  document.querySelectorAll('.ldrop-item').forEach(function(item){
+    item.addEventListener('click',    function(){ show(item.dataset.lang); });
+    item.addEventListener('keydown',  function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); show(item.dataset.lang); } });
+  });
+
+  // ── Init ────────────────────────────────────────────────────────────────
+  var saved = null;
+  try{ saved = localStorage.getItem(KEY); } catch(e){}
+  var br = (navigator.language || 'en').split('-')[0];
+  show(LANGS.indexOf(saved) > -1 ? saved : LANGS.indexOf(br) > -1 ? br : 'en');
+
+  // ── PWA Install ─────────────────────────────────────────────────────────
+  var deferredPrompt = null;
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    document.querySelectorAll('.pwa-install-btn').forEach(function(b){
+      b.textContent = '⬇ Add to Home Screen';
+      b.disabled = false;
+    });
+  });
+
+  window.triggerPWAInstall = function(btn){
+    if(deferredPrompt){
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function(result){
+        deferredPrompt = null;
+        if(result.outcome === 'accepted'){
+          document.querySelectorAll('.pwa-install-btn').forEach(function(b){
+            b.textContent = '✓ Added to Home Screen';
+            b.disabled = true;
+            b.style.background = '#22c55e';
+            b.style.color = '#000';
+          });
+        }
+      });
+    } else {
+      // Browser doesn't support prompt or already installed
+      btn.textContent = 'Open in Chrome/Edge, then tap ⊕ in address bar';
+      btn.style.background = '#1a1a1a';
+      btn.style.color = '#888';
+      btn.style.fontSize = '.72rem';
+      setTimeout(function(){
+        btn.textContent = '⬇ Add to Home Screen';
+        btn.style.background = '';
+        btn.style.color = '';
+        btn.style.fontSize = '';
+      }, 4000);
+    }
+  };
+
+  window.addEventListener('appinstalled', function(){
+    document.querySelectorAll('.pwa-install-btn').forEach(function(b){
+      b.textContent = '✓ Installed Successfully';
+      b.disabled = true;
+      b.style.background = '#22c55e';
+      b.style.color = '#000';
+    });
+  });
+
+  // ── Service Worker ───────────────────────────────────────────────────────
+  if('serviceWorker' in navigator){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    });
+  }
+})();
+
 </script>
 </body>
 </html>
