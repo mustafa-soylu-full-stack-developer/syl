@@ -1,12 +1,16 @@
 # syl — Bilingual Language Engine
 
-> Python · .syl · .bezeme · Zero Dependencies · MIT · Offline
+> Python · .syl · .bezeme · Zero Dependencies · MIT · Offline · Open Source
 
 Open-source bilingual language engine for processing structured multilingual content.
 
 ## Live Site
 
 **[mustafa-soylu-full-stack-developer.github.io/syl](https://mustafa-soylu-full-stack-developer.github.io/syl/)**
+
+## Interactive Playground
+
+The live site includes a full browser-based syl engine simulation — edit .syl and .bezeme files and see output in real time.
 
 ## File Formats
 
@@ -26,12 +30,24 @@ style: heading
 color: accent
 ```
 
+## syl Ecosystem
+
+| Project | Purpose |
+|---------|---------|
+| syl | Language syntax, .syl processing, local web server |
+| sylambar | Compressed JSON datastore, CRUD, local persistence |
+| sylsir | AES-GCM encryption adapter, Web Crypto integration |
+| syldamga | Decorative QR PNG stamps, dHash camera matching |
+
 ## Features
-- Zero external dependencies — Python stdlib only
-- UTF-8 throughout — all writing systems supported  
-- Offline-first — no network calls
-- Thread-safe file I/O
-- MIT License
+
+- Interactive browser playground (parse .syl live)
+- .syl and .bezeme syntax highlighting
+- Ecosystem map with links to all projects
+- 10 languages
+- PWA — works offline
+- GitHub Actions CI/CD
+- Zero external dependencies
 
 ## Developer
 
