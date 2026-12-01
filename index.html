@@ -152,12 +152,7 @@
       .tab-nav{gap:.2rem}
     }
     @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-  
-/* v5 patch: manifesto/notice kesin renk override */
-.manifesto{border-left:5px solid var(--accent,#73e6a1)!important;padding:.75rem 1rem!important;background:transparent!important;border-radius:0 .4rem .4rem 0!important;margin:.75rem 0!important}
-.notice{border-left:5px solid var(--danger,#ff5b5b)!important;padding:.75rem 1rem!important;background:transparent!important;border-radius:0 .4rem .4rem 0!important;margin:.5rem 0!important}
-
-</style>
+  </style>
 </head>
 <body>
   <a class="skip" id="skip-link" href="#main">Skip to content</a>
@@ -574,86 +569,6 @@
     if ("serviceWorker" in navigator)
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
   })();
-  
-
-// ── v5 Platform Install Section ─────────────────────────────────────────────
-const PLATFORM_DATA = {"en": {"title": "Install on Your Device", "desc": "This app works offline on any device. Add it to your home screen for instant access — no app store needed.", "android_title": "Android", "android_steps": ["Open this page in Chrome", "Tap the menu (⋮) → \"Add to Home Screen\"", "Tap Add — done"], "ios_title": "iPhone / iPad", "ios_steps": ["Open this page in Safari", "Tap the Share button (□↑)", "\"Add to Home Screen\" → Add"], "pc_title": "Desktop (PC / Mac)", "pc_steps": ["Open in Chrome or Edge", "Look for the install icon (⊕) in the address bar", "Click Install — it opens like a native app"], "offline_note": "Once installed, works without internet."}, "tr": {"title": "Cihazınıza Kurun", "desc": "Bu uygulama her cihazda çevrimdışı çalışır. Ana ekranınıza ekleyin — uygulama mağazasına gerek yok.", "android_title": "Android", "android_steps": ["Bu sayfayı Chrome'da açın", "Menüye (⋮) dokunun → \"Ana Ekrana Ekle\"", "Ekle'ye dokunun — tamam"], "ios_title": "iPhone / iPad", "ios_steps": ["Bu sayfayı Safari'de açın", "Paylaş düğmesine (□↑) dokunun", "\"Ana Ekrana Ekle\" → Ekle"], "pc_title": "Masaüstü (PC / Mac)", "pc_steps": ["Chrome veya Edge'de açın", "Adres çubuğundaki yükleme ikonunu (⊕) tıklayın", "Yükle'yi tıklayın — yerel uygulama gibi açılır"], "offline_note": "Kurulduktan sonra internetsiz çalışır."}, "ar": {"title": "تثبيت على جهازك", "desc": "يعمل دون إنترنت على أي جهاز.", "android_title": "Android", "android_steps": ["افتح في Chrome", "القائمة (⋮) → إضافة إلى الشاشة الرئيسية", "أضف"], "ios_title": "iPhone/iPad", "ios_steps": ["افتح في Safari", "زر المشاركة (□↑)", "إضافة إلى الشاشة الرئيسية"], "pc_title": "PC/Mac", "pc_steps": ["افتح في Chrome/Edge", "أيقونة التثبيت في شريط العنوان", "ثبّت"], "offline_note": "يعمل بدون إنترنت بعد التثبيت."}, "es": {"title": "Instala en tu Dispositivo", "desc": "Funciona sin internet en cualquier dispositivo.", "android_title": "Android", "android_steps": ["Abre en Chrome", "Menú (⋮) → Añadir a pantalla inicio", "Añadir"], "ios_title": "iPhone/iPad", "ios_steps": ["Abre en Safari", "Botón Compartir (□↑)", "Añadir a pantalla inicio"], "pc_title": "PC/Mac", "pc_steps": ["Abre en Chrome/Edge", "Icono instalar (⊕) en barra", "Instalar"], "offline_note": "Funciona sin internet una vez instalado."}, "pt": {"title": "Instale no Seu Dispositivo", "desc": "Funciona offline em qualquer dispositivo.", "android_title": "Android", "android_steps": ["Abra no Chrome", "Menu (⋮) → Adicionar à tela inicial", "Adicionar"], "ios_title": "iPhone/iPad", "ios_steps": ["Abra no Safari", "Botão Compartilhar (□↑)", "Adicionar à tela inicial"], "pc_title": "PC/Mac", "pc_steps": ["Abra no Chrome/Edge", "Ícone instalar (⊕) na barra", "Instalar"], "offline_note": "Funciona offline após instalação."}, "ru": {"title": "Установите на устройство", "desc": "Работает офлайн на любом устройстве.", "android_title": "Android", "android_steps": ["Откройте в Chrome", "Меню (⋮) → На главный экран", "Добавить"], "ios_title": "iPhone/iPad", "ios_steps": ["Откройте в Safari", "Кнопка «Поделиться» (□↑)", "На экран «Домой»"], "pc_title": "PC/Mac", "pc_steps": ["Откройте в Chrome/Edge", "Значок установки (⊕) в адресной строке", "Установить"], "offline_note": "Работает офлайн после установки."}, "zh": {"title": "安装到您的设备", "desc": "在任何设备上离线运行。", "android_title": "Android", "android_steps": ["在Chrome中打开", "菜单(⋮)→添加到主屏幕", "添加"], "ios_title": "iPhone/iPad", "ios_steps": ["在Safari中打开", "分享按钮(□↑)", "添加到主屏幕"], "pc_title": "PC/Mac", "pc_steps": ["在Chrome/Edge中打开", "地址栏安装图标(⊕)", "安装"], "offline_note": "安装后离线工作。"}, "de": {"title": "Auf Gerät installieren", "desc": "Funktioniert offline auf jedem Gerät.", "android_title": "Android", "android_steps": ["In Chrome öffnen", "Menü (⋮) → Zum Startbildschirm hinzufügen", "Hinzufügen"], "ios_title": "iPhone/iPad", "ios_steps": ["In Safari öffnen", "Teilen-Schaltfläche (□↑)", "Zum Startbildschirm"], "pc_title": "PC/Mac", "pc_steps": ["In Chrome/Edge öffnen", "Installations-Symbol (⊕) in Adressleiste", "Installieren"], "offline_note": "Funktioniert nach Installation offline."}, "fr": {"title": "Installer sur votre Appareil", "desc": "Fonctionne hors ligne sur n'importe quel appareil.", "android_title": "Android", "android_steps": ["Ouvrir dans Chrome", "Menu (⋮) → Ajouter à l'écran d'accueil", "Ajouter"], "ios_title": "iPhone/iPad", "ios_steps": ["Ouvrir dans Safari", "Bouton Partager (□↑)", "Ajouter à l'écran d'accueil"], "pc_title": "PC/Mac", "pc_steps": ["Ouvrir dans Chrome/Edge", "Icône installation (⊕) dans la barre", "Installer"], "offline_note": "Fonctionne hors ligne après installation."}, "ja": {"title": "デバイスにインストール", "desc": "どのデバイスでもオフラインで動作します。", "android_title": "Android", "android_steps": ["Chromeで開く", "メニュー(⋮)→ホーム画面に追加", "追加"], "ios_title": "iPhone/iPad", "ios_steps": ["Safariで開く", "共有ボタン(□↑)をタップ", "ホーム画面に追加"], "pc_title": "PC/Mac", "pc_steps": ["Chrome/Edgeで開く", "アドレスバーのインストールアイコン(⊕)", "インストール"], "offline_note": "インストール後はオフラインで動作します。"}};
-
-function renderPlatformSection(code) {
-  const existing = document.getElementById('platform-install-section');
-  if (existing) existing.remove();
-
-  const p = PLATFORM_DATA[code] || PLATFORM_DATA['en'];
-
-  const section = document.createElement('section');
-  section.id = 'platform-install-section';
-  section.setAttribute('aria-label', p.title);
-  section.style.cssText = 'border-top:1px solid var(--line,#2a2a2a);margin-top:2rem;padding:2rem 0';
-
-  section.innerHTML = `
-    <h2 style="font-size:1.2rem;font-weight:800;margin-bottom:.5rem;color:var(--accent,#73e6a1)">${p.title}</h2>
-    <p style="font-size:.88rem;color:var(--muted,#888);margin-bottom:1.5rem;max-width:60ch">${p.desc}</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem">
-
-      <div style="background:var(--surface,#111);border:1px solid var(--line,#2a2a2a);border-radius:8px;padding:1rem">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:.75rem">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="flex-shrink:0">
-            <rect width="24" height="24" rx="5" fill="#3DDC84"/>
-            <path d="M6 14.5A1.5 1.5 0 0 1 7.5 13h9a1.5 1.5 0 0 1 0 3h-9A1.5 1.5 0 0 1 6 14.5z" fill="white"/>
-            <path d="M8.5 7l2.5 4.5H6L8.5 7zM15.5 7l2.5 4.5H13l2.5-4.5z" fill="white"/>
-            <circle cx="8.5" cy="6" r="1" fill="white"/>
-            <circle cx="15.5" cy="6" r="1" fill="white"/>
-          </svg>
-          <strong style="font-size:.9rem;color:var(--text,#e2e2e2)">${p.android_title}</strong>
-        </div>
-        <ol style="list-style:decimal;padding-left:1.2rem;display:flex;flex-direction:column;gap:.35rem">
-          ${p.android_steps.map(s=>`<li style="font-size:.82rem;color:var(--muted,#888);line-height:1.6">${s}</li>`).join('')}
-        </ol>
-      </div>
-
-      <div style="background:var(--surface,#111);border:1px solid var(--line,#2a2a2a);border-radius:8px;padding:1rem">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:.75rem">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="flex-shrink:0">
-            <rect width="24" height="24" rx="5" fill="#000"/>
-            <path d="M12 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" fill="white"/>
-            <path d="M6.5 10.5C5.1 10.5 4 11.6 4 13v5.5a.5.5 0 0 0 .5.5h15a.5.5 0 0 0 .5-.5V13c0-1.4-1.1-2.5-2.5-2.5h-11z" fill="white"/>
-          </svg>
-          <strong style="font-size:.9rem;color:var(--text,#e2e2e2)">${p.ios_title}</strong>
-        </div>
-        <ol style="list-style:decimal;padding-left:1.2rem;display:flex;flex-direction:column;gap:.35rem">
-          ${p.ios_steps.map(s=>`<li style="font-size:.82rem;color:var(--muted,#888);line-height:1.6">${s}</li>`).join('')}
-        </ol>
-      </div>
-
-      <div style="background:var(--surface,#111);border:1px solid var(--line,#2a2a2a);border-radius:8px;padding:1rem">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:.75rem">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" style="flex-shrink:0">
-            <rect width="24" height="24" rx="5" fill="#0078D4"/>
-            <rect x="4" y="5" width="16" height="11" rx="1.5" fill="white" opacity=".9"/>
-            <rect x="4" y="5" width="16" height="11" rx="1.5" fill="#0078D4" opacity=".1"/>
-            <rect x="8" y="17" width="8" height="1.5" rx=".75" fill="white"/>
-            <rect x="10" y="16" width="4" height="2" rx=".5" fill="white"/>
-          </svg>
-          <strong style="font-size:.9rem;color:var(--text,#e2e2e2)">${p.pc_title}</strong>
-        </div>
-        <ol style="list-style:decimal;padding-left:1.2rem;display:flex;flex-direction:column;gap:.35rem">
-          ${p.pc_steps.map(s=>`<li style="font-size:.82rem;color:var(--muted,#888);line-height:1.6">${s}</li>`).join('')}
-        </ol>
-      </div>
-
-    </div>
-    <p style="font-size:.78rem;color:var(--muted,#888);margin-top:1rem;padding:.5rem .75rem;background:var(--surface,#111);border-radius:6px;border:1px solid var(--line,#2a2a2a);display:inline-block">
-      ✓ ${p.offline_note}
-    </p>
-  `;
-
-  // Sitede 'main' veya 'body' sonuna ekle
-  const main = document.getElementById('main') || document.querySelector('main') || document.body;
-  const footer = main.querySelector('.site-footer') || main.querySelector('footer');
-  if (footer) { main.insertBefore(section, footer); }
-  else { main.appendChild(section); }
-}
-
-</script>
+  </script>
 </body>
 </html>
