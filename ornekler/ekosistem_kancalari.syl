@@ -1,0 +1,6 @@
+# These calls register hook names; they do not invoke module implementations.
+MODUL_BAGLA("SYLSIR");
+MODUL_BAGLA("SYLDAMGA");
+
+YAZDIR("SYL v2.655: iki Bozok2027 modül kancası ayrıldı.");
+YAZDIR("Kanca kaydı tek başına SYLSIR veya SYLDAMGA işlevi çağırmaz.");
