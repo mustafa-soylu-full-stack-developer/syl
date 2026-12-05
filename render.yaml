@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: syl-public-demo
+    runtime: python
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: python syl_motor.py ornek_cms/anasayfa.syl --host 0.0.0.0 --no-browser
+    healthCheckPath: /__health
+    envVars:
+      - key: SYL_PUBLIC_DEMO
+        value: "1"
+      - key: SYL_COOKIE_SECURE
+        value: "1"
+      - key: SYL_DEMO_RESET_SECONDS
+        value: "900"
+      - key: SYL_AMBAR_DIR
+        value: /tmp/syl-demo
+      - key: SYL_API_KEY
+        generateValue: true
+      - key: SYL_AMBAR_KEY
+        generateValue: true
