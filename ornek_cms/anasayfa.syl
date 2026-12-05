@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SYL CMS Başlangıç Örneği</title>
+    <link rel="stylesheet" href="/gorunum.bezeme">
+</head>
+<body>
+    <main class="cms-shell">
+        <aside class="cms-sidebar">
+            <div class="cms-brand">SYL<span>CMS</span></div>
+            <nav aria-label="CMS menüsü">
+                <button class="active" type="button">İçerikler</button>
+                <button type="button">Sayfalar</button>
+                <button type="button">Medya</button>
+                <button id="damga-nav" type="button">SYLDAMGA</button>
+                <button type="button">Ayalar</button>
+            </nav>
+            <p>{{ demo_notice }}</p>
+        </aside>
+
+        <section class="cms-main">
+            <header class="cms-header">
+                <div>
+                    <p>YÖNETİM PANELİ</p>
+                    <h1>İçerikler</h1>
+                </div>
+                <div>
+                    <button class="button button-quiet" id="auth-button" type="button">Giriş yap</button>
+                    <button class="cms-primary" id="open-editor" type="button">Yeni içerik</button>
+                </div>
+            </header>
+
+            <div class="cms-stats">
+                <article><span>TOPLAM</span><strong id="total-count">0</strong></article>
+                <article><span>YAYINDA</span><strong id="published-count">0</strong></article>
+                <article><span>TASLAK</span><strong id="draft-count">0</strong></article>
+            </div>
+
+            <div class="cms-toolbar">
+                <input id="search" type="search" placeholder="İçerik ara..." aria-label="İçerik ara">
+                <select id="status-filter" aria-label="Durum filtrele">
+                    <option value="">Tüm durumlar</option>
+                    <option value="yayında">Yayında</option>
+                    <option value="taslak">Taslak</option>
+                </select>
+            </div>
+
+            <div class="cms-table">
+                <div class="cms-table-head"><span>İçerik</span><span>Durum</span><span>Tarih</span><span></span></div>
+                <div id="content-list"></div>
+            </div>
+            <section class="damga-panel" id="damga-panel" hidden>
+                <header>
+                    <div>
+                        <p>ÖZGÜN GÖRSEL KOD</p>
+                        <h2>SYLDAMGA</h2>
+                    </div>
+                    <button class="button button-quiet" id="damga-close" type="button">Kapat</button>
+                </header>
+                <div class="damga-layout">
+                    <article>
+                        <h3>Damga kaydet</h3>
+                        <label for="damga-image">Görseli seç</label>
+                        <input id="damga-image" type="file" accept="image/*" capture="environment">
+                        <label for="damga-target">Yönlenecek adres</label>
+                        <input id="damga-target" type="url" maxlength="2048" placeholder="https://ornek.com">
+                        <label for="damga-text">Metin / açıklama</label>
+                        <textarea id="damga-text" maxlength="4000" placeholder="Damga metni veya açıklaması"></textarea>
+                        <label for="damga-style">Görsel tarzı</label>
+                        <select id="damga-style">
+                            <option value="kilim">Kilim</option>
+                            <option value="gokturk">Göktürk</option>
+                            <option value="oran">Özel Oran</option>
+                        </select>
+                        <div class="damga-actions">
+                            <button class="cms-primary" id="damga-register" type="button">Kaydet ve paylaş</button>
+                        </div>
+                        <output id="damga-register-status" aria-live="polite"></output>
+                    </article>
+                    <article>
+                        <h3>Damga tara</h3>
+                        <video id="damga-video" autoplay playsinline muted hidden></video>
+                        <canvas id="damga-preview" width="320" height="320"></canvas>
+                        <div class="damga-actions">
+                            <button class="button button-quiet" id="damga-camera" type="button">Kamerayı aç</button>
+                            <button class="cms-primary" id="damga-scan" type="button">Görseli çözümle</button>
+                        </div>
+                        <output id="damga-scan-status" aria-live="polite"></output>
+                    </article>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <dialog id="auth-dialog">
+        <form id="auth-form" method="dialog">
+            <header>
+                <div><p>SYL ÜYELİK</p><h2 id="auth-title">Giriş veya kayıt</h2></div>
+                <button id="close-auth" type="button" aria-label="Pencereyi kapat">×</button>
+            </header>
+            <label for="email">E-posta</label>
+            <input id="email" name="email" type="email" required maxlength="320">
+            <label for="password">Parola (en az 8 karakter)</label>
+            <input id="password" name="password" type="password" required minlength="8" maxlength="256">
+            <footer>
+                <span id="auth-status"></span>
+                <button class="cms-primary" type="submit" name="mode" value="giris">Giriş</button>
+                <button class="button button-quiet" type="submit" name="mode" value="kayit">Kayıt</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <dialog id="editor-dialog">
+        <form id="editor-form" method="dialog">
+            <header>
+                <div><p>YENİ İÇERİK</p><h2>İçerik düzenle</h2></div>
+                <button id="close-editor" type="button" aria-label="Pencereyi kapat">×</button>
+            </header>
+            <label for="title">Başlık</label>
+            <input id="title" name="title" required maxlength="160">
+            <label for="slug">URL gövdesi</label>
+            <input id="slug" name="slug" required maxlength="160" pattern="[a-z0-9-]+">
+            <label for="body">Metin</label>
+            <textarea id="body" name="body" required maxlength="4000"></textarea>
+            <label for="category">Kategori</label>
+            <input id="category" name="category" maxlength="80" placeholder="genel">
+            <label for="tags">Etiketler (virgülle)</label>
+            <input id="tags" name="tags" maxlength="300" placeholder="syl, cms">
+            <label for="media">Medya (en fazla 256 KiB)</label>
+            <input id="media" name="media" type="file" accept="image/*">
+            <label for="status">Durum</label>
+            <select id="status" name="status">
+                <option value="taslak">Taslak</option>
+                <option value="inceleme">İnceleme</option>
+                <option value="yayında">Yayında</option>
+                <option value="arşiv">Arşiv</option>
+            </select>
+            <input id="content-id" name="content_id" type="hidden">
+            <footer>
+                <span id="editor-status"></span>
+                <button class="cms-primary" type="submit">Kaydet</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <script>
+    (() => {
+        const table = "cms_icerikler";
+        const list = document.getElementById("content-list");
+        const dialog = document.getElementById("editor-dialog");
+        const form = document.getElementById("editor-form");
+        const authDialog = document.getElementById("auth-dialog");
+        const authForm = document.getElementById("auth-form");
+        let csrfToken = "";
+        let recordsById = {};
+        let currentRole = "";
+
+        async function authRequest(operation, details = {}) {
+            const response = await fetch("/api/auth", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: JSON.stringify({ islem: operation, ...details })
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || "Üyelik işlemi başarısız.");
+            return result;
+        }
+
+        async function request(operation, details = {}) {
+            const response = await fetch("/api/ambar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-SYL-CSRF": csrfToken
+                },
+                credentials: "same-origin",
+                body: JSON.stringify({ islem: operation, tablo: table, ...details })
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error || "İstek başarısız.");
+            return result;
+        }
+
+        function escapeText(value) {
+            const element = document.createElement("span");
+            element.textContent = String(value ?? "");
+            return element.innerHTML;
+        }
+
+        function readFileAsDataUrl(file) {
+            return new Promise((resolve, reject) => {
+                if (!file) {
+                    resolve("");
+                    return;
+                }
+                if (file.size > 256 * 1024) {
+                    reject(new Error("Medya dosyası 256 KiB sınırını aşıyor."));
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = () => reject(reader.error || new Error("Medya okunamadı."));
+                reader.readAsDataURL(file);
+            });
+        }
+
+        async function load() {
+            if (!csrfToken) {
+                document.getElementById("total-count").textContent = "0";
+                document.getElementById("published-count").textContent = "0";
+                document.getElementById("draft-count").textContent = "0";
+                list.innerHTML = '<div class="cms-empty">İçerikleri görmek ve deneme kaydı eklemek için kayıt olun veya giriş yapın.</div>';
+                return;
+            }
+            const search = document.getElementById("search").value.trim().toLowerCase();
+            const status = document.getElementById("status-filter").value;
+            try {
+                const result = await request("bul");
+                let records = result.kayitlar || [];
+                recordsById = Object.fromEntries(records.map((record) => [record._id, record]));
+                records = records.filter((record) => {
+                    if (status && record.durum !== status) return false;
+                    if (!search) return true;
+                    return `${record.baslik || ""} ${record.slug || ""}`
+                        .toLowerCase().includes(search);
+                });
+                document.getElementById("total-count").textContent = result.kayitlar?.length || 0;
+                document.getElementById("published-count").textContent =
+                    (result.kayitlar || []).filter((item) => item.durum === "yayında").length;
+                document.getElementById("draft-count").textContent =
+                    (result.kayitlar || []).filter((item) => item.durum === "taslak").length;
+                list.innerHTML = records.length ? records.map((record) => `
+                    <div class="cms-row">
+                        <div><strong>${escapeText(record.baslik)}</strong><small>/${escapeText(record.slug)}</small></div>
+                        <div><span class="cms-status ${record.durum === "yayında" ? "published" : ""}">${escapeText(record.durum)}</span></div>
+                        <time>${escapeText(record._zaman || "-")}</time>
+                        <div class="cms-row-actions">
+                            <button class="cms-edit" type="button" data-id="${escapeText(record._id)}" aria-label="Düzenle">Düzenle</button>
+                            ${currentRole === "admin" ? `<button class="cms-delete" type="button" data-id="${escapeText(record._id)}" aria-label="Sil">×</button>` : ""}
+                        </div>
+                    </div>
+                `).join("") : '<div class="cms-empty">İçerik bulunamadı.</div>';
+            } catch (error) {
+                list.innerHTML = `<div class="cms-empty cms-error">${escapeText(error.message)}</div>`;
+            }
+        }
+
+        document.getElementById("auth-button").addEventListener("click", async () => {
+            if (!csrfToken) {
+                authDialog.showModal();
+                return;
+            }
+            await authRequest("cikis");
+            csrfToken = "";
+            currentRole = "";
+            document.getElementById("auth-button").textContent = "Giriş yap";
+            await load();
+        });
+        document.getElementById("close-auth").addEventListener("click", () => authDialog.close());
+        authForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const submitter = event.submitter;
+            const mode = submitter?.value || "giris";
+            const status = document.getElementById("auth-status");
+            status.textContent = "İşleniyor...";
+            try {
+                const data = Object.fromEntries(new FormData(authForm));
+                const result = await authRequest(mode, {
+                    eposta: data.email,
+                    parola: data.password
+                });
+                csrfToken = result.csrf || "";
+                currentRole = result.kullanici.rol || "";
+                document.getElementById("auth-button").textContent =
+                    `${result.kullanici.eposta} · Çıkış`;
+                status.textContent = "Giriş başarılı.";
+                authDialog.close();
+                await load();
+            } catch (error) {
+                status.textContent = error.message;
+            }
+        });
+        document.getElementById("open-editor").addEventListener("click", () => {
+            if (!csrfToken) {
+                authDialog.showModal();
+                return;
+            }
+            form.reset();
+            document.getElementById("content-id").value = "";
+            dialog.showModal();
+        });
+        document.getElementById("close-editor").addEventListener("click", () => dialog.close());
+        document.getElementById("title").addEventListener("input", (event) => {
+            if (!document.getElementById("slug").value) {
+                document.getElementById("slug").value = event.target.value
+                    .toLowerCase()
+                    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+                    .replace(/[^a-z0-9]+/g, "-")
+                    .replace(/^-|-$/g, "");
+            }
+        });
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const status = document.getElementById("editor-status");
+            status.textContent = "Kaydediliyor...";
+            try {
+                const data = Object.fromEntries(new FormData(form));
+                const mediaUrl = await readFileAsDataUrl(data.media);
+                let mediaId = "";
+                if (mediaUrl) {
+                    const mediaResult = await request("ekle", {
+                        veri: {
+                            dosya_adı: data.media?.name || "medya",
+                            mime: data.media?.type || "application/octet-stream",
+                            boyut: data.media?.size || 0,
+                            veri_url: mediaUrl,
+                        },
+                        tablo: "cms_medya",
+                    });
+                    mediaId = mediaResult.kayit._id;
+                }
+                const contentId = data.content_id;
+                const veri = {
+                    baslik: data.title,
+                    slug: data.slug,
+                    govde: data.body,
+                    durum: data.status,
+                    dil: "tr",
+                    kategori: data.category.trim(),
+                    etiketler: data.tags.split(",").map((item) => item.trim()).filter(Boolean),
+                };
+                if (mediaId) veri.medya_id = mediaId;
+                if (contentId) {
+                    await request("guncelle", {
+                        filtre: { _id: contentId },
+                        degisiklikler: veri,
+                    });
+                    status.textContent = "Güncellendi.";
+                } else {
+                    await request("ekle", { veri });
+                    status.textContent = "Kaydedildi.";
+                }
+                form.reset();
+                dialog.close();
+                await load();
+            } catch (error) {
+                status.textContent = error.message;
+            }
+        });
+        list.addEventListener("click", async (event) => {
+            const editButton = event.target.closest(".cms-edit");
+            if (editButton) {
+                if (!csrfToken) {
+                    authDialog.showModal();
+                    return;
+                }
+                const record = recordsById[editButton.dataset.id];
+                if (!record) return;
+                document.getElementById("content-id").value = record._id;
+                document.getElementById("title").value = record.baslik || "";
+                document.getElementById("slug").value = record.slug || "";
+                document.getElementById("body").value = record.govde || "";
+                document.getElementById("status").value = record.durum || "taslak";
+                document.getElementById("category").value = record.kategori || "";
+                document.getElementById("tags").value = Array.isArray(record.etiketler)
+                    ? record.etiketler.join(", ")
+                    : "";
+                dialog.showModal();
+                return;
+            }
+            const button = event.target.closest(".cms-delete");
+            if (!button) return;
+            if (!confirm("Bu içeriği silmek istiyor musunuz?")) return;
+            try {
+                await request("sil", { filtre: { _id: button.dataset.id } });
+                await load();
+            } catch (error) {
+                alert(error.message);
+            }
+        });
+        const damgaPanel = document.getElementById("damga-panel");
+        const damgaPreview = document.getElementById("damga-preview");
+        const damgaContext = damgaPreview.getContext("2d");
+        let damgaStream = null;
+        let damgaScanTimer = null;
+        let damgaScanning = false;
+        let sealThumbnailLoaded = false;
+
+        function stopDamgaCamera() {
+            if (damgaScanTimer) clearInterval(damgaScanTimer);
+            damgaScanTimer = null;
+            damgaScanning = false;
+            if (damgaStream) damgaStream.getTracks().forEach((track) => track.stop());
+            damgaStream = null;
+            const video = document.getElementById("damga-video");
+            video.pause();
+            video.srcObject = null;
+            video.hidden = true;
+        }
+
+        function drawCover(source, width, height) {
+            const sourceWidth = source.videoWidth || source.naturalWidth || source.width;
+            const sourceHeight = source.videoHeight || source.naturalHeight || source.height;
+            const scale = Math.max(width / sourceWidth, height / sourceHeight);
+            const renderedWidth = sourceWidth * scale;
+            const renderedHeight = sourceHeight * scale;
+            damgaContext.clearRect(0, 0, width, height);
+            damgaContext.drawImage(
+                source,
+                (width - renderedWidth) / 2,
+                (height - renderedHeight) / 2,
+                renderedWidth,
+                renderedHeight,
+            );
+        }
+
+        function visualFingerprint() {
+            const sample = document.createElement("canvas");
+            sample.width = 9;
+            sample.height = 8;
+            const context = sample.getContext("2d", { willReadFrequently: true });
+            context.drawImage(damgaPreview, 0, 0, 9, 8);
+            const pixels = context.getImageData(0, 0, 9, 8).data;
+            let fingerprint = "";
+            for (let row = 0; row < 8; row += 1) {
+                for (let column = 0; column < 8; column += 1) {
+                    const index = (row * 9 + column) * 4;
+                    const nextIndex = (row * 9 + column + 1) * 4;
+                    const gray = pixels[index] * 299 + pixels[index + 1] * 587 + pixels[index + 2] * 114;
+                    const nextGray = pixels[nextIndex] * 299 + pixels[nextIndex + 1] * 587 + pixels[nextIndex + 2] * 114;
+                    fingerprint += gray > nextGray ? "1" : "0";
+                }
+            }
+            return fingerprint;
+        }
+
+        async function loadSealFile(file) {
+            if (!file) return;
+            if ("createImageBitmap" in window) {
+                const bitmap = await createImageBitmap(file);
+                drawCover(bitmap, damgaPreview.width, damgaPreview.height);
+                bitmap.close();
+            } else {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    const image = new Image();
+                    image.onload = () => {
+                        drawCover(image, damgaPreview.width, damgaPreview.height);
+                        sealThumbnailLoaded = true;
+                    };
+                    image.src = reader.result;
+                };
+                reader.readAsDataURL(file);
+                return;
+            }
+            sealThumbnailLoaded = true;
+        }
+
+        function sealThumbnail() {
+            const thumbnail = document.createElement("canvas");
+            thumbnail.width = 96;
+            thumbnail.height = 96;
+            const context = thumbnail.getContext("2d", { willReadFrequently: true });
+            context.drawImage(damgaPreview, 0, 0, 96, 96);
+            return thumbnail.toDataURL("image/jpeg", 0.72);
+        }
+
+        document.getElementById("damga-nav").addEventListener("click", () => {
+            document.querySelector(".cms-table").hidden = true;
+            document.querySelector(".cms-toolbar").hidden = true;
+            document.querySelector(".cms-stats").hidden = true;
+            damgaPanel.hidden = false;
+            startDamgaCamera();
+        });
+        document.getElementById("damga-close").addEventListener("click", () => {
+            damgaPanel.hidden = true;
+            document.querySelector(".cms-table").hidden = false;
+            document.querySelector(".cms-toolbar").hidden = false;
+            document.querySelector(".cms-stats").hidden = false;
+            stopDamgaCamera();
+        });
+        document.getElementById("damga-image").addEventListener("change", async (event) => {
+            await loadSealFile(event.target.files[0]);
+        });
+        document.getElementById("damga-register").addEventListener("click", async () => {
+            const status = document.getElementById("damga-register-status");
+            const target = document.getElementById("damga-target").value.trim();
+            if (!sealThumbnailLoaded) {
+                status.textContent = "Önce görsel damgayı yükleyin.";
+                return;
+            }
+            if (!target) {
+                status.textContent = "Yönlenecek adres gerekli.";
+                return;
+            }
+            try {
+                const response = await fetch("/api/syldamga/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        target,
+                        style: document.getElementById("damga-style").value,
+                        glyph: "gokturk",
+                        fingerprint: visualFingerprint(),
+                        image: sealThumbnail(),
+                        text: document.getElementById("damga-text").value.trim(),
+                    }),
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || "Damga kaydedilemedi.");
+                const shareUrl = new URL(result.share_url, window.location.origin).href;
+                status.textContent = `Damga kaydedildi: ${shareUrl}`;
+                if (navigator.share) {
+                    try {
+                        await navigator.share({ title: "SYLDAMGA", text: "SYL görsel damgası", url: shareUrl });
+                    } catch (shareError) {
+                        if (shareError.name !== "AbortError") throw shareError;
+                    }
+                }
+            } catch (error) {
+                status.textContent = error.message;
+            }
+        });
+        async function startDamgaCamera() {
+            const status = document.getElementById("damga-scan-status");
+            stopDamgaCamera();
+            if (!window.isSecureContext) {
+                status.textContent = "Kamera için HTTPS gereklidir. Görseli dosya olarak seçebilirsiniz.";
+                return;
+            }
+            if (!navigator.mediaDevices?.getUserMedia) {
+                status.textContent = "Bu tarayıcı kamera erişimini desteklemiyor.";
+                return;
+            }
+            try {
+                damgaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: "environment" } },
+                    audio: false,
+                });
+                const video = document.getElementById("damga-video");
+                video.srcObject = damgaStream;
+                video.hidden = false;
+                status.textContent = "Kamera hazır. Damgayı çerçeveye getirip çözümle.";
+                if (damgaScanTimer) clearInterval(damgaScanTimer);
+                damgaScanTimer = setInterval(scanCurrentFrame, 700);
+            } catch (error) {
+                status.textContent = "Kamera açılamadı: " + error.message;
+            }
+        }
+        document.getElementById("damga-camera").addEventListener("click", startDamgaCamera);
+        async function scanCurrentFrame() {
+            if (damgaScanning) return;
+            damgaScanning = true;
+            const status = document.getElementById("damga-scan-status");
+            const video = document.getElementById("damga-video");
+            if (!video.hidden && damgaStream) drawCover(video, damgaPreview.width, damgaPreview.height);
+            try {
+                const response = await fetch("/api/syldamga/resolve", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ fingerprint: visualFingerprint() }),
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                    if (damgaStream) status.textContent = "Damga aranıyor...";
+                    damgaScanning = false;
+                    return;
+                }
+                if (damgaScanTimer) clearInterval(damgaScanTimer);
+                damgaScanTimer = null;
+                status.textContent = `Damga bulundu (${result.distance}). Açılıyor…`;
+                damgaScanning = false;
+                window.location.href = result.target;
+            } catch (error) {
+                if (damgaStream) status.textContent = "Damga okunamadı; tekrar konumlandırın.";
+                else status.textContent = error.message;
+                damgaScanning = false;
+            }
+        }
+        document.getElementById("damga-scan").addEventListener("click", scanCurrentFrame);
+        document.getElementById("search").addEventListener("input", load);
+        document.getElementById("status-filter").addEventListener("change", load);
+        authRequest("ben").then((result) => {
+            csrfToken = result.csrf || "";
+            currentRole = result.kullanici.rol || "";
+            document.getElementById("auth-button").textContent =
+                `${result.kullanici.eposta} · Çıkış`;
+            load();
+        }).catch(() => load());
+    })();
+    </script>
+</body>
+</html>
