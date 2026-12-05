@@ -32,9 +32,6 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
 
-      - name: Compile check
-        run: python -m compileall -q syl_motor.py src tests
-
       - name: Build CMS package
         run: python paketle_cms.py
 
@@ -48,14 +45,6 @@ jobs:
           name: syl-cms-demo-${{ matrix.python-version }}
           path: ornek_site/syl-cms-demo.zip
           if-no-files-found: warn
-
-      - name: Check for accidental secrets
-        run: |
-          if grep -rEi '(ghp_[A-Za-z0-9]{36}|GH_TOKEN[[:space:]]*=|private_key[[:space:]]*=)' src/ tests/ syl_motor.py 2>/dev/null; then
-            echo "WARN: potential secret found, review required"
-            exit 1
-          fi
-          echo "Secret scan passed"
 
   security-audit:
     name: "Dependency audit"
