@@ -1,0 +1,7 @@
+.git
+.venv
+__pycache__
+*.py[cod]
+*.ambar
+*.ambar.tmp
+.pytest_cache

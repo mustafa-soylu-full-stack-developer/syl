@@ -1,0 +1,20 @@
+# Portable .ambar database: no external database server is needed.
+AMBAR_AC "urunler.ambar";
+
+# Make this example repeatable: remove old records before inserting new ones.
+AMBAR_SIL "urunler" "ad" "Anadolu kilim motifi";
+AMBAR_SIL "urunler" "ad" "Bozok2027 defteri";
+AMBARA_AT "urunler" {"ad": "Anadolu kilim motifi", "stok": 12};
+AMBARA_AT "urunler" {"ad": "Bozok2027 defteri", "stok": 7};
+
+AMBARDAN_BUL bulunan = "urunler" FILTRE {"stok": 12};
+YAZDIR("Eşleşen kayıt:", bulunan);
+
+AMBARA_GUNCELLE "urunler" {"ad": "Bozok2027 defteri"} {"stok": 8};
+AMBARDAN_BUL guncel = "urunler" FILTRE {"stok": 8};
+YAZDIR("Güncellenen kayıt:", guncel);
+
+# Delete only records matching this exact filter.
+AMBAR_SIL "urunler" "ad" "Anadolu kilim motifi";
+AMBARDAN_BUL kalan = "urunler";
+YAZDIR("Kalan kayıtlar:", kalan);

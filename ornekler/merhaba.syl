@@ -1,0 +1,26 @@
+# A small mixed-language SYL program.
+TANIMLA gelistirici <- "Mustafa SOYLU";
+LET toplam <- 0;
+
+YAZDIR("SYL v2.655 — Bozok2027");
+PRINT("Merhaba,", gelistirici);
+
+DONGU sayi ICIN range(1, 6) BASLA
+    toplam <- toplam + sayi;
+    IF sayi % 2 == 0 BEGIN
+        YAZDIR(sayi, "çift");
+    END
+    ELSE BEGIN
+        PRINT(sayi, "tek");
+    END
+BITIR
+
+EGER toplam == 15 BASLA
+    YAZDIR("1'den 5'e toplam:", toplam);
+BITIR
+DEGILSE BASLA
+    YAZDIR("Toplam beklenenden farklı");
+BITIR
+
+MODUL_BAGLA("SYLSIR");
+YAZDIR("SYLSIR kanca adı ayrıldı; modül v2.655'te dahil değildir.");

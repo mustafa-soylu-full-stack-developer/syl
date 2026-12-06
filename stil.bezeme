@@ -1,0 +1,11 @@
+/* Root-level starter sheet: Turkish properties compile directly to CSS. */
+:root {
+    arkaplan: #10131d;
+    yazi-rengi: #f2eee5;
+    yazi-tipi: system-ui, sans-serif;
+}
+
+body {
+    genislik: 100%;
+    bosluk: 1rem;
+}

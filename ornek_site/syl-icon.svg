@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <rect width="192" height="192" rx="36" fill="#0b0e16"/>
+  <path d="M96 18 174 96 96 174 18 96z" fill="none" stroke="#dfb167" stroke-width="4"/>
+  <path d="M96 42 150 96 96 150 42 96z" fill="none" stroke="#33d6c3" stroke-width="4"/>
+  <text x="96" y="111" fill="#f0c77e" font-family="sans-serif" font-size="46" font-weight="700" text-anchor="middle">SYL</text>
+</svg>

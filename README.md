@@ -1,113 +1,98 @@
 # syl — Bilingual Language Engine
 
-> Python · .syl · .bezeme · Zero Dependencies · MIT · Offline · Open Source
+> Python 3.11+ · MIT License · Offline · Open Source
 
-Open-source bilingual language engine for processing structured multilingual content.
+An experimental bilingual programming language runtime that executes
+programs written in Turkish and English keywords.
+
+## Quick Start
+
+```sh
+git clone https://github.com/mustafa-soylu-full-stack-developer/syl
+cd syl
+python -m pip install -r requirements.txt
+python syl_motor.py ornekler/merhaba.syl        # Terminal program
+python syl_motor.py ornek_site/anasayfa.syl     # Local web server
+```
+
+## Run Tests
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+CI runs on Python 3.11, 3.12, and 3.13.
+
+## Language Overview
+
+SYL supports Turkish and English keywords simultaneously:
+
+```syl
+# merhaba.syl
+TANIMLA isim <- "Mustafa";     # or: LET isim <- "Mustafa";
+YAZDIR("Merhaba,", isim);      # or: PRINT("Hello,", isim);
+
+DONGU i ICIN range(1, 4) BASLA # or: FOR i IN range(1, 4) BEGIN
+    YAZDIR(i);
+BITIR                           # or: END
+```
+
+For the complete syntax specification see [`docs/GRAMER.md`](docs/GRAMER.md).
+
+## Runtime Limits
+
+| Limit | Value |
+|-------|-------|
+| Source file | 64 KB |
+| Output | 64 KB |
+| Loop iterations | 10,000 |
+| Call stack depth | 100 |
+
+## Ecosystem
+
+| Component | Description |
+|-----------|-------------|
+| **syl** | Language engine, parser, .bezeme translator, local HTTP server |
+| **sylambar** | Zlib-compressed JSON datastore with atomic writes |
+| **sylsir** | AES-256-GCM encryption adapter |
+| **syldamga** | QR/PNG visual identity, dHash similarity search |
+
+## Security
+
+- `eval` and `exec` are not used. The engine interprets a controlled AST.
+- Module access is whitelist-restricted.
+- Threat model: [`docs/SYLSIR_TEHDIT_MODELI.md`](docs/SYLSIR_TEHDIT_MODELI.md)
+- The local HTTP server is for development only.
+
+## Documentation
+
+| Document | Description |
+|----------|-------------|
+| [`docs/GRAMER.md`](docs/GRAMER.md) | EBNF grammar spec |
+| [`docs/mimari.md`](docs/mimari.md) | Architecture and flow diagrams |
+| [`docs/PROJE_DURUMU.md`](docs/PROJE_DURUMU.md) | Capability map, honest limits |
+| [`docs/KURULUM.md`](docs/KURULUM.md) | Installation guide |
+| [`docs/SYLSIR_TEHDIT_MODELI.md`](docs/SYLSIR_TEHDIT_MODELI.md) | Security threat model |
+| [`CHANGELOG.md`](CHANGELOG.md) | Verified change history |
 
 ## Live Site
 
 **[mustafa-soylu-full-stack-developer.github.io/syl](https://mustafa-soylu-full-stack-developer.github.io/syl/)**
 
-## Interactive Playground
-
-The live site includes a full browser-based syl engine simulation — edit .syl and .bezeme files and see output in real time.
-
-## File Formats
-
-**.syl** — Bilingual content definition:
-```
-@lang primary=en secondary=tr
-[greeting]
-en: Hello, World!
-tr: Merhaba, Dunya!
-```
-
-**.bezeme** — Decoration and layout rules:
-```
-@theme dark
-[greeting]
-style: heading
-color: accent
-```
-
-## syl Ecosystem
-
-| Project | Purpose |
-|---------|---------|
-| syl | Language syntax, .syl processing, local web server |
-| sylambar | Compressed JSON datastore, CRUD, local persistence |
-| sylsir | AES-GCM encryption adapter, Web Crypto integration |
-| syldamga | Decorative QR PNG stamps, dHash camera matching |
-
-## Features
-
-- Interactive browser playground (parse .syl live)
-- .syl and .bezeme syntax highlighting
-- Ecosystem map with links to all projects
-- 10 languages
-- PWA — works offline
-- GitHub Actions CI/CD
-- Zero external dependencies
-
 ## Developer
 
 **Mustafa SOYLU**
+
 [![GitHub](https://img.shields.io/badge/GitHub-mustafa-soylu-full-stack-developer-black?style=flat&logo=github)](https://github.com/mustafa-soylu-full-stack-developer)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Mustafa%20SOYLU-0077B5?style=flat&logo=linkedin)](https://www.linkedin.com/in/mustafa-soylu-full-stack-developer/)
 [![X](https://img.shields.io/badge/X-mustafasoylu-000?style=flat&logo=x)](https://x.com/mustafasoylu)
 
-> Technology should serve people, not exploit them. Free forever.
+## Contribute
 
+[Submit a contribution proposal](https://github.com/mustafa-soylu-full-stack-developer/syl/issues/new?labels=contribution&title=%5BCONTRIBUTION%5D+&assignees=mustafa-soylu-full-stack-developer)
 
-## Available in 10 Languages / 10 Dilde Mevcut
-
-| Language | Live Site |
-|----------|-----------|
-| English | [https://mustafa-soylu-full-stack-developer.github.io/syl/](https://mustafa-soylu-full-stack-developer.github.io/syl/) |
-| Türkçe | [https://mustafa-soylu-full-stack-developer.github.io/syl/](https://mustafa-soylu-full-stack-developer.github.io/syl/) |
-| العربية | [https://mustafa-soylu-full-stack-developer.github.io/syl/](https://mustafa-soylu-full-stack-developer.github.io/syl/) |
-| Español | [https://mustafa-soylu-full-stack-developer.github.io/syl/](https://mustafa-soylu-full-stack-developer.github.io/syl/) |
-| Português | [https://mustafa-soylu-full-stack-developer.github.io/syl/](https://mustafa-soylu-full-stack-developer.github.io/syl/) |
-| Русский | [https://mustafa-soylu-full-stack-developer.github.io/syl/](https://mustafa-soylu-full-stack-developer.github.io/syl/) |
-| 中文 | [https://mustafa-soylu-full-stack-developer.github.io/syl/](https://mustafa-soylu-full-stack-developer.github.io/syl/) |
-| Deutsch | [https://mustafa-soylu-full-stack-developer.github.io/syl/](https://mustafa-soylu-full-stack-developer.github.io/syl/) |
-| Français | [https://mustafa-soylu-full-stack-developer.github.io/syl/](https://mustafa-soylu-full-stack-developer.github.io/syl/) |
-| 日本語 | [https://mustafa-soylu-full-stack-developer.github.io/syl/](https://mustafa-soylu-full-stack-developer.github.io/syl/) |
-
-The site auto-detects your browser language. Click the language selector to switch manually.
+All proposals are reviewed by Mustafa SOYLU before any changes go live.
 
 ---
 
-**Türkçe:** Site tarayıcı dilinizi otomatik algılar. Dil değiştirici ile manuel olarak değiştirebilirsiniz.
-
-**العربية:** يكتشف الموقع لغة متصفحك تلقائيًا. استخدم محدد اللغة للتغيير يدويًا.
-
-**Español:** El sitio detecta automáticamente el idioma de tu navegador.
-
-**Português:** O site detecta automaticamente o idioma do seu navegador.
-
-**Русский:** Сайт автоматически определяет язык браузера.
-
-**中文:** 网站自动检测您的浏览器语言。
-
-**Deutsch:** Die Website erkennt Ihre Browsersprache automatisch.
-
-**Français:** Le site détecte automatiquement la langue de votre navigateur.
-
-**日本語:** サイトはブラウザの言語を自動的に検出します。
-
-## Contribute
-
-This project is open to contributions — improvements, translations, corrections, and new ideas are welcome.
-
-**How it works:**
-
-1. Open a contribution proposal via GitHub Issues:
-   [Submit a proposal](https://github.com/mustafa-soylu-full-stack-developer/syl/issues/new?labels=contribution&title=%5BCONTRIBUTION%5D+&template=contribution.md&assignees=mustafa-soylu-full-stack-developer)
-2. Describe your idea clearly — what, why, and how
-3. We review and respond
-4. If approved, you can open a pull request
-
-All proposals are reviewed by **Mustafa SOYLU** before any changes go live.
-
-> This project is built for humanity. Quality and accuracy matter more than speed.
+> Technology should serve people, not exploit them. Free forever. MIT License.

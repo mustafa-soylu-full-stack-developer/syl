@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0e16">
+    <meta name="description" content="SYL v2.655: Türkçe ve İngilizce komutlu deneysel Python yorumlayıcısı, web motoru, SYLAMBAR JSON deposu ve Docker ile kurulabilen, 15 dakikada sıfırlanan ortak CMS demosu.">
+    <meta name="keywords" content="SYL programming language, Turkish programming language, Türkçe programlama dili, Turkish-English interpreter, Python interpreter, SYL web runtime, Docker CMS demo, SYLAMBAR JSON database, SYLSIR AES-GCM, encrypted .ambar, SYLDAMGA QR, dHash PWA, Bozok2027">
+    <link rel="manifest" href="/manifest.json">
+    <title>{{ title }} · Bozok2027</title>
+    <link rel="stylesheet" href="/gorunum.bezeme">
+</head>
+<body>
+    <canvas class="motif-canvas" id="motif-canvas" aria-hidden="true"></canvas>
+    <div class="page-grain" aria-hidden="true"></div>
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="SYL home">
+            <span class="brand-mark">S<span>Y</span>L</span>
+            <span class="brand-version">v2.655</span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="#language" data-tr="Dil" data-en="Language">Dil</a>
+            <a href="#ecosystem" data-tr="Ekosistem" data-en="Ecosystem">Ekosistem</a>
+            <a href="#playground" data-tr="Canlı dene" data-en="Try it live">Canlı dene</a>
+            <a href="#download" data-tr="İndir" data-en="Download">İndir</a>
+        </nav>
+        <div class="top-actions">
+            <button class="language-switch" id="language-switch" type="button" aria-label="Switch language">
+                <span class="language-option active" data-lang="tr">TR</span>
+                <span class="language-divider">/</span>
+                <span class="language-option" data-lang="en">EN</span>
+            </button>
+            <a class="github-link" href="https://github.com/Syl-Programming-Language/syl" target="_blank" rel="noreferrer">
+                <span data-tr="Kaynak kod" data-en="Source code">Kaynak kod</span><span aria-hidden="true">↗</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero shell">
+            <div class="hero-copy">
+                <div class="eyebrow"><span class="eyebrow-dot"></span><span data-tr="BOZOK2027 · AÇIK GELİŞTİRME" data-en="BOZOK2027 · BUILT IN THE OPEN">BOZOK2027 · AÇIK GELİŞTİRME</span></div>
+                <h1 data-tr="Türkçe düşün.<br><span class='title-accent'>SYL ile dene.</span>" data-en="Think in code.<br><span class='title-accent'>Try it in SYL.</span>">Türkçe düşün.<br><span class="title-accent">SYL ile dene.</span></h1>
+                <p class="hero-lead" data-tr="Türkçe ve İngilizce komutlarla çalışan deneysel bir yorumlayıcı. Küçük SYL programlarını terminalde veya yerel web demosunda çalıştır; kaynak kodu, testleri ve teknik sınırları birlikte incele." data-en="An experimental interpreter with Turkish and English keywords. Run small SYL programs in the terminal or local web demo, and inspect the source, tests and technical limits.">Türkçe ve İngilizce komutlarla çalışan deneysel bir yorumlayıcı. Küçük SYL programlarını terminalde veya yerel web demosunda çalıştır; kaynak kodu, testleri ve teknik sınırları birlikte incele.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#playground"><span data-tr="SYL'yi keşfet" data-en="Explore SYL">SYL'yi keşfet</span><span aria-hidden="true">↘</span></a>
+                    <a class="button button-quiet" href="https://github.com/Syl-Programming-Language/syl" target="_blank" rel="noreferrer"><span data-tr="GitHub'da incele" data-en="View on GitHub">GitHub'da incele</span><span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="hero-proof">
+                    <span class="proof-item"><span class="proof-check">✓</span><span data-tr="Çekirdek: Python standart kütüphanesi" data-en="Core: Python standard library">Çekirdek: Python standart kütüphanesi</span></span>
+                    <span class="proof-separator">·</span>
+                    <span class="proof-item"><span class="proof-check">✓</span><span data-tr="TR + EN sözdizimi" data-en="TR + EN syntax">TR + EN sözdizimi</span></span>
+                </div>
+            </div>
+            <div class="hero-art" aria-label="SYL code preview">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <div class="hero-sigil" aria-hidden="true">
+                    <div class="sigil-diamond sigil-outer"></div>
+                    <div class="sigil-diamond sigil-middle"></div>
+                    <div class="sigil-diamond sigil-inner"></div>
+                    <div class="sigil-core">S</div>
+                    <span class="sigil-node node-top"></span><span class="sigil-node node-right"></span>
+                    <span class="sigil-node node-bottom"></span><span class="sigil-node node-left"></span>
+                </div>
+                <div class="code-float code-float-top"><span class="float-pulse"></span> python syl_motor.py app.syl</div>
+                <div class="code-float code-float-bottom"><span class="float-bracket">{ }</span> no dependencies · just run</div>
+                <div class="hero-art-caption"><span class="caption-line"></span><span data-tr="Dilden fazlası. Bir ekosistem." data-en="More than a language. An ecosystem.">Dilden fazlası. Bir ekosistem.</span></div>
+            </div>
+        </section>
+
+        <section class="ticker" aria-label="SYL principles">
+            <div class="ticker-track">
+                <span>LOCAL-FIRST DEMO</span><i>✳</i><span>TR + EN SYNTAX</span><i>✳</i><span>NO FRAMEWORK REQUIRED</span><i>✳</i><span>OPEN SOURCE FOUNDATION</span><i>✳</i>
+                <span>LOCAL-FIRST DEMO</span><i>✳</i><span>TR + EN SYNTAX</span><i>✳</i><span>NO FRAMEWORK REQUIRED</span><i>✳</i><span>OPEN SOURCE FOUNDATION</span><i>✳</i>
+            </div>
+        </section>
+
+        <section class="language-section shell section-pad" id="language">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow"><span class="section-index">01</span><span data-tr="TANIDIK SÖZCÜKLER, YENİ BİR AKIŞ" data-en="FAMILIAR WORDS, A NEW FLOW">TANIDIK SÖZCÜKLER, YENİ BİR AKIŞ</span></div>
+                    <h2 data-tr="İki dil. <span class='title-accent'>Tek SYL.</span>" data-en="Two languages.<br><span class='title-accent'>One SYL.</span>">İki dil. <span class="title-accent">Tek SYL.</span></h2>
+                </div>
+                <p class="section-intro" data-tr="Aynı programda Türkçe ya da İngilizce anahtar kelimeleri seç. Sözdizimi sana uyar; fikrin akışta kalır." data-en="Choose Turkish or English keywords in the same program. Syntax adapts to you, so your idea stays in flow.">Aynı programda Türkçe ya da İngilizce anahtar kelimeleri seç. Sözdizimi sana uyar; fikrin akışta kalır.</p>
+            </div>
+            <div class="language-demo">
+                <div class="demo-window">
+                    <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>merhaba.syl</span><span class="window-label">SYL</span></div>
+                    <div class="code-columns">
+                        <div class="code-column"><div class="code-label"><span class="label-dot label-gold"></span> TÜRKÇE</div><pre><code><span class="code-key">TANIMLA</span> <span class="code-var">dil</span> &lt;- <span class="code-string">"özgür"</span>;
+<span class="code-key">EGER</span> dil == <span class="code-string">"özgür"</span> <span class="code-key">BASLA</span>
+    <span class="code-func">YAZDIR</span>(<span class="code-string">"Haydi başlayalım!"</span>);
+<span class="code-key">BITIR</span></code></pre></div>
+                        <div class="code-divider"><span>⇄</span></div>
+                        <div class="code-column"><div class="code-label"><span class="label-dot label-teal"></span> ENGLISH</div><pre><code><span class="code-key">LET</span> <span class="code-var">language</span> &lt;- <span class="code-string">"open"</span>;
+<span class="code-key">IF</span> language == <span class="code-string">"open"</span> <span class="code-key">BEGIN</span>
+    <span class="code-func">PRINT</span>(<span class="code-string">"Let's build!"</span>);
+<span class="code-key">END</span></code></pre></div>
+                    </div>
+                </div>
+                <div class="demo-note"><span class="note-icon">↳</span><span data-tr="Sabit kurallar değil, akıcı bir başlangıç." data-en="A fluid start, not a maze of rules.">Sabit kurallar değil, akıcı bir başlangıç.</span></div>
+            </div>
+        </section>
+
+        <section class="ecosystem-section section-pad" id="ecosystem">
+            <div class="shell">
+                <div class="section-heading ecosystem-heading">
+                    <div>
+                        <div class="eyebrow"><span class="section-index">02</span><span data-tr="BOZOK2027 YOL HARİTASI" data-en="THE BOZOK2027 ROADMAP">BOZOK2027 YOL HARİTASI</span></div>
+                        <h2 data-tr="Bir dil. <span class='title-accent'>Üç ufuk.</span>" data-en="One language.<br><span class='title-accent'>Three horizons.</span>">Bir dil. <span class="title-accent">Üç ufuk.</span></h2>
+                    </div>
+                    <p class="section-intro" data-tr="Birbirini tamamlayan araçlar için açık bir temel. Bugün SYL; yarın, yeni fikirler." data-en="An open foundation for tools that complement one another. SYL today; room for new ideas tomorrow.">Birbirini tamamlayan araçlar için açık bir temel. Bugün SYL; yarın, yeni fikirler.</p>
+                </div>
+                <div class="ecosystem-grid">
+                    <article class="ecosystem-card card-syl is-active" tabindex="0">
+                        <div class="card-topline"><span class="card-number">01 / LANGUAGE</span><span class="card-state state-live"><i></i><span data-tr="ŞİMDİ" data-en="NOW">ŞİMDİ</span></span></div>
+                        <div class="card-emblem emblem-syl">S<span>Y</span>L</div>
+                        <h3>SYL</h3>
+                        <p data-tr="İki dilli sözdizimi, hafif yorumlayıcı ve dahili web sunucusu. Bir dosyadan çalışan bir fikre." data-en="Bilingual syntax, a lightweight interpreter, and built-in web server. From one file to a running idea.">İki dilli sözdizimi, hafif yorumlayıcı ve dahili web sunucusu. Bir dosyadan çalışan bir fikre.</p>
+                        <div class="card-footer"><span data-tr="Çekirdek temel" data-en="Core foundation">Çekirdek temel</span><span class="card-arrow">↗</span></div>
+                    </article>
+                    <article class="ecosystem-card card-sirsir is-active" tabindex="0">
+                        <div class="card-topline"><span class="card-number">02 / CRYPTOGRAPHY</span><span class="card-state state-live"><i></i><span data-tr="PROTOTİP" data-en="PROTOTYPE">PROTOTİP</span></span></div>
+                        <div class="card-emblem emblem-sir">✳</div>
+                        <h3>SYLSIR</h3>
+                        <p data-tr="Python AES-GCM adaptörü ve Web Crypto API kullanan tarayıcı denemesi. Anahtar yönetimi ve güvenli depolama hizmeti sağlamaz." data-en="A Python AES-GCM adapter and browser demo using Web Crypto API. It does not provide key management or secure storage.">Python AES-GCM adaptörü ve Web Crypto API kullanan tarayıcı denemesi. Anahtar yönetimi ve güvenli depolama hizmeti sağlamaz.</p>
+                        <div class="card-footer"><span data-tr="Özel metin koruma" data-en="Private text protection">Özel metin koruma</span><span class="card-arrow">↗</span></div>
+                    </article>
+                    <article class="ecosystem-card card-damga is-active" tabindex="0">
+                        <div class="card-topline"><span class="card-number">03 / VISUAL CODE</span><span class="card-state state-live"><i></i><span data-tr="UYGULAMADA" data-en="AVAILABLE">UYGULAMADA</span></span></div>
+                        <div class="card-emblem emblem-damga"><span>◇</span><span>◆</span><span>◇</span></div>
+                        <h3>SYLDAMGA</h3>
+                        <p data-tr="Süslemeli standart QR çıktısı ve ayrı bir 64 bit görsel-hash kamera eşleştirme prototipi. Eşleşme kriptografik doğrulama değildir." data-en="Decorated standard QR output and a separate 64-bit visual-hash camera-matching prototype. Matching is not cryptographic verification.">Süslemeli standart QR çıktısı ve ayrı bir 64 bit görsel-hash kamera eşleştirme prototipi. Eşleşme kriptografik doğrulama değildir.</p>
+                        <div class="card-footer"><span data-tr="Görsel kimlik + yönlendirme" data-en="Visual identity + redirect">Görsel kimlik + yönlendirme</span><span class="card-arrow">↗</span></div>
+                    </article>
+                </div>
+                <div class="roadmap-footnote"><span class="footnote-mark">✳</span><span data-tr="Göktürk ve kilim katmanı görsel kimliktir. Otomatik yönlendirme PWA kamera eşleşmesiyle çalışır; bu depo, bilgisayar-kamera görüntüsü için ilk prototip ve sınırlarıyla birlikte sunulan bir denemedir." data-en="Göktürk and kilim are visual identity layers. Automatic redirecting requires PWA camera matching; this repository provides a first prototype with its limits clearly defined.">Göktürk ve kilim katmanı görsel kimliktir. Otomatik yönlendirme PWA kamera eşleşmesiyle çalışır; bu depo, bilgisayar-kamera görüntüsü için ilk prototip ve sınırlarıyla birlikte sunulan bir denemedir.</span></div>
+                <div class="ecosystem-lab">
+                    <article class="lab-panel" id="sylsir-lab">
+                        <h3>SYLSIR · <span data-tr="Metin koruma denemesi" data-en="Text protection demo">Metin koruma denemesi</span></h3>
+                        <p data-tr="Tarayıcı bu denemede Web Crypto API ile PBKDF2 ve AES-GCM kullanır. Anahtar/parola politikası ve sunucu tarafı gizli saklama bu demoya dahil değildir." data-en="This browser demo uses PBKDF2 and AES-GCM via Web Crypto API. Key/password policy and server-side secret storage are outside this demo.">Tarayıcı bu denemede Web Crypto API ile PBKDF2 ve AES-GCM kullanır. Anahtar/parola politikası ve sunucu tarafı gizli saklama bu demoya dahil değildir.</p>
+                        <div class="lab-form">
+                            <label for="crypto-text" data-tr="METİN" data-en="TEXT">METİN</label>
+                            <textarea id="crypto-text" maxlength="400">Bozok2027 · gizli mesaj</textarea>
+                            <label for="crypto-password" data-tr="ANAHTAR / PAROLA" data-en="KEY / PASSWORD">ANAHTAR / PAROLA</label>
+                            <input id="crypto-password" type="password" value="Bozok2027" autocomplete="off">
+                            <div class="lab-actions">
+                                <button class="run-button" id="crypto-encrypt" type="button"><span data-tr="Şifrele" data-en="Encrypt">Şifrele</span><span aria-hidden="true">◆</span></button>
+                                <button class="button button-quiet" id="crypto-decrypt" type="button" data-tr="Çöz" data-en="Decrypt">Çöz</button>
+                            </div>
+                        </div>
+                        <pre class="lab-output" id="crypto-output" data-tr="Şifrelenmiş veya çözülen veri burada görünür." data-en="Encrypted or decrypted data appears here.">Şifrelenmiş veya çözülen veri burada görünür.</pre>
+                    </article>
+                    <article class="lab-panel" id="syldamga-lab">
+                        <h3>SYLDAMGA · <span data-tr="Görsel damga" data-en="Visual seal">Görsel damga</span></h3>
+                        <p data-tr="Girilen metne göre değişen, yazısız ve simetrik Anadolu kilimi esintili dokuma deseni üretir. Aynı görsel kimlik PWA kamera eşleşmesinde kullanılabilir." data-en="Creates a text-driven, lettering-free symmetrical pattern inspired by Anatolian kilims. The same visual identity can be used for PWA camera matching.">Girilen metne göre değişen, yazısız ve simetrik Anadolu kilimi esintili dokuma deseni üretir. Aynı görsel kimlik PWA kamera eşleşmesinde kullanılabilir.</p>
+                        <div class="lab-form">
+                            <label for="damga-text" data-tr="DAMGA METNİ" data-en="SEAL TEXT">DAMGA METNİ</label>
+                            <input id="damga-text" type="text" value="SYL · BOZOK2027" maxlength="60">
+                            <div class="lab-actions">
+                                <button class="run-button" id="damga-create" type="button"><span data-tr="Damga oluştur" data-en="Create seal">Damga oluştur</span><span aria-hidden="true">◇</span></button>
+                                <button class="button button-quiet" id="damga-download" type="button" data-tr="PNG indir" data-en="Download PNG">PNG indir</button>
+                            </div>
+                        </div>
+                        <div class="damga-preview"><canvas id="damga-canvas" width="440" height="440" aria-label="Yazısız kilim motifli SYLDAMGA görsel deseni"></canvas></div>
+                    </article>
+                    <article class="lab-panel" id="gokturk-qr-lab">
+                        <h3>SYLDAMGA · <span data-tr="Görseli tara" data-en="Scan the seal">Görseli tara</span></h3>
+                        <p data-tr="Kamera izni verildiğinde karelerden 64 bit görsel hash çıkarılır; benzer kayıt bulunursa hedefe yönlendirme denenir. Bu deneysel eşleştirme değişen ışık/açıda garanti vermez." data-en="With camera permission, frames are converted to a 64-bit visual hash; a similar record triggers a redirect attempt. This experimental matcher is not guaranteed across lighting or angles.">Kamera izni verildiğinde karelerden 64 bit görsel hash çıkarılır; benzer kayıt bulunursa hedefe yönlendirme denenir. Bu deneysel eşleştirme değişen ışık/açıda garanti vermez.</p>
+                        <video id="syldamga-camera" autoplay playsinline muted hidden></video>
+                        <canvas id="syldamga-scan-preview" width="320" height="320"></canvas>
+                        <div class="lab-actions">
+                            <button class="run-button" id="syldamga-start" type="button"><span data-tr="Otomatik taramayı başlat" data-en="Start automatic scan">Otomatik taramayı başlat</span><span aria-hidden="true">◎</span></button>
+                            <button class="button button-quiet" id="syldamga-stop" type="button" data-tr="Durdur" data-en="Stop">Durdur</button>
+                        </div>
+                        <p class="lab-output" id="syldamga-status" aria-live="polite" data-tr="Kamera bekleniyor." data-en="Waiting for camera.">Kamera bekleniyor.</p>
+                        <a class="button button-quiet" id="syldamga-share-link" href="#" hidden data-tr="Kaydedilen damgayı aç" data-en="Open saved seal">Kaydedilen damgayı aç</a>
+                        <div class="lab-form syldamga-register-form">
+                            <label for="syldamga-image" data-tr="GÖRSEL DAMGA EKLE" data-en="ADD VISUAL SEAL">GÖRSEL DAMGA EKLE</label>
+                            <input id="syldamga-image" type="file" accept="image/*" capture="environment">
+                            <label for="syldamga-target" data-tr="YÖNLENECEK ADRES" data-en="TARGET ADDRESS">YÖNLENECEK ADRES</label>
+                            <input id="syldamga-target" type="url" maxlength="2048" placeholder="https://ornek.com/sayfa">
+                            <label for="syldamga-text" data-tr="METİN / AÇIKLAMA" data-en="TEXT / DESCRIPTION">METİN / AÇIKLAMA</label>
+                            <textarea id="syldamga-text" maxlength="4000" placeholder="Damga metni veya açıklaması"></textarea>
+                            <label for="syldamga-style" data-tr="DAMGA TARZI" data-en="SEAL STYLE">DAMGA TARZI</label>
+                            <select id="syldamga-style">
+                                <option value="kilim" data-tr="Kilim" data-en="Kilim">Kilim</option>
+                                <option value="gokturk" data-tr="Göktürk" data-en="Old Turkic">Göktürk</option>
+                                <option value="oran" data-tr="Özel Oran" data-en="Custom Ornament">Özel Oran</option>
+                            </select>
+                            <button class="run-button" id="syldamga-register" type="button"><span data-tr="Damgayı kaydet ve paylaş" data-en="Save and share seal">Damgayı kaydet ve paylaş</span><span aria-hidden="true">↗</span></button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="playground-section shell section-pad" id="playground">
+            <div class="section-heading playground-heading">
+                <div>
+                    <div class="eyebrow"><span class="section-index">03</span><span data-tr="SIRA SENDE" data-en="YOUR TURN">SIRA SENDE</span></div>
+                    <h2 data-tr="Bir satır yaz.<br><span class='title-accent'>SYL çalıştırsın.</span>" data-en="Write a line.<br><span class='title-accent'>Let SYL run it.</span>">Bir satır yaz.<br><span class="title-accent">SYL çalıştırsın.</span></h2>
+                </div>
+                <p class="section-intro" data-tr="Tarayıcıdaki küçük oyun alanında SYL kodunu dene. Kod, yalnızca yerel demo motorunda sınırlı olarak çalışır." data-en="Try SYL in this small browser playground. Code runs with limits in this local demo motor only.">Tarayıcıdaki küçük oyun alanında SYL kodunu dene. Kod, yalnızca yerel demo motorunda sınırlı olarak çalışır.</p>
+            </div>
+            <div class="playground">
+                <div class="playground-editor">
+                    <div class="editor-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>playground.syl</span><span class="editor-ready"><i></i><span data-tr="HAZIR" data-en="READY">HAZIR</span></span></div>
+                    <label class="sr-only" for="code-input">SYL code</label>
+                    <textarea id="code-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SYL code editor">TANIMLA vizyon <- "Bozok2027";
+YAZDIR("Merhaba,", vizyon);
+
+DONGU adim ICIN range(1, 4) BASLA
+    YAZDIR("SYL v2.655 · adım", adim);
+BITIR</textarea>
+                    <div class="editor-footer"><span><span class="keyboard-hint">⌘</span> + <span class="keyboard-hint">↵</span> <span data-tr="çalıştır" data-en="to run">çalıştır</span></span><button class="run-button" id="run-code" type="button"><span data-tr="Çalıştır" data-en="Run code">Çalıştır</span><span aria-hidden="true">▶</span></button></div>
+                </div>
+                <div class="playground-output">
+                    <div class="output-bar"><span><i class="output-indicator"></i><span data-tr="ÇIKTI" data-en="OUTPUT">ÇIKTI</span></span><button class="clear-output" id="clear-output" type="button" data-tr="Temizle" data-en="Clear">Temizle</button></div>
+                    <pre id="code-output" aria-live="polite"><span class="output-placeholder" data-tr="Kodunu çalıştırınca çıktı burada görünecek." data-en="Run your code to see output here.">Kodunu çalıştırınca çıktı burada görünecek.</span></pre>
+                    <div class="output-footer"><span class="output-status" id="output-status" data-tr="Yorumlayıcı hazır" data-en="Interpreter ready">Yorumlayıcı hazır</span><span>SYL MOTOR · 2.655</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ambar-section section-pad" id="ambar">
+            <div class="shell">
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow"><span class="section-index">04</span><span data-tr="DOSYA TABANLI YERLEŞİK VERİ" data-en="BUILT-IN FILE DATABASE">DOSYA TABANLI YERLEŞİK VERİ</span></div>
+                        <h2>SYLAMBAR<span class="title-accent">.</span></h2>
+                    </div>
+                    <p class="section-intro" data-tr="Harici veritabanı kurmadan kayıt ekle ve oku. Bu demo yerel .ambar dosyasına yazar." data-en="Insert and read records without installing a database. This demo writes to a local .ambar file.">Harici veritabanı kurmadan kayıt ekle ve oku. Bu demo yerel .ambar dosyasına yazar.</p>
+                </div>
+                <div class="ambar-playground">
+                    <div class="ambar-controls">
+                        <label for="ambar-key" data-tr="API anahtarı (yerel demo için hazır)" data-en="API key (pre-filled for local demo)">API anahtarı (yerel demo için hazır)</label>
+                        <input id="ambar-key" type="password" value="{{ api_key }}" autocomplete="off" spellcheck="false">
+                        <label for="ambar-value" data-tr="Not kaydı" data-en="Note record">Not kaydı</label>
+                        <input id="ambar-value" type="text" value="Bozok2027 · SYLAMBAR çalışıyor" maxlength="160">
+                        <div class="ambar-buttons">
+                            <button class="run-button" id="ambar-insert" type="button"><span data-tr="Kayıt ekle" data-en="Insert record">Kayıt ekle</span><span aria-hidden="true">＋</span></button>
+                            <button class="button button-quiet" id="ambar-find" type="button" data-tr="Kayıtları oku" data-en="Read records">Kayıtları oku</button>
+                        </div>
+                        <p class="ambar-security-note" data-tr="Anahtar bu yerel demo sayfasında görünür. İnternete açılan kurulumda tarayıcıya yönetici anahtarı koymayın." data-en="This key is visible in the local demo page. Never embed an admin key in a browser page on an internet-facing deployment.">Anahtar bu yerel demo sayfasında görünür. İnternete açılan kurulumda tarayıcıya yönetici anahtarı koymayın.</p>
+                    </div>
+                    <div class="ambar-result">
+                        <div class="output-bar"><span><i class="output-indicator"></i><span data-tr="DOSYA: syl_data.ambar" data-en="FILE: syl_data.ambar">DOSYA: syl_data.ambar</span></span><span id="ambar-status">SYLAMBAR</span></div>
+                        <pre id="ambar-output" aria-live="polite"><span class="output-placeholder" data-tr="Kayıt ekleyin veya kayıtları okuyun." data-en="Insert a record or read existing records.">Kayıt ekleyin veya kayıtları okuyun.</span></pre>
+                        <div class="output-footer"><span data-tr="İmza + sıkıştırılmış JSON" data-en="Signature + compressed JSON">İmza + sıkıştırılmış JSON</span><span>HTTP JSON API</span></div>
+                    </div>
+                </div>
+                <div class="client-examples">
+                    <article><h3>Android · Kotlin</h3><pre><code>val request = Request.Builder()
+  .url("$base/api/ambar")
+  .addHeader("SYL-ANAHTAR", apiKey)
+  .post(jsonBody.toRequestBody(JSON))
+  .build()</code></pre></article>
+                    <article><h3>PHP</h3><pre><code>$ctx = stream_context_create(['http' => [
+  'method' => 'POST',
+  'header' => "Content-Type: application/json\r\nSYL-ANAHTAR: $key",
+  'content' => json_encode(['islem'=>'bul','tablo'=>'notlar'])
+]]);
+$rows = file_get_contents("$base/api/ambar", false, $ctx);</code></pre></article>
+                    <article><h3>C# · ASP.NET</h3><pre><code>client.DefaultRequestHeaders
+  .Add("SYL-ANAHTAR", apiKey);
+var response = await client.PostAsJsonAsync(
+  $"{baseUrl}/api/ambar",
+  new { islem = "bul", tablo = "notlar" });</code></pre></article>
+                </div>
+                <p class="roadmap-footnote"><span class="footnote-mark">✳</span><span data-tr="HTTP uç noktası dile bağımsızdır; her istemci HTTPS ve anahtar yönetimini kendi tarafında sağlamalıdır." data-en="The HTTP endpoint is language-neutral; every client must handle HTTPS and key management on its side.">HTTP uç noktası dile bağımsızdır; her istemci HTTPS ve anahtar yönetimini kendi tarafında sağlamalıdır.</span></p>
+            </div>
+        </section>
+
+        <section class="download-section shell section-pad" id="download">
+            <div class="section-heading">
+                <div>
+                    <div class="eyebrow"><span class="section-index">05</span><span data-tr="HAZIR BAŞLANGIÇ" data-en="READY START">HAZIR BAŞLANGIÇ</span></div>
+                    <h2 data-tr="İndir, kur, <span class='title-accent'>geliştir.</span>" data-en="Download, install,<br><span class='title-accent'>build.</span>">İndir, kur, <span class="title-accent">geliştir.</span></h2>
+                </div>
+                <p class="section-intro" data-tr="Küçük CMS başlangıcı, kurulum betikleri ve yapay zekaya verilebilecek kapsamlı bağlamı tek pakette al." data-en="Get the small CMS starter, installation scripts, and comprehensive AI context in one package.">Küçük CMS başlangıcı, kurulum betikleri ve yapay zekaya verilebilecek kapsamlı bağlamı tek pakette al.</p>
+            </div>
+            <div class="download-grid">
+                <article>
+                    <span class="download-index">01 / ZIP</span>
+                    <h3 data-tr="CMS paketini indir" data-en="Download CMS package">CMS paketini indir</h3>
+                    <p data-tr="Çalıştırılabilir motor, örnek CMS, .bezeme teması ve Linux/macOS ile Windows kurulum betikleri." data-en="Runnable motor, CMS example, .bezeme theme, and Linux/macOS plus Windows setup scripts.">Çalıştırılabilir motor, örnek CMS, .bezeme teması ve Linux/macOS ile Windows kurulum betikleri.</p>
+                    <a class="button button-primary" href="/syl-cms-demo.zip" download><span data-tr="Paketi indir" data-en="Download package">Paketi indir</span><span aria-hidden="true">↓</span></a>
+                </article>
+                <article>
+                    <span class="download-index">02 / GUIDE</span>
+                    <h3 data-tr="Geliştirme dokümanları" data-en="Development guides">Geliştirme dokümanları</h3>
+                    <p data-tr="Önce güncel durum, sonra kurulum, testler, mimari, CMS ve SYLDAMGA rehberleri." data-en="Start with the current status, then read installation, tests, architecture, CMS and SYLDAMGA guides.">Önce güncel durum, sonra kurulum, testler, mimari, CMS ve SYLDAMGA rehberleri.</p>
+                    <a class="button button-quiet" href="/docs/PROJE_DURUMU.md" target="_blank" rel="noreferrer"><span data-tr="Proje durumunu oku" data-en="Read project status">Proje durumunu oku</span><span aria-hidden="true">↗</span></a>
+                </article>
+                <article>
+                    <span class="download-index">03 / AI</span>
+                    <h3 data-tr="Yapay zekaya bağlam" data-en="AI context">Yapay zekaya bağlam</h3>
+                    <p data-tr="Prompt şablonu, mevcut sınırlar ve istenen CMS modüllerinin açık hedefleri." data-en="Prompt template, current limits, and explicit goals for requested CMS modules.">Prompt şablonu, mevcut sınırlar ve istenen CMS modüllerinin açık hedefleri.</p>
+                    <a class="button button-quiet" href="/docs/AI_CMS_PROMPTU.md" target="_blank" rel="noreferrer"><span data-tr="Promptu aç" data-en="Open prompt">Promptu aç</span><span aria-hidden="true">↗</span></a>
+                </article>
+            </div>
+        </section>
+
+        <section class="manifesto shell">
+            <div class="manifesto-rule"></div>
+            <div class="manifesto-content">
+                <div class="manifesto-symbol">✳</div>
+                <div><p data-tr="SYL, SYLAMBAR, SYLSIR ve SYLDAMGA'nın açık bir altyapısıdır." data-en="SYL is an open foundation for SYLAMBAR, SYLSIR and SYLDAMGA.">SYL, SYLAMBAR, SYLSIR ve SYLDAMGA'nın açık bir altyapısıdır.</p><span data-tr="İlk aşama uygulanmış bir prototip, üretim garantisi değil." data-en="The first stage is an implemented prototype, not a production guarantee.">İlk aşama uygulanmış bir prototip, üretim garantisi değil.</span></div>
+                <a class="manifesto-link" href="https://github.com/Syl-Programming-Language/syl" target="_blank" rel="noreferrer" aria-label="Explore the SYL repository">↗</a>
+            </div>
+            <div class="manifesto-rule"></div>
+        </section>
+    </main>
+
+    <footer class="footer shell">
+        <a class="footer-brand" href="#"><span class="brand-mark">S<span>Y</span>L</span><span>·</span><span>Bozok2027</span></a>
+        <div class="footer-credit"><span data-tr="Fikir ve geliştirme" data-en="Created and developed by">Fikir ve geliştirme</span><strong>{{ author }}</strong></div>
+        <div class="footer-meta"><span>© 2026 {{ author }}</span><span class="footer-separator">·</span><a href="https://github.com/Syl-Programming-Language/syl/blob/main/LICENSE">MIT License</a></div>
+    </footer>
+
+    <script>
+    (() => {
+        const languageButton = document.getElementById("language-switch");
+        const languageOptions = [...document.querySelectorAll(".language-option")];
+        const translatable = [...document.querySelectorAll("[data-tr][data-en]")];
+        let currentLanguage = "tr";
+
+        function setLanguage(language) {
+            currentLanguage = language;
+            document.documentElement.lang = language;
+            translatable.forEach((element) => {
+                element.innerHTML = element.dataset[language];
+            });
+            languageOptions.forEach((option) => {
+                option.classList.toggle("active", option.dataset.lang === language);
+            });
+            if (typeof updateQrTypeFields === "function") updateQrTypeFields();
+            languageButton.setAttribute("aria-label", language === "tr" ? "Switch to English" : "Türkçeye geç");
+        }
+        languageButton.addEventListener("click", () => setLanguage(currentLanguage === "tr" ? "en" : "tr"));
+
+        document.querySelectorAll(".ecosystem-card").forEach((card) => {
+            const toggle = () => {
+                document.querySelectorAll(".ecosystem-card").forEach((item) => item.classList.remove("is-active"));
+                card.classList.add("is-active");
+            };
+            card.addEventListener("click", toggle);
+            card.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    toggle();
+                }
+            });
+        });
+
+        const editor = document.getElementById("code-input");
+        const output = document.getElementById("code-output");
+        const status = document.getElementById("output-status");
+        const runButton = document.getElementById("run-code");
+        async function runCode() {
+            runButton.disabled = true;
+            status.textContent = currentLanguage === "tr" ? "Çalıştırılıyor…" : "Running…";
+            try {
+                const response = await fetch("/__run", {
+                    method: "POST",
+                    headers: { "Content-Type": "text/plain; charset=utf-8" },
+                    body: editor.value
+                });
+                const result = await response.json();
+                output.textContent = result.error || result.output || (currentLanguage === "tr" ? "Çıktı yok." : "No output.");
+                output.classList.toggle("output-error", Boolean(result.error));
+                status.textContent = result.error
+                    ? (currentLanguage === "tr" ? "Çalıştırma hatası" : "Runtime error")
+                    : (currentLanguage === "tr" ? "Tamamlandı" : "Finished");
+            } catch (error) {
+                output.textContent = currentLanguage === "tr"
+                    ? "Sunucuya ulaşılamadı. SYL motorunu yerelde çalıştırdığınızdan emin olun."
+                    : "Could not reach the server. Make sure the SYL motor is running locally.";
+                output.classList.add("output-error");
+                status.textContent = currentLanguage === "tr" ? "Bağlantı hatası" : "Connection error";
+            } finally {
+                runButton.disabled = false;
+            }
+        }
+        runButton.addEventListener("click", runCode);
+        editor.addEventListener("keydown", (event) => {
+            if ((event.metaKey || event.ctrlKey) && event.key === "Enter") runCode();
+            if (event.key === "Tab") {
+                event.preventDefault();
+                const start = editor.selectionStart;
+                editor.setRangeText("    ", start, editor.selectionEnd, "end");
+            }
+        });
+        document.getElementById("clear-output").addEventListener("click", () => {
+            output.textContent = "";
+            output.classList.remove("output-error");
+            status.textContent = currentLanguage === "tr" ? "Çıktı temizlendi" : "Output cleared";
+        });
+
+        const ambarOutput = document.getElementById("ambar-output");
+        const ambarStatus = document.getElementById("ambar-status");
+        async function ambarRequest(islem, details = {}) {
+            ambarStatus.textContent = currentLanguage === "tr" ? "İstek gönderiliyor…" : "Sending request…";
+            try {
+                const response = await fetch("/api/ambar", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "SYL-ANAHTAR": document.getElementById("ambar-key").value
+                    },
+                    body: JSON.stringify({ islem, tablo: "notlar", ...details })
+                });
+                const result = await response.json();
+                ambarOutput.textContent = JSON.stringify(result, null, 2);
+                ambarOutput.classList.toggle("output-error", !response.ok);
+                ambarStatus.textContent = response.ok
+                    ? (currentLanguage === "tr" ? "İstek tamamlandı" : "Request complete")
+                    : `HTTP ${response.status}`;
+            } catch (error) {
+                ambarOutput.textContent = currentLanguage === "tr"
+                    ? "SYLAMBAR uç noktasına ulaşılamadı."
+                    : "Could not reach the SYLAMBAR endpoint.";
+                ambarOutput.classList.add("output-error");
+                ambarStatus.textContent = currentLanguage === "tr" ? "Bağlantı hatası" : "Connection error";
+            }
+        }
+        document.getElementById("ambar-insert").addEventListener("click", () => {
+            ambarRequest("ekle", { veri: { mesaj: document.getElementById("ambar-value").value } });
+        });
+        document.getElementById("ambar-find").addEventListener("click", () => {
+            ambarRequest("bul");
+        });
+
+        const cryptoOutput = document.getElementById("crypto-output");
+        let encryptedPayload = "";
+        const bytesToBase64 = (bytes) => btoa(String.fromCharCode(...bytes));
+        const base64ToBytes = (value) => Uint8Array.from(atob(value), (character) => character.charCodeAt(0));
+        async function cryptoKey(password, salt) {
+            const material = await crypto.subtle.importKey(
+                "raw",
+                new TextEncoder().encode(password),
+                "PBKDF2",
+                false,
+                ["deriveKey"]
+            );
+            return crypto.subtle.deriveKey(
+                { name: "PBKDF2", salt, iterations: 100000, hash: "SHA-256" },
+                material,
+                { name: "AES-GCM", length: 256 },
+                false,
+                ["encrypt", "decrypt"]
+            );
+        }
+        document.getElementById("crypto-encrypt").addEventListener("click", async () => {
+            try {
+                const password = document.getElementById("crypto-password").value;
+                const text = document.getElementById("crypto-text").value;
+                if (!password || !text) throw new Error("Metin ve parola gerekli.");
+                const salt = crypto.getRandomValues(new Uint8Array(16));
+                const iv = crypto.getRandomValues(new Uint8Array(12));
+                const key = await cryptoKey(password, salt);
+                const ciphertext = new Uint8Array(await crypto.subtle.encrypt(
+                    { name: "AES-GCM", iv },
+                    key,
+                    new TextEncoder().encode(text)
+                ));
+                encryptedPayload = JSON.stringify({
+                    v: 1,
+                    salt: bytesToBase64(salt),
+                    iv: bytesToBase64(iv),
+                    data: bytesToBase64(ciphertext)
+                });
+                cryptoOutput.classList.remove("output-error");
+                cryptoOutput.textContent = encryptedPayload;
+            } catch (error) {
+                cryptoOutput.classList.add("output-error");
+                cryptoOutput.textContent = error.message;
+            }
+        });
+        document.getElementById("crypto-decrypt").addEventListener("click", async () => {
+            try {
+                if (!encryptedPayload) throw new Error("Önce metni şifreleyin.");
+                const password = document.getElementById("crypto-password").value;
+                const payload = JSON.parse(encryptedPayload);
+                const key = await cryptoKey(password, base64ToBytes(payload.salt));
+                const plain = await crypto.subtle.decrypt(
+                    { name: "AES-GCM", iv: base64ToBytes(payload.iv) },
+                    key,
+                    base64ToBytes(payload.data)
+                );
+                cryptoOutput.classList.remove("output-error");
+                cryptoOutput.textContent = new TextDecoder().decode(plain);
+            } catch (error) {
+                cryptoOutput.classList.add("output-error");
+                cryptoOutput.textContent = "Çözme başarısız. Parola doğru değil veya veri bozuk.";
+            }
+        });
+
+        const damgaCanvas = document.getElementById("damga-canvas");
+        const damgaContext = damgaCanvas.getContext("2d");
+        function hashText(text) {
+            let hash = 2166136261;
+            for (let index = 0; index < text.length; index += 1) {
+                hash ^= text.charCodeAt(index);
+                hash = Math.imul(hash, 16777619);
+            }
+            return hash >>> 0;
+        }
+        function drawDamga(text = "SYL · BOZOK2027") {
+            const canvas = damgaCanvas;
+            const ctx = damgaContext;
+            const size = canvas.width;
+            const content = text.trim() || "SYL · BOZOK2027";
+            const seed = hashText(content);
+            const palettes = [
+                ["#d9bd82", "#263653", "#a54432", "#f1e4c4"],
+                ["#d6bd91", "#263348", "#8e4339", "#eee1c5"],
+                ["#d8c28e", "#30404a", "#9e4935", "#f3e7c9"],
+                ["#d4b77f", "#28334d", "#a34b38", "#ead8b4"]
+            ];
+            const palette = palettes[seed % palettes.length];
+            const motifVariant = (seed >>> 8) % 4;
+
+            ctx.clearRect(0, 0, size, size);
+            ctx.fillStyle = palette[0];
+            ctx.fillRect(0, 0, size, size);
+
+            function diamond(cx, cy, radiusX, radiusY, fill, stroke, lineWidth = 3) {
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - radiusY);
+                ctx.lineTo(cx + radiusX, cy);
+                ctx.lineTo(cx, cy + radiusY);
+                ctx.lineTo(cx - radiusX, cy);
+                ctx.closePath();
+                ctx.fillStyle = fill;
+                ctx.fill();
+                if (stroke) {
+                    ctx.strokeStyle = stroke;
+                    ctx.lineWidth = lineWidth;
+                    ctx.stroke();
+                }
+            }
+
+            function drawEye(cx, cy, scale, color) {
+                diamond(cx, cy, scale, scale * 1.65, color, palette[1], 2);
+                diamond(cx, cy, scale * 0.38, scale * 0.62, palette[3], palette[1], 1.5);
+            }
+
+            ctx.fillStyle = palette[1];
+            ctx.fillRect(18, 18, size - 36, size - 36);
+            ctx.fillStyle = palette[0];
+            ctx.fillRect(30, 30, size - 60, size - 60);
+            ctx.fillStyle = palette[2];
+            ctx.fillRect(42, 42, size - 84, size - 84);
+            ctx.fillStyle = palette[0];
+            ctx.fillRect(49, 49, size - 98, size - 98);
+
+            for (let index = 0; index < 17; index += 1) {
+                const position = 58 + index * 20;
+                const color = (index + motifVariant) % 2 ? palette[2] : palette[1];
+                drawEye(position, 44, 5, color);
+                drawEye(position, size - 44, 5, color);
+                drawEye(44, position, 5, color);
+                drawEye(size - 44, position, 5, color);
+            }
+
+            for (let row = 0; row < 5; row += 1) {
+                for (let column = 0; column < 5; column += 1) {
+                    if (row === 2 && column === 2) continue;
+                    const x = 106 + column * 57;
+                    const y = 106 + row * 57;
+                    const bit = ((seed >>> ((row * 5 + column) % 24)) + row + column) & 1;
+                    const color = bit ? palette[2] : palette[1];
+                    drawEye(x, y, 10, color);
+                    if ((row + column + motifVariant) % 2 === 0) {
+                        diamond(x, y, 4, 4, palette[3], palette[1], 1);
+                    }
+                }
+            }
+
+            const center = size / 2;
+            const medallionSize = 76 + motifVariant * 5;
+            diamond(center, center, medallionSize, medallionSize, palette[2], palette[1], 5);
+            diamond(center, center, medallionSize - 14, medallionSize - 14, palette[3], palette[1], 3);
+            diamond(center, center, medallionSize - 31, medallionSize - 31, palette[1], palette[2], 4);
+            diamond(center, center, medallionSize - 46, medallionSize - 46, palette[0], palette[2], 3);
+            diamond(center, center, 15, 15, palette[2], palette[1], 2);
+
+            for (let arm = 0; arm < 8; arm += 1) {
+                const angle = arm * Math.PI / 4;
+                const x = center + Math.cos(angle) * 107;
+                const y = center + Math.sin(angle) * 107;
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                diamond(0, 0, 15, 29, palette[1], palette[2], 2);
+                diamond(0, 0, 6, 14, palette[3], palette[2], 1.5);
+                ctx.restore();
+            }
+        }
+        drawDamga(document.getElementById("damga-text").value);
+        document.getElementById("damga-create").addEventListener("click", () => {
+            drawDamga(document.getElementById("damga-text").value);
+        });
+        document.getElementById("damga-text").addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                drawDamga(event.target.value);
+            }
+        });
+        document.getElementById("damga-download").addEventListener("click", () => {
+            const link = document.createElement("a");
+            link.download = "syldamga-kilim-damgasi.png";
+            link.href = damgaCanvas.toDataURL("image/png");
+            link.click();
+        });
+
+        const syldamgaVideo = document.getElementById("syldamga-camera");
+        const syldamgaCanvas = document.getElementById("syldamga-scan-preview");
+        const syldamgaContext = syldamgaCanvas.getContext("2d", { willReadFrequently: true });
+        const syldamgaStatus = document.getElementById("syldamga-status");
+        const syldamgaShareLink = document.getElementById("syldamga-share-link");
+        let syldamgaStream = null;
+        let syldamgaTimer = null;
+        let syldamgaScanning = false;
+        let syldamgaImageLoaded = false;
+
+        function syldamgaFingerprint(captureCamera = false) {
+            if (captureCamera && syldamgaVideo.readyState >= 2) {
+                syldamgaContext.drawImage(syldamgaVideo, 0, 0, 320, 320);
+            }
+            const sample = document.createElement("canvas");
+            sample.width = 9;
+            sample.height = 8;
+            const sampleContext = sample.getContext("2d", { willReadFrequently: true });
+            sampleContext.drawImage(syldamgaCanvas, 0, 0, 9, 8);
+            const small = sampleContext.getImageData(0, 0, 9, 8).data;
+            let fingerprint = "";
+            for (let row = 0; row < 8; row += 1) {
+                for (let column = 0; column < 8; column += 1) {
+                    const index = (row * 9 + column) * 4;
+                    const nextIndex = (row * 9 + column + 1) * 4;
+                    const gray = small[index] * 299 + small[index + 1] * 587 + small[index + 2] * 114;
+                    const nextGray = small[nextIndex] * 299 + small[nextIndex + 1] * 587 + small[nextIndex + 2] * 114;
+                    fingerprint += gray > nextGray ? "1" : "0";
+                }
+            }
+            return fingerprint;
+        }
+
+        async function syldamgaScan() {
+            if (syldamgaScanning || syldamgaVideo.readyState < 2) return;
+            syldamgaScanning = true;
+            try {
+                const response = await fetch("/api/syldamga/resolve", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ fingerprint: syldamgaFingerprint(true) }),
+                });
+                const result = await response.json();
+                if (response.ok) {
+                    if (syldamgaTimer) clearInterval(syldamgaTimer);
+                    syldamgaStatus.textContent = currentLanguage === "tr"
+                        ? `Damga bulundu (${result.distance}). Açılıyor…`
+                        : `Seal found (${result.distance}). Opening…`;
+                    window.location.href = result.target;
+                    return;
+                }
+                syldamgaStatus.textContent = currentLanguage === "tr"
+                    ? "Damga aranıyor…"
+                    : "Searching for seal…";
+            } catch (error) {
+                syldamgaStatus.textContent = error.message;
+            } finally {
+                syldamgaScanning = false;
+            }
+        }
+
+        async function startSyldamgaCamera() {
+            if (!window.isSecureContext) {
+                syldamgaStatus.textContent = currentLanguage === "tr"
+                    ? "Kamera için HTTPS gereklidir."
+                    : "HTTPS is required for camera access.";
+                return;
+            }
+            if (!navigator.mediaDevices?.getUserMedia) {
+                syldamgaStatus.textContent = "Bu tarayıcı kamera erişimini desteklemiyor.";
+                return;
+            }
+            try {
+                syldamgaStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: "environment" } },
+                    audio: false,
+                });
+                syldamgaVideo.srcObject = syldamgaStream;
+                syldamgaVideo.hidden = false;
+                syldamgaCanvas.hidden = true;
+                syldamgaStatus.textContent = currentLanguage === "tr"
+                    ? "Damga aranıyor…"
+                    : "Searching for seal…";
+                if (syldamgaTimer) clearInterval(syldamgaTimer);
+                syldamgaTimer = setInterval(syldamgaScan, 700);
+            } catch (error) {
+                syldamgaStatus.textContent = error.message;
+            }
+        }
+
+        document.getElementById("syldamga-start").addEventListener("click", startSyldamgaCamera);
+        document.getElementById("syldamga-stop").addEventListener("click", () => {
+            if (syldamgaTimer) clearInterval(syldamgaTimer);
+            syldamgaTimer = null;
+            if (syldamgaStream) syldamgaStream.getTracks().forEach((track) => track.stop());
+            syldamgaStream = null;
+            if (syldamgaImageLoaded) syldamgaCanvas.hidden = false;
+            syldamgaVideo.hidden = true;
+            syldamgaStatus.textContent = currentLanguage === "tr" ? "Taramayı durduruldu." : "Scanning stopped.";
+        });
+        document.getElementById("syldamga-image").addEventListener("change", async (event) => {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            try {
+                const drawFile = (source) => {
+                    const sourceWidth = source.naturalWidth || source.width;
+                    const sourceHeight = source.naturalHeight || source.height;
+                    if (!sourceWidth || !sourceHeight) throw new Error("Görsel boyutu okunamadı.");
+                    const scale = Math.max(320 / sourceWidth, 320 / sourceHeight);
+                    const renderedWidth = sourceWidth * scale;
+                    const renderedHeight = sourceHeight * scale;
+                    syldamgaContext.clearRect(0, 0, 320, 320);
+                    syldamgaContext.drawImage(
+                        source,
+                        (320 - renderedWidth) / 2,
+                        (320 - renderedHeight) / 2,
+                        renderedWidth,
+                        renderedHeight,
+                    );
+                    syldamgaCanvas.hidden = false;
+                    syldamgaImageLoaded = true;
+                    syldamgaVideo.hidden = true;
+                    syldamgaStatus.textContent = currentLanguage === "tr"
+                        ? "Görsel yüklendi. Hedef adresi girip kaydedin."
+                        : "Image loaded. Enter the target address and save.";
+                };
+                if ("createImageBitmap" in window) {
+                    const bitmap = await createImageBitmap(file);
+                    drawFile(bitmap);
+                    bitmap.close();
+                } else {
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                        const image = new Image();
+                        image.onload = () => drawFile(image);
+                        image.onerror = () => {
+                            syldamgaStatus.textContent = "Görsel dosyası açılamadı.";
+                        };
+                        image.src = reader.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            } catch (error) {
+                syldamgaStatus.textContent = error.message;
+            }
+        });
+        function syldamgaThumbnail() {
+            const thumbnail = document.createElement("canvas");
+            thumbnail.width = 96;
+            thumbnail.height = 96;
+            const context = thumbnail.getContext("2d", { willReadFrequently: true });
+            context.drawImage(syldamgaCanvas, 0, 0, 96, 96);
+            return thumbnail.toDataURL("image/jpeg", 0.72);
+        }
+        document.getElementById("syldamga-register").addEventListener("click", async () => {
+            if (!syldamgaImageLoaded) {
+                syldamgaStatus.textContent = currentLanguage === "tr"
+                    ? "Önce görsel damgayı yükleyin."
+                    : "Upload a visual seal first.";
+                return;
+            }
+            const target = document.getElementById("syldamga-target").value.trim();
+            if (!target) {
+                syldamgaStatus.textContent = currentLanguage === "tr"
+                    ? "Yönlenecek adres gerekli."
+                    : "A target address is required.";
+                return;
+            }
+            try {
+                const response = await fetch("/api/syldamga/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        target,
+                        style: document.getElementById("syldamga-style").value,
+                        glyph: "gokturk",
+                        fingerprint: syldamgaFingerprint(),
+                        image: syldamgaThumbnail(),
+                        text: document.getElementById("syldamga-text").value.trim(),
+                    }),
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || "Damga kaydedilemedi.");
+                const shareUrl = new URL(result.share_url, window.location.origin).href;
+                syldamgaStatus.textContent = currentLanguage === "tr"
+                    ? `Damga kaydedildi: ${shareUrl}`
+                    : `Seal saved: ${shareUrl}`;
+                syldamgaShareLink.href = shareUrl;
+                syldamgaShareLink.hidden = false;
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: "SYLDAMGA",
+                            text: "SYLDAMGA görsel damgası",
+                            url: shareUrl,
+                        });
+                    } catch (shareError) {
+                        if (shareError.name !== "AbortError") throw shareError;
+                    }
+                }
+            } catch (error) {
+                syldamgaStatus.textContent = error.message;
+            }
+        });
+
+        const canvas = document.getElementById("motif-canvas");
+        const context = canvas.getContext("2d");
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const motifs = Array.from({ length: 24 }, (_, index) => ({
+            x: Math.random(), y: Math.random(), size: 9 + Math.random() * 27,
+            speed: 0.00012 + Math.random() * 0.00022,
+            phase: index * 0.7, alpha: 0.08 + Math.random() * 0.12
+        }));
+        let frame = 0;
+        function drawMotifs() {
+            const ratio = Math.min(window.devicePixelRatio || 1, 2);
+            const width = canvas.clientWidth;
+            const height = canvas.clientHeight;
+            canvas.width = width * ratio;
+            canvas.height = height * ratio;
+            context.setTransform(ratio, 0, 0, ratio, 0, 0);
+            context.clearRect(0, 0, width, height);
+            motifs.forEach((motif) => {
+                const drift = reducedMotion ? 0 : frame * motif.speed;
+                const x = motif.x * width + Math.sin(drift + motif.phase) * 18;
+                const y = ((motif.y * height + drift * 80) % (height + motif.size * 2)) - motif.size;
+                context.save();
+                context.translate(x, y);
+                context.rotate(Math.PI / 4);
+                context.strokeStyle = `rgba(27, 207, 190, ${motif.alpha})`;
+                context.lineWidth = 1;
+                context.strokeRect(-motif.size / 2, -motif.size / 2, motif.size, motif.size);
+                context.strokeStyle = `rgba(223, 177, 103, ${motif.alpha * 0.65})`;
+                context.strokeRect(-motif.size / 4, -motif.size / 4, motif.size / 2, motif.size / 2);
+                context.restore();
+            });
+            if (!reducedMotion) {
+                frame += 1;
+                requestAnimationFrame(drawMotifs);
+            }
+        }
+        new ResizeObserver(drawMotifs).observe(canvas);
+        drawMotifs();
+    })();
+    </script>
+</body>
+</html>
